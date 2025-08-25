@@ -1,0 +1,556 @@
+<!-- AI_Chatbot_Project/core/templates/user/about.html -->
+{% extends "user/base.html" %}
+{% load static %}
+
+{% block title %}About Us - AI ChatDoc | Smart Doctor & Hospital Finder{% endblock %}
+
+{% block extra_head %}
+<!-- Premium fonts for storytelling -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Meta tags for SEO -->
+<meta name="description" content="Learn about AI ChatDoc – an intelligent platform that helps you find the right doctor or hospital and book appointments instantly with AI assistance.">
+<meta name="keywords" content="AI doctor recommendation, find hospital, book doctor online, healthcare chatbot, doctor appointment system">
+
+<!-- Open Graph tags -->
+<meta property="og:title" content="About AI ChatDoc - Smart Healthcare Matching">
+<meta property="og:description" content="Discover how our AI chatbot connects users with the best doctors and hospitals, making healthcare access simple and fast.">
+<meta property="og:type" content="website">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="about-hero">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <i class="fas fa-robot"></i>
+            <span>Powered by Smart AI Matching</span>
+        </div>
+        
+        <h1 class="hero-title">
+            Connecting You to the Right Doctor, Instantly
+        </h1>
+        
+        <p class="hero-subtitle">
+            We believe finding a trusted doctor or hospital should be fast, easy, and personalized. Our AI chatbot listens to your needs and recommends the best healthcare providers so you can book with confidence.
+        </p>
+        
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="stat-number" data-target="{{ doctor_count }}">0</div>
+                <div class="stat-label">Doctors Listed</div>
+            </div>
+            <div class="hero-stat">
+                <div class="stat-number" data-target="{{ hospital_count }}">0</div>
+                <div class="stat-label">Partner Hospitals</div>
+            </div>
+            <div class="hero-stat">
+                <div class="stat-number" data-target="{{ appointment_count }}">0</div>
+                <div class="stat-label">Appointments Booked</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission, Vision, Values -->
+<section class="mvv-section">
+    <div class="story-container">
+        <div class="story-header">
+            <span class="section-eyebrow fade-in-up">Our Foundation</span>
+            <h2 class="section-title fade-in-up">Mission, Vision & Values</h2>
+            <p class="section-description fade-in-up">
+                Everything we build is focused on making doctor discovery and appointment booking simple, smart, and stress-free.
+            </p>
+        </div>
+        
+        <div class="mvv-grid">
+            <div class="mvv-card fade-in-up">
+                <div class="mvv-icon">
+                    <i class="fas fa-target"></i>
+                </div>
+                <h3 class="mvv-title">Mission</h3>
+                <p class="mvv-description">
+                    To simplify healthcare access by using AI to match users with the most suitable doctors and hospitals based on symptoms and rating —making booking fast and reliable.
+                </p>
+            </div>
+            
+            <div class="mvv-card fade-in-up">
+                <div class="mvv-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3 class="mvv-title">Vision</h3>
+                <p class="mvv-description">
+                    To become the go-to AI assistant for healthcare discovery—helping to  find trusted doctors instantly and book appointments seamlessly.
+                </p>
+            </div>
+            
+            <div class="mvv-card fade-in-up">
+                <div class="mvv-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 class="mvv-title">Values</h3>
+                <p class="mvv-description">
+                    User-first design, intelligent recommendations, verified information, seamless booking, and privacy-first technology. We empower patients with smart, transparent choices.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2 class="cta-title fade-in-up">Ready to Find Your Doctor?</h2>
+        <p class="cta-description fade-in-up">
+            Let our AI assistant guide you to the best doctors and hospitals. View profiles, check availability, and book your appointment in seconds.
+        </p>
+        <a href="{% url 'register' %}" class="cta-button fade-in-up">
+            <span>Start with AI Assistant</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<style>
+    /* World-Class About Page Design System */
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        
+        --neutral-50: #fafafa;
+        --neutral-100: #f5f5f5;
+        --neutral-200: #eeeeee;
+        --neutral-300: #e0e0e0;
+        --neutral-400: #bdbdbd;
+        --neutral-500: #9e9e9e;
+        --neutral-600: #757575;
+        --neutral-700: #616161;
+        --neutral-800: #424242;
+        --neutral-900: #212121;
+        
+        --font-display: 'Playfair Display', Georgia, serif;
+        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 2rem;
+        --space-2xl: 3rem;
+        --space-3xl: 4rem;
+        --space-4xl: 6rem;
+        --space-5xl: 8rem;
+        
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        
+        --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+        --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+        --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    /* Hero Section */
+    .about-hero {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        background: var(--primary-gradient);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .about-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad1" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:rgba(255,255,255,0.1);stop-opacity:1" /><stop offset="100%" style="stop-color:rgba(255,255,255,0);stop-opacity:1" /></radialGradient></defs><circle cx="200" cy="200" r="150" fill="url(%23grad1)"/><circle cx="800" cy="300" r="200" fill="url(%23grad1)"/><circle cx="600" cy="800" r="180" fill="url(%23grad1)"/></svg>');
+        opacity: 0.6;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--space-lg);
+        text-align: center;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        padding: var(--space-sm) var(--space-xl);
+        margin-bottom: var(--space-xl);
+        font-size: 0.9rem;
+        font-weight: 500;
+        animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: var(--space-lg);
+        animation: fadeInUp 0.8s ease 0.4s both;
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+        opacity: 0.9;
+        max-width: 700px;
+        margin: 0 auto var(--space-2xl);
+        line-height: 1.6;
+        animation: fadeInUp 0.8s ease 0.6s both;
+    }
+
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-3xl);
+        margin-top: var(--space-3xl);
+        animation: fadeInUp 0.8s ease 0.8s both;
+    }
+
+    .hero-stat {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #fbbf24;
+        display: block;
+        margin-bottom: var(--space-xs);
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    /* Mission, Vision, Values */
+    .mvv-section {
+        padding: var(--space-5xl) 0;
+        background: white;
+    }
+
+    .story-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--space-lg);
+    }
+
+    .story-header {
+        text-align: center;
+        margin-bottom: var(--space-4xl);
+    }
+
+    .section-eyebrow {
+        display: inline-block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #667eea;
+        margin-bottom: var(--space-md);
+        position: relative;
+    }
+
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 40px;
+        height: 1px;
+        background: #667eea;
+    }
+
+    .section-eyebrow::before { right: 100%; margin-right: var(--space-md); }
+    .section-eyebrow::after { left: 100%; margin-left: var(--space-md); }
+
+    .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-lg);
+        line-height: 1.2;
+    }
+
+    .section-description {
+        font-size: 1.2rem;
+        color: var(--neutral-600);
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .mvv-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: var(--space-3xl);
+        margin-top: var(--space-4xl);
+    }
+
+    .mvv-card {
+        text-align: center;
+        padding: var(--space-3xl) var(--space-2xl);
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        border-radius: 24px;
+        border: 1px solid rgba(102, 126, 234, 0.1);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s ease;
+    }
+
+    .mvv-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-xl);
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    }
+
+    .mvv-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--primary-gradient);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        margin: 0 auto var(--space-xl);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .mvv-icon::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, rgba(255, 255, 255, 0.2), transparent);
+        border-radius: inherit;
+    }
+
+    .mvv-title {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-lg);
+    }
+
+    .mvv-description {
+        color: var(--neutral-600);
+        line-height: 1.7;
+        font-size: 1.1rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: var(--space-5xl) 0;
+        background: var(--neutral-50);
+        text-align: center;
+    }
+
+    .cta-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .cta-title {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-lg);
+    }
+
+    .cta-description {
+        font-size: 1.2rem;
+        color: var(--neutral-600);
+        margin-bottom: var(--space-2xl);
+        line-height: 1.6;
+    }
+
+    .cta-button {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        background: var(--primary-gradient);
+        color: white;
+        padding: var(--space-lg) var(--space-2xl);
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .cta-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .cta-button:hover::before {
+        left: 100%;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s var(--ease-out-cubic);
+    }
+
+    .fade-in-up.animated {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .hero-stats {
+            flex-direction: column;
+            gap: var(--space-xl);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .mvv-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-stats {
+            gap: var(--space-lg);
+        }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    /* Focus states */
+    .cta-button:focus {
+        outline: 2px solid #fbbf24;
+        outline-offset: 2px;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Animated counter for statistics
+    function animateCounters() {
+        const counters = document.querySelectorAll('[data-target]');
+        const options = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, options);
+
+        counters.forEach(counter => observer.observe(counter));
+    }
+
+    function animateCounter(element) {
+        const target = parseInt(element.getAttribute('data-target'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            element.textContent = Math.floor(current).toLocaleString();
+        }, 16);
+    }
+
+    // Scroll animations
+    function initScrollAnimations() {
+        const animatedElements = document.querySelectorAll('.fade-in-up');
+        const options = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, options);
+
+        animatedElements.forEach(element => observer.observe(element));
+    }
+
+    // Initialize animations
+    animateCounters();
+    initScrollAnimations();
+
+    console.log('🚀 AI Chatbot About Page Loaded Successfully!');
+});
+</script>
+{% endblock %}

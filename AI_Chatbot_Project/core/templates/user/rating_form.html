@@ -1,0 +1,238 @@
+{% extends "user/base.html" %}
+{% load static %}
+
+{% block title %}Rate {{ item_name }} - Premium Healthcare Portal{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/premium-forms.css' %}">
+<style>
+    .rating-container {
+        text-align: center;
+        margin: 2rem 0;
+    }
+    
+    .star-rating {
+        display: inline-flex;
+        flex-direction: row-reverse;
+        gap: 0.5rem;
+        margin: 1rem 0;
+    }
+    
+    .star-rating input {
+        display: none;
+    }
+    
+    .star-rating label {
+        font-size: 2rem;
+        color: #ddd;
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+    
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label {
+        color: #f59e0b;
+    }
+    
+    .rating-value {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-top: 1rem;
+    }
+    
+    .review-section {
+        margin: 2rem 0;
+    }
+    
+    .review-textarea {
+        width: 100%;
+        min-height: 120px;
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 0.5rem;
+        font-family: inherit;
+        font-size: 1rem;
+        resize: vertical;
+        transition: border-color 0.2s ease;
+    }
+    
+    .review-textarea:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    .submit-rating {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 0.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        margin-top: 1rem;
+    }
+    
+    .submit-rating:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+    }
+    
+    .item-info {
+        background: #f8fafc;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        margin-bottom: 2rem;
+        border-left: 4px solid #3b82f6;
+    }
+    
+    .item-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+    
+    .item-details {
+        color: #6b7280;
+        font-size: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h2 class="mb-0">
+                        <i class="fas fa-star me-2"></i>
+                        Rate {{ item_name }}
+                    </h2>
+                </div>
+                
+                <div class="card-body p-4">
+                    <!-- Item Information -->
+                    <div class="item-info">
+                        <div class="item-name">{{ item_name }}</div>
+                        <div class="item-details">
+                            {% if item_type == 'doctor' %}
+                                <strong>Specialization:</strong> {{ item.specialization }}<br>
+                                <strong>Hospital:</strong> {{ item.hospital }}
+                            {% elif item_type == 'hospital' %}
+                                <strong>Type:</strong> {{ item.type|title }}<br>
+                                <strong>Address:</strong> {{ item.address }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Rating Form -->
+                    <form method="post" id="ratingForm">
+                        {% csrf_token %}
+                        
+                        <div class="rating-container">
+                            <h4>How would you rate your experience?</h4>
+                            
+                            <div class="star-rating">
+                                <input type="radio" name="rating" value="5" id="star5">
+                                <label for="star5">★</label>
+                                
+                                <input type="radio" name="rating" value="4" id="star4">
+                                <label for="star4">★</label>
+                                
+                                <input type="radio" name="rating" value="3" id="star3">
+                                <label for="star3">★</label>
+                                
+                                <input type="radio" name="rating" value="2" id="star2">
+                                <label for="star2">★</label>
+                                
+                                <input type="radio" name="rating" value="1" id="star1">
+                                <label for="star1">★</label>
+                            </div>
+                            
+                            <div class="rating-value" id="ratingValue">Select a rating</div>
+                        </div>
+                        
+                        <div class="review-section">
+                            <h4>Share your experience (optional)</h4>
+                            <textarea 
+                                name="review" 
+                                class="review-textarea" 
+                                placeholder="Tell us about your experience with this {{ item_type }}. What went well? What could be improved?"
+                                maxlength="500"
+                            ></textarea>
+                            <small class="text-muted">Maximum 500 characters</small>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="submit-rating">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                Submit Rating
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ratingInputs = document.querySelectorAll('.star-rating input');
+    const ratingValue = document.getElementById('ratingValue');
+    const ratingForm = document.getElementById('ratingForm');
+    
+    // Update rating value display
+    ratingInputs.forEach(input => {
+        input.addEventListener('change', function() {
+            const value = this.value;
+            ratingValue.textContent = `${value} out of 5 stars`;
+            
+            // Update star colors
+            const labels = document.querySelectorAll('.star-rating label');
+            labels.forEach((label, index) => {
+                if (index < value) {
+                    label.style.color = '#f59e0b';
+                } else {
+                    label.style.color = '#ddd';
+                }
+            });
+        });
+    });
+    
+    // Form validation
+    ratingForm.addEventListener('submit', function(e) {
+        const selectedRating = document.querySelector('input[name="rating"]:checked');
+        
+        if (!selectedRating) {
+            e.preventDefault();
+            alert('Please select a rating before submitting.');
+            return;
+        }
+    });
+    
+    // Character counter for review
+    const reviewTextarea = document.querySelector('textarea[name="review"]');
+    if (reviewTextarea) {
+        reviewTextarea.addEventListener('input', function() {
+            const remaining = 500 - this.value.length;
+            const counter = this.parentNode.querySelector('small');
+            if (counter) {
+                counter.textContent = `${remaining} characters remaining`;
+                if (remaining < 50) {
+                    counter.style.color = '#ef4444';
+                } else {
+                    counter.style.color = '#6b7280';
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

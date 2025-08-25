@@ -1,0 +1,21 @@
+id,name,description,specialist_type
+1,Diabetes,A metabolic disease that causes high blood sugar levels,Endocrinologist
+2,Hypertension,High blood pressure that can lead to serious health problems,Cardiologist
+3,Asthma,A condition that affects the airways and causes breathing difficulty,Pulmonologist
+4,Arthritis,Inflammation of one or more joints causing pain and stiffness,Rheumatologist
+5,Kidney Disease,Damage to the kidneys that affects their ability to filter blood,Nephrologist
+6,Cancer,A disease in which abnormal cells divide uncontrollably,Oncologist
+7,Common Cold,A viral infection of the upper respiratory tract,General Practitioner
+8,Influenza,A contagious respiratory illness caused by influenza viruses,Infectious Disease Specialist
+9,Pneumonia,Infection that inflames air sacs in one or both lungs,Pulmonologist
+10,Bronchitis,Inflammation of the lining of bronchial tubes,Pulmonologist
+11,Gastroenteritis,Inflammation of the stomach and intestines,Gastroenterologist
+12,Migraine,A headache of varying intensity with additional symptoms,Neurologist
+13,Sinusitis,Inflammation of the sinuses,Otolaryngologist
+14,Urinary Tract Infection,Infection in any part of the urinary system,Urologist
+15,Gastroesophageal Reflux Disease,Digestive disorder affecting the lower esophageal sphincter,Gastroenterologist
+16,Osteoporosis,A disease that weakens bones making them fragile,Orthopedist
+17,Alzheimer's Disease,Progressive brain disorder that affects memory and thinking,Neurologist
+18,Parkinson's Disease,A disorder of the central nervous system that affects movement,Neurologist
+19,Multiple Sclerosis,A disease in which the immune system eats away at the protective covering of nerves,Neurologist
+20,Hypothyroidism,A condition in which the thyroid gland doesn't produce enough thyroid hormone,Endocrinologist

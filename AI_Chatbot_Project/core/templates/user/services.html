@@ -1,0 +1,865 @@
+<!-- AI_Chatbot_Project/core/templates/user/services.html -->
+{% extends "user/base.html" %}
+{% load static %}
+
+{% block title %}Our Services - AI ChatDoc | Smart Doctor & Hospital Finder{% endblock %}
+
+{% block extra_head %}
+<!-- Premium fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Meta tags for SEO -->
+<meta name="description" content="Explore our AI-powered services to find the best doctors and hospitals, view detailed profiles, and book appointments instantly with confidence.">
+<meta name="keywords" content="AI doctor recommendation, find hospital, book doctor online, healthcare chatbot, doctor appointment system">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="services-hero">
+    <div class="hero-content">
+        <div class="hero-badge animate-fade-up" data-delay="100">
+            <i class="fas fa-robot"></i>
+            <span>Powered by Smart AI Matching</span>
+        </div>
+        
+        <h1 class="hero-title animate-fade-up" data-delay="200">
+            Smart Healthcare Services
+        </h1>
+        
+        <p class="hero-subtitle animate-fade-up" data-delay="300">
+            From AI-powered doctor recommendations to instant appointment booking, our services are designed to help you find the right healthcare provider quickly and easily.
+        </p>
+        
+        <div class="hero-features animate-fade-up" data-delay="400">
+            <div class="feature-highlight">
+                <i class="fas fa-robot"></i>
+                <span>AI-Powered</span>
+            </div>
+            <div class="feature-highlight">
+                <i class="fas fa-user-md"></i>
+                <span>Verified Doctors</span>
+            </div>
+            <div class="feature-highlight">
+                <i class="fas fa-calendar-check"></i>
+                <span>Instant Booking</span>
+            </div>
+        </div>
+        
+        <div class="hero-cta animate-fade-up" data-delay="500">
+            <a href="{% url 'doctors_and_hospitals' %}" class="cta-primary">
+                <span>Browse Doctors & Hospitals</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="services-grid-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-eyebrow animate-fade-up">Our Services</span>
+            <h2 class="section-title animate-fade-up">Smart Healthcare Solutions</h2>
+            <p class="section-description animate-fade-up">
+                Experience seamless access to quality healthcare with our AI-powered platform that simplifies finding, evaluating, and booking appointments with trusted medical professionals.
+            </p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- AI Doctor Recommendation Service -->
+            <div class="service-card premium animate-slide-up" data-delay="100">
+                <div class="service-icon">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="service-badge">Most Popular</div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">AI-Powered Doctor Recommendations</h3>
+                    <p class="service-description">
+                        Our intelligent chatbot understands your needs and recommends the best-matched doctors based on specialty, symptoms, availability, and rating.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Personalized matches</li>
+                        <li><i class="fas fa-check"></i> Natural language input</li>
+                        <li><i class="fas fa-check"></i> Real-time availability</li>
+                        <li><i class="fas fa-check"></i> Rating</li>
+                    </ul>
+                    <div class="service-pricing">
+                        <span class="price-label">Cost</span>
+                        <span class="price">Free</span>
+                    </div>
+                    <a href="#" class="service-button">
+                        <span>Try AI Assistant</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Doctor & Hospital Profiles -->
+            <div class="service-card animate-slide-up" data-delay="200">
+                <div class="service-icon">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Detailed Doctor & Hospital Profiles</h3>
+                    <p class="service-description">
+                        View comprehensive profiles including qualifications, experience, specialties, Ratings, and affiliated hospitals before making your decision.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Verified credentials</li>
+                        <li><i class="fas fa-check"></i> Full bio and expertise</li>
+                        <li><i class="fas fa-check"></i> Facility information</li>
+                        <li><i class="fas fa-check"></i> Contact details & location</li>
+                    </ul>
+                    <div class="service-pricing">
+                        <span class="price-label">Access</span>
+                        <span class="price">Free</span>
+                    </div>
+                    <a href="{% url 'doctors_and_hospitals' %}" class="service-button">
+                        <span>View Profiles</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Instant Appointment Booking -->
+            <div class="service-card animate-slide-up" data-delay="300">
+                <div class="service-icon">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Instant Appointment Booking</h3>
+                    <p class="service-description">
+                        Book your preferred time slot directly through the platform with real-time availability and receive instant confirmation with reminders.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Real-time scheduling</li>
+                        <li><i class="fas fa-check"></i> Confirmation & reminders</li>
+                        <li><i class="fas fa-check"></i> Easy rescheduling</li>
+                        <li><i class="fas fa-check"></i> Secure & reliable</li>
+                    </ul>
+                    <div class="service-pricing">
+                        <span class="price-label">Booking Fee</span>
+                        <span class="price">Free</span>
+                    </div>
+                    <a href="{% url 'register' %}" class="service-button">
+                        <span>Book Appointment</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="process-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-eyebrow animate-fade-up">How It Works</span>
+            <h2 class="section-title animate-fade-up">Your Booking Journey</h2>
+            <p class="section-description animate-fade-up">
+                Finding and booking the right doctor takes just four simple steps with our AI-powered assistant.
+            </p>
+        </div>
+        
+        <div class="process-steps">
+            <div class="process-step animate-slide-up" data-delay="100">
+                <div class="step-number">01</div>
+                <div class="step-icon">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <h3 class="step-title">Chat with AI</h3>
+                <p class="step-description">
+                    Tell our AI assistant about your needs – specialty, symptoms, or preferred doctor.
+                </p>
+            </div>
+            
+            <div class="process-step animate-slide-up" data-delay="200">
+                <div class="step-number">02</div>
+                <div class="step-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3 class="step-title">View Recommendations</h3>
+                <p class="step-description">
+                    Get personalized doctor and hospital suggestions with detailed profiles and availability.
+                </p>
+            </div>
+            
+            <div class="process-step animate-slide-up" data-delay="300">
+                <div class="step-number">03</div>
+                <div class="step-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3 class="step-title">Choose & Book</h3>
+                <p class="step-description">
+                    Select your preferred provider and time slot, then book your appointment instantly.
+                </p>
+            </div>
+            
+            <div class="process-step animate-slide-up" data-delay="400">
+                <div class="step-number">04</div>
+                <div class="step-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="step-title">Confirmation</h3>
+                <p class="step-description">
+                    Receive instant booking confirmation with appointment details and reminders.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="services-cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2 class="cta-title animate-fade-up">Ready to Find Your Doctor?</h2>
+            <p class="cta-description animate-fade-up">
+                Let our AI assistant guide you to the best doctors and hospitals. View profiles, check availability, and book your appointment in seconds.
+            </p>
+            <div class="cta-actions animate-fade-up">
+                <a href="{% url 'register' %}" class="cta-primary">
+                    <span>Start with AI Assistant</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="{% url 'contact' %}" class="cta-secondary">
+                    <span>Contact Support</span>
+                </a>
+            </div>
+            <div class="cta-guarantee animate-fade-up">
+                <i class="fas fa-shield-check"></i>
+                <span>No booking fees • Secure platform • Cancel anytime</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* World-Class Services Page Design System */
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        
+        --neutral-50: #fafafa;
+        --neutral-100: #f5f5f5;
+        --neutral-200: #eeeeee;
+        --neutral-300: #e0e0e0;
+        --neutral-400: #bdbdbd;
+        --neutral-500: #9e9e9e;
+        --neutral-600: #757575;
+        --neutral-700: #616161;
+        --neutral-800: #424242;
+        --neutral-900: #212121;
+        
+        --font-display: 'Playfair Display', Georgia, serif;
+        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 2rem;
+        --space-2xl: 3rem;
+        --space-3xl: 4rem;
+        --space-4xl: 6rem;
+        --space-5xl: 8rem;
+        
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        
+        --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+        --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+        --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    /* Hero Section */
+    .services-hero {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        background: var(--primary-gradient);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .services-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="1000" height="1000" fill="url(%23grid)"/></svg>');
+        opacity: 0.3;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--space-lg);
+        text-align: center;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        padding: var(--space-sm) var(--space-xl);
+        margin-bottom: var(--space-xl);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: var(--space-lg);
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+        opacity: 0.9;
+        max-width: 700px;
+        margin: 0 auto var(--space-2xl);
+        line-height: 1.6;
+    }
+
+    .hero-features {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-2xl);
+        margin-bottom: var(--space-2xl);
+    }
+
+    .feature-highlight {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-weight: 500;
+    }
+
+    .feature-highlight i {
+        color: #fbbf24;
+        font-size: 1.2rem;
+    }
+
+    .hero-cta {
+        margin-top: var(--space-2xl);
+    }
+
+    .cta-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        background: linear-gradient(45deg, #f59e0b, #fbbf24);
+        color: var(--neutral-900);
+        padding: var(--space-lg) var(--space-2xl);
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .cta-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    /* Services Grid */
+    .services-grid-section {
+        padding: var(--space-5xl) 0;
+        background: var(--neutral-50);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--space-lg);
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: var(--space-4xl);
+    }
+
+    .section-eyebrow {
+        display: inline-block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #667eea;
+        margin-bottom: var(--space-md);
+        position: relative;
+    }
+
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 40px;
+        height: 1px;
+        background: #667eea;
+    }
+
+    .section-eyebrow::before { right: 100%; margin-right: var(--space-md); }
+    .section-eyebrow::after { left: 100%; margin-left: var(--space-md); }
+
+    .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-lg);
+        line-height: 1.2;
+    }
+
+    .section-description {
+        font-size: 1.2rem;
+        color: var(--neutral-600);
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: var(--space-2xl);
+    }
+
+    .service-card {
+        background: white;
+        border-radius: 24px;
+        padding: var(--space-2xl);
+        border: 1px solid var(--neutral-200);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+        border-color: #667eea;
+    }
+
+    .service-card.premium {
+        border: 2px solid #667eea;
+        transform: scale(1.02);
+    }
+
+    .service-card.premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        pointer-events: none;
+    }
+
+    .service-icon {
+        position: relative;
+        margin-bottom: var(--space-xl);
+    }
+
+    .icon-wrapper {
+        width: 80px;
+        height: 80px;
+        background: var(--primary-gradient);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .icon-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, rgba(255, 255, 255, 0.2), transparent);
+        border-radius: inherit;
+    }
+
+    .service-badge {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #f59e0b;
+        color: white;
+        padding: var(--space-xs) var(--space-sm);
+        border-radius: var(--space-sm);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .service-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-md);
+    }
+
+    .service-description {
+        color: var(--neutral-600);
+        line-height: 1.6;
+        margin-bottom: var(--space-lg);
+    }
+
+    .service-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 var(--space-lg) 0;
+    }
+
+    .service-features li {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-sm);
+        color: var(--neutral-700);
+        font-size: 0.95rem;
+    }
+
+    .service-features i {
+        color: #10b981;
+        font-size: 0.8rem;
+    }
+
+    .service-pricing {
+        margin-bottom: var(--space-lg);
+        text-align: center;
+    }
+
+    .price-label {
+        display: block;
+        font-size: 0.9rem;
+        color: var(--neutral-500);
+        margin-bottom: var(--space-xs);
+    }
+
+    .price {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--neutral-900);
+    }
+
+    .service-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-sm);
+        width: 100%;
+        background: var(--primary-gradient);
+        color: white;
+        padding: var(--space-md) var(--space-lg);
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .service-button:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Process Section */
+    .process-section {
+        padding: var(--space-5xl) 0;
+        background: white;
+    }
+
+    .process-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--space-2xl);
+        margin-top: var(--space-4xl);
+    }
+
+    .process-step {
+        text-align: center;
+        position: relative;
+    }
+
+    .step-number {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 40px;
+        background: var(--primary-gradient);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+        z-index: 2;
+    }
+
+    .step-icon {
+        width: 100px;
+        height: 100px;
+        background: white;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto var(--space-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--neutral-200);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .step-icon i {
+        font-size: 2.5rem;
+        color: #667eea;
+    }
+
+    .step-title {
+        font-family: var(--font-heading);
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-md);
+    }
+
+    .step-description {
+        color: var(--neutral-600);
+        line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .services-cta {
+        padding: var(--space-5xl) 0;
+        background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+        color: white;
+        text-align: center;
+    }
+
+    .cta-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .cta-title {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: var(--space-lg);
+    }
+
+    .cta-description {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: var(--space-2xl);
+        line-height: 1.6;
+    }
+
+    .cta-actions {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-lg);
+        margin-bottom: var(--space-xl);
+    }
+
+    .cta-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: var(--space-lg) var(--space-2xl);
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .cta-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .cta-guarantee {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-sm);
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    .cta-guarantee i {
+        color: #10b981;
+    }
+
+    /* Animations */
+    .animate-fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s var(--ease-out-cubic);
+    }
+
+    .animate-fade-up.animated {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .animate-slide-up {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s var(--ease-out-cubic);
+    }
+
+    .animate-slide-up.animated {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .hero-features {
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .process-steps {
+            grid-template-columns: 1fr;
+        }
+        
+        .cta-actions {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-features {
+            gap: var(--space-md);
+        }
+        
+        .feature-highlight {
+            font-size: 0.9rem;
+        }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    /* Focus states */
+    .service-button:focus,
+    .cta-primary:focus,
+    .cta-secondary:focus {
+        outline: 2px solid #fbbf24;
+        outline-offset: 2px;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Scroll animations
+    function initScrollAnimations() {
+        const animatedElements = document.querySelectorAll('.animate-fade-up, .animate-slide-up');
+        const options = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const element = entry.target;
+                    const delay = element.getAttribute('data-delay') || 0;
+                    
+                    setTimeout(() => {
+                        element.classList.add('animated');
+                    }, delay);
+                    
+                    observer.unobserve(element);
+                }
+            });
+        }, options);
+
+        animatedElements.forEach(element => observer.observe(element));
+    }
+
+    // Service card interactions
+    function initServiceCards() {
+        const serviceCards = document.querySelectorAll('.service-card');
+        
+        serviceCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-12px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if (this.classList.contains('premium')) {
+                    this.style.transform = 'scale(1.02)';
+                } else {
+                    this.style.transform = 'translateY(0) scale(1)';
+                }
+            });
+        });
+    }
+
+    // Initialize animations and interactions
+    initScrollAnimations();
+    initServiceCards();
+
+    console.log('🚀 AI ChatDoc Services Page Loaded Successfully!');
+});
+</script>
+{% endblock %}

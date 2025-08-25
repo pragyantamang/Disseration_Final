@@ -1,0 +1,768 @@
+{% extends 'user/base.html' %}
+{% load static %}
+
+{% block title %}Book Appointment at {{ hospital.name }}{% endblock %}
+
+{% block content %}
+<style>
+    /* Premium CSS Variables for World-Class Design */
+    :root {
+        /* Core Color Palette - Luxurious & Professional */
+        --primary-color: #4361ee;
+        --primary-light: #4895ef;
+        --primary-dark: #3f37c9;
+        --secondary-color: #4cc9f0;
+        --secondary-light: #7dd3fc;
+        --secondary-dark: #0369a1;
+        --accent-color: #f72585;
+        --accent-light: #ff4d6d;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --info-color: #3b82f6;
+        
+        /* Neutral Palette - Refined Grayscale */
+        --white: #ffffff;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
+        --gray-400: #9ca3af;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+        --black: #000000;
+        
+        /* Gradients - Sophisticated & Modern */
+        --primary-gradient: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+        --secondary-gradient: linear-gradient(135deg, #4cc9f0 0%, #0369a1 100%);
+        --hospital-gradient: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        --accent-gradient: linear-gradient(135deg, #f72585 0%, #7209b7 100%);
+        --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        --glass-gradient: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+        --dark-gradient: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        
+        /* Shadows - Layered & Dimensional */
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+        --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+        --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+        --shadow-focus: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        
+        /* Special Effects */
+        --shadow-success: 0 10px 15px -3px rgba(16, 185, 129, 0.15);
+        --shadow-primary: 0 10px 15px -3px rgba(67, 97, 238, 0.15);
+        --shadow-secondary: 0 10px 15px -3px rgba(76, 201, 240, 0.15);
+        --shadow-accent: 0 10px 15px -3px rgba(247, 37, 133, 0.15);
+        
+        /* Border Radius - Consistent Curves */
+        --border-radius-sm: 0.25rem;
+        --border-radius: 0.5rem;
+        --border-radius-md: 0.75rem;
+        --border-radius-lg: 1rem;
+        --border-radius-xl: 1.5rem;
+        --border-radius-2xl: 2rem;
+        --border-radius-full: 9999px;
+        
+        /* Transitions - Smooth & Polished */
+        --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        
+        /* Glassmorphism */
+        --glass-bg: rgba(255, 255, 255, 0.9);
+        --glass-border: rgba(255, 255, 255, 0.3);
+        --glass-blur: 20px;
+    }
+
+    /* Base Styles & Typography */
+    body {
+        font-family: 'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--gray-800);
+        line-height: 1.6;
+        background-color: var(--gray-50);
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Montserrat', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    /* Premium Hospital Appointment Card */
+    .appointment-card {
+        background: white;
+        border-radius: var(--border-radius-xl);
+        padding: 0;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--gray-100);
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .appointment-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .card-header {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 2.5rem 2rem 0;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .card-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="hospitalgrid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23hospitalgrid)"/></svg>');
+        opacity: 0.6;
+        z-index: -1;
+    }
+
+    .hospital-status {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: var(--success-color);
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--border-radius-full);
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        z-index: 10;
+    }
+    
+    .hospital-status::before {
+        content: '';
+        display: block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: white;
+    }
+    
+    .hospital-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+    }
+    
+    .hospital-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: var(--border-radius-lg);
+        background: var(--primary-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2.5rem;
+        font-weight: bold;
+        box-shadow: var(--shadow-lg);
+        flex-shrink: 0;
+        border: 4px solid white;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hospital-avatar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%);
+        border-radius: inherit;
+    }
+    
+    .hospital-avatar img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: inherit !important;
+        display: block !important;
+    }
+    
+    .hospital-info {
+        flex: 1;
+        color: white;
+    }
+    
+    .hospital-info h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: white;
+        line-height: 1.2;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .hospital-type {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: var(--border-radius-full);
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .hospital-type i {
+        font-size: 0.75rem;
+    }
+
+    /* Detail Items */
+    .hospital-details {
+        display: grid;
+        gap: 0;
+    }
+    
+    .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 2rem;
+        border-bottom: 1px solid var(--gray-100);
+        transition: var(--transition);
+    }
+    
+    .detail-item:hover {
+        background: var(--gray-50);
+    }
+    
+    .detail-item:last-child {
+        border-bottom: none;
+    }
+    
+    .detail-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--gray-100);
+        border-radius: var(--border-radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-color);
+        flex-shrink: 0;
+        transition: var(--transition);
+    }
+    
+    .detail-item:hover .detail-icon {
+        background: var(--primary-color);
+        color: white;
+        transform: scale(1.1);
+    }
+    
+    .detail-content {
+        flex: 1;
+    }
+    
+    .detail-label {
+        font-size: 0.8rem;
+        color: var(--gray-500);
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+    }
+    
+    .detail-value {
+        color: var(--gray-800);
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    /* Specialties Section */
+    .specialties-section {
+        padding: 1.5rem 2rem;
+        background: var(--gray-50);
+        border-top: 1px solid var(--gray-100);
+        border-bottom: 1px solid var(--gray-100);
+    }
+
+    .specialties-title {
+        color: var(--gray-900);
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .specialties-title i {
+        color: var(--primary-color);
+    }
+
+    .specialty-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .specialty-tag {
+        background: white;
+        color: var(--primary-dark);
+        padding: 0.5rem 1rem;
+        border-radius: var(--border-radius-full);
+        font-size: 0.85rem;
+        font-weight: 500;
+        border: 2px solid var(--primary-color);
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .specialty-tag:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-primary);
+    }
+
+    /* Premium Form Styling */
+    .appointment-form {
+        padding: 2rem;
+        background: white;
+        border-top: 1px solid var(--gray-100);
+    }
+
+    .form-section {
+        margin-bottom: 2rem;
+    }
+
+    .form-section h4 {
+        color: var(--gray-900);
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .form-section h4 i {
+        color: var(--primary-color);
+        font-size: 1.1rem;
+    }
+
+    /* Premium Date Input Styling */
+    .date-input-container {
+        position: relative;
+        margin-bottom: 1.5rem;
+    }
+
+    .date-input-label {
+        display: block;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 0.75rem;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .date-input-label i {
+        color: var(--primary-color);
+        font-size: 1.1rem;
+    }
+
+    .date-input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .date-input-wrapper::before {
+        content: '';
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        background: var(--primary-color);
+        mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>') no-repeat center/contain;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .appointment-date-input {
+        width: 100%;
+        padding: 1rem 1rem 1rem 3rem;
+        border: 2px solid var(--gray-200);
+        border-radius: var(--border-radius-lg);
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--gray-800);
+        background: white;
+        transition: var(--transition);
+        box-shadow: var(--shadow-sm);
+        position: relative;
+    }
+
+    .appointment-date-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: var(--shadow-focus), var(--shadow-md);
+        transform: translateY(-2px);
+    }
+
+    .appointment-date-input:hover {
+        border-color: var(--primary-light);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Date input specific styling */
+    input[type="date"].appointment-date-input {
+        cursor: pointer;
+        color-scheme: light;
+    }
+
+    input[type="date"].appointment-date-input::-webkit-calendar-picker-indicator {
+        background: var(--primary-color);
+        border-radius: 50%;
+        cursor: pointer;
+        opacity: 0.8;
+        padding: 4px;
+        transition: var(--transition);
+    }
+
+    input[type="date"].appointment-date-input::-webkit-calendar-picker-indicator:hover {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+    /* Help text styling */
+    .form-help-text {
+        font-size: 0.875rem;
+        color: var(--gray-500);
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-help-text i {
+        color: var(--info-color);
+        font-size: 0.8rem;
+    }
+
+    /* Error styling */
+    .form-error {
+        color: var(--danger-color);
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 500;
+    }
+
+    .form-error i {
+        font-size: 0.85rem;
+    }
+
+    .appointment-date-input.error {
+        border-color: var(--danger-color);
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+
+    /* Premium Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn-primary {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        background: var(--primary-gradient);
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: var(--border-radius-full);
+        text-decoration: none;
+        transition: var(--transition);
+        box-shadow: var(--shadow-primary);
+        cursor: pointer;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+        color: white;
+    }
+    
+    .btn-primary i {
+        transition: var(--transition);
+    }
+    
+    .btn-primary:hover i {
+        transform: translateX(3px);
+    }
+    
+    .btn-secondary {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        background: white;
+        color: var(--gray-700);
+        font-weight: 500;
+        font-size: 1rem;
+        padding: 1rem 2rem;
+        border: 2px solid var(--gray-300);
+        border-radius: var(--border-radius-full);
+        text-decoration: none;
+        transition: var(--transition);
+        cursor: pointer;
+    }
+    
+    .btn-secondary:hover {
+        background: var(--gray-50);
+        border-color: var(--gray-400);
+        transform: translateY(-2px);
+        color: var(--gray-800);
+        text-decoration: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hospital-header {
+            flex-direction: column;
+            text-align: center;
+            gap: 1rem;
+        }
+        
+        .hospital-info h3 {
+            font-size: 1.5rem;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+        }
+        
+        .detail-item {
+            padding: 0.75rem 1.5rem;
+        }
+        
+        .appointment-form, .specialties-section {
+            padding: 1.5rem;
+        }
+        
+        .specialty-tags {
+            justify-content: center;
+        }
+    }
+</style>
+
+<div style="padding: 1rem; background-color: var(--gray-50); min-height: 100vh;">
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="appointment-card">
+                <!-- Premium Hospital Header with Status -->
+                <div class="card-header">
+                    <div class="hospital-status">Open 24/7</div>
+                    <div class="hospital-header">
+                        <div class="hospital-avatar">
+                            {% if hospital.photo %}
+                                <img src="{{ hospital.photo.url }}" alt="{{ hospital.name }}">
+                            {% else %}
+                                <i class="fas fa-hospital-alt"></i>
+                            {% endif %}
+                        </div>
+                        <div class="hospital-info">
+                            <h3>{{ hospital.name }}</h3>
+                            <span class="hospital-type">
+                                <i class="fas fa-building"></i>
+                                {{ hospital.get_type_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hospital Details -->
+                <div class="hospital-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="detail-content">
+                            <div class="detail-label">Address</div>
+                            <div class="detail-value">{{ hospital.address }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="detail-content">
+                            <div class="detail-label">Email</div>
+                            <div class="detail-value">{{ hospital.email }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="detail-content">
+                            <div class="detail-label">Phone</div>
+                            <div class="detail-value">{{ hospital.phone }}</div>
+                        </div>
+                    </div>
+                    
+                    {% if hospital.description %}
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="detail-content">
+                            <div class="detail-label">About</div>
+                            <div class="detail-value">{{ hospital.description }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if hospital.features %}
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="detail-content">
+                            <div class="detail-label">Features</div>
+                            <div class="detail-value">{{ hospital.features }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-star" style="color: var(--warning-color);"></i>
+                        </div>
+                        <div class="detail-content">
+                            <div class="detail-label">Rating</div>
+                            <div class="detail-value">{{ hospital.rating }}/5 ⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hospital Specialties Section -->
+                {% if hospital.specialties.all %}
+                <div class="specialties-section">
+                    <h4 class="specialties-title">
+                        <i class="fas fa-stethoscope"></i>
+                        Medical Specialties
+                    </h4>
+                    <div class="specialty-tags">
+                        {% for specialty in hospital.specialties.all %}
+                            <span class="specialty-tag">
+                                <i class="fas fa-medical-kit"></i>
+                                {{ specialty.name }}
+                            </span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Premium Appointment Form -->
+                <div class="appointment-form">
+                    <div class="form-section">
+                        <h4><i class="fas fa-calendar-alt"></i> Schedule Your Hospital Visit</h4>
+                        
+                        <form method="post">
+                            {% csrf_token %}
+                            {% if messages %}
+                                {% for message in messages %}
+                                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="border-radius: var(--border-radius-lg); border: none; box-shadow: var(--shadow-md);">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+
+                            <div class="date-input-container">
+                                <label for="{{ form.date.id_for_label }}" class="date-input-label">
+                                    <i class="fas fa-calendar-check"></i>
+                                    Select Appointment Date
+                                </label>
+                                <div class="date-input-wrapper">
+                                    <input type="date" 
+                                           id="{{ form.date.id_for_label }}" 
+                                           name="{{ form.date.html_name }}" 
+                                           class="appointment-date-input{% if form.date.errors %} error{% endif %}"
+                                           value="{{ form.date.value|default:'' }}"
+                                           {% if form.date.field.required %}required{% endif %}>
+                                </div>
+                                {% if form.date.help_text %}
+                                    <div class="form-help-text">
+                                        <i class="fas fa-info-circle"></i>
+                                        {{ form.date.help_text }}
+                                    </div>
+                                {% endif %}
+                                {% if form.date.errors %}
+                                    <div class="form-error">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        {% for error in form.date.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="action-buttons">
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-hospital-user"></i>
+                                    Schedule Hospital Visit
+                                </button>
+                                <a href="{% url 'doctors_and_hospitals' %}" class="btn-secondary">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Back to Hospitals
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+<!-- templates/admin/confirm_delete.html -->
+{% extends "user/base.html" %}
+{% load static %}
+{% block title %}Confirm Delete - HealthCare Portal{% endblock %}
+
+{% block admin_content %}
+<h3>Are you sure you want to delete {{ object.email }}?</h3>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="add-user-btn">Yes, Delete</button>
+    <a href="{% url 'admin_user_list' %}" class="add-user-btn">Cancel</a>
+</form>
+{% endblock %}

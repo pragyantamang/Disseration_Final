@@ -1,0 +1,302 @@
+{% extends "user/rating_form.html" %}
+{% load static %}
+
+{% block title %}Rate {{ hospital.name }} - Premium Healthcare Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+    .review-item {
+        background: #f8f9fa;
+        transition: all 0.3s ease;
+        border-left: 4px solid #17a2b8 !important;
+    }
+    
+    .review-item:hover {
+        background: #e9ecef;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .rating-stars {
+        font-size: 0.9rem;
+    }
+    
+    .review-content {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+    
+    .reviewer-info strong {
+        font-size: 1.1rem;
+    }
+    
+    .reviews-container {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    
+    /* Custom scrollbar for reviews */
+    .reviews-container::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    .reviews-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+    }
+    
+    .reviews-container::-webkit-scrollbar-thumb {
+        background: #17a2b8;
+        border-radius: 3px;
+    }
+    
+    .reviews-container::-webkit-scrollbar-thumb:hover {
+        background: #138496;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h2 class="mb-0">
+                        <i class="fas fa-star me-2"></i>
+                        Rate {{ hospital.name }}
+                    </h2>
+                </div>
+                
+                <div class="card-body p-4">
+                    <!-- Hospital Information -->
+                    <div class="item-info">
+                        <div class="item-name">{{ hospital.name }}</div>
+                        <div class="item-details">
+                            <strong>Type:</strong> {{ hospital.get_type_display }}<br>
+                            <strong>Address:</strong> {{ hospital.address }}<br>
+                            <strong>Phone:</strong> {{ hospital.phone }}<br>
+                            <strong>Email:</strong> {{ hospital.email }}
+                            {% if hospital.specialties.all %}
+                            <br><strong>Specialties:</strong> 
+                            {% for specialty in hospital.specialties.all %}
+                                {{ specialty.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- User's Existing Rating (if any) -->
+                    {% if user_rating %}
+                    <div class="alert alert-info mb-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <div>
+                                <strong>Your Previous Rating:</strong>
+                                <div class="mt-1">
+                                    {% for i in "12345"|make_list %}
+                                        {% if forloop.counter <= user_rating.rating %}
+                                            <i class="fas fa-star text-warning"></i>
+                                        {% else %}
+                                            <i class="far fa-star text-muted"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                    <span class="ms-2">({{ user_rating.rating }}/5)</span>
+                                </div>
+                                {% if user_rating.review %}
+                                <div class="mt-2">
+                                    <strong>Your Review:</strong>
+                                    <p class="mb-0 fst-italic">"{{ user_rating.review }}"</p>
+                                </div>
+                                {% endif %}
+                                <small class="text-muted">Submitted on {{ user_rating.created_at|date:"M d, Y" }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Rating Form -->
+                    <form method="post" id="ratingForm" action="{% url 'rate_hospital' hospital.id %}"
+                          data-existing-rating="{% if user_rating %}{{ user_rating.rating }}{% endif %}"
+                          data-existing-review="{% if user_rating %}{{ user_rating.review|escapejs }}{% endif %}">
+                        {% csrf_token %}
+                        
+                        <div class="rating-container">
+                            <h4>{% if user_rating %}Update{% else %}How would you rate{% endif %} your experience at {{ hospital.name }}?</h4>
+                            
+                            <div class="star-rating">
+                                <input type="radio" name="rating" value="5" id="star5">
+                                <label for="star5">★</label>
+                                
+                                <input type="radio" name="rating" value="4" id="star4">
+                                <label for="star4">★</label>
+                                
+                                <input type="radio" name="rating" value="3" id="star3">
+                                <label for="star3">★</label>
+                                
+                                <input type="radio" name="rating" value="2" id="star2">
+                                <label for="star2">★</label>
+                                
+                                <input type="radio" name="rating" value="1" id="star1">
+                                <label for="star1">★</label>
+                            </div>
+                            
+                            <div class="rating-value" id="ratingValue">Select a rating</div>
+                        </div>
+                        
+                        <div class="review-section">
+                            <h4>Share your experience (optional)</h4>
+                            <textarea 
+                                name="review" 
+                                class="review-textarea" 
+                                placeholder="Tell us about your experience at {{ hospital.name }}. What went well? What could be improved?"
+                                maxlength="500"
+                            ></textarea>
+                            <small class="text-muted">Maximum 500 characters</small>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="submit-rating">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                {% if user_rating %}Update Rating{% else %}Submit Rating{% endif %}
+                            </button>
+                            <a href="{% url 'doctors_and_hospitals' %}" class="btn btn-secondary ms-3">
+                                <i class="fas fa-arrow-left me-2"></i>Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Existing Reviews Section -->
+            <div class="card shadow-lg mt-4">
+                <div class="card-header bg-info text-white text-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-comments me-2"></i>
+                        What Other Patients Say
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    {% if existing_reviews %}
+                        <div class="reviews-container">
+                            {% for review in existing_reviews %}
+                            <div class="review-item mb-4 p-3 border rounded">
+                                <div class="review-header d-flex justify-content-between align-items-start mb-2">
+                                    <div class="reviewer-info">
+                                        <strong class="text-primary">{{ review.user.name|default:review.user.username }}</strong>
+                                        <small class="text-muted d-block">{{ review.created_at|date:"M d, Y" }}</small>
+                                    </div>
+                                    <div class="rating-stars">
+                                        {% for i in "12345"|make_list %}
+                                            {% if forloop.counter <= review.rating %}
+                                                <i class="fas fa-star text-warning"></i>
+                                            {% else %}
+                                                <i class="far fa-star text-muted"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                        <span class="ms-2 text-muted">({{ review.rating }}/5)</span>
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    <p class="mb-0 fst-italic">"{{ review.review }}"</p>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-comments fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No reviews yet</h5>
+                            <p class="text-muted">Be the first to share your experience at {{ hospital.name }}!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ratingInputs = document.querySelectorAll('.star-rating input');
+    const ratingValue = document.getElementById('ratingValue');
+    const ratingForm = document.getElementById('ratingForm');
+    
+    // Update rating value display
+    ratingInputs.forEach(input => {
+        input.addEventListener('change', function() {
+            const value = this.value;
+            ratingValue.textContent = `${value} out of 5 stars`;
+            
+            // Update star colors
+            const labels = document.querySelectorAll('.star-rating label');
+            labels.forEach((label, index) => {
+                if (index < value) {
+                    label.style.color = '#f59e0b';
+                } else {
+                    label.style.color = '#ddd';
+                }
+            });
+        });
+    });
+    
+    // Pre-fill form if user has existing rating
+    var existingRating = ratingForm.dataset.existingRating;
+    var existingReview = ratingForm.dataset.existingReview;
+    
+    if (existingRating) {
+        // Set the rating
+        document.getElementById('star' + existingRating).checked = true;
+        ratingValue.textContent = existingRating + ' out of 5 stars';
+        
+        // Update star colors
+        var labels = document.querySelectorAll('.star-rating label');
+        for (var i = 0; i < labels.length; i++) {
+            if (i < existingRating) {
+                labels[i].style.color = '#f59e0b';
+            } else {
+                labels[i].style.color = '#ddd';
+            }
+        }
+        
+        // Set the review
+        if (existingReview) {
+            document.querySelector('textarea[name="review"]').value = existingReview;
+            // Trigger character counter update
+            var event = new Event('input');
+            document.querySelector('textarea[name="review"]').dispatchEvent(event);
+        }
+    }
+    
+    // Form validation
+    ratingForm.addEventListener('submit', function(e) {
+        const selectedRating = document.querySelector('input[name="rating"]:checked');
+        
+        if (!selectedRating) {
+            e.preventDefault();
+            alert('Please select a rating before submitting.');
+            return;
+        }
+    });
+    
+    // Character counter for review
+    const reviewTextarea = document.querySelector('textarea[name="review"]');
+    if (reviewTextarea) {
+        reviewTextarea.addEventListener('input', function() {
+            const remaining = 500 - this.value.length;
+            const counter = this.parentNode.querySelector('small');
+            if (counter) {
+                counter.textContent = `${remaining} characters remaining`;
+                if (remaining < 50) {
+                    counter.style.color = '#ef4444';
+                } else {
+                    counter.style.color = '#6b7280';
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

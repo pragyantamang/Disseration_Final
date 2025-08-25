@@ -1,0 +1,16 @@
+{% extends "user/base.html" %}
+{% load static %}
+{% block title %}Delete Hospital{% endblock %}
+{% block admin_content %}
+<section class="hospital-management" style="max-width: 600px; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center;">
+    <h2>Delete Hospital</h2>
+
+    <p>Are you sure you want to delete <strong>{{ hospital.name }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background-color: #dc3545; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">Yes, Delete</button>
+        <a href="{% url 'hospital_list' %}" style="margin-left: 15px; color: #6c757d;">Cancel</a>
+    </form>
+</section>
+{% endblock %}

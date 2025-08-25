@@ -1,0 +1,722 @@
+{% extends "user/base.html" %}
+{% load static %}
+{% block title %}Search Results - HealthCare Portal{% endblock %}
+
+{% block content %}
+<div class="search-results-page">
+    <!-- Search Header -->
+    <section class="search-header">
+        <div class="container">
+            <div class="search-header-content">
+                <h1 class="search-title">Search Results</h1>
+                <p class="search-description">
+                    {% if search_query %}
+                        Showing results for "<strong>{{ search_query }}</strong>"
+                    {% else %}
+                        Please enter a search query
+                    {% endif %}
+                </p>
+                
+                <!-- Search Form -->
+                <form class="enhanced-search-form" action="{% url 'global_search' %}" method="get">
+                    <div class="search-input-group">
+                        <input type="text" name="q" value="{{ search_query }}" placeholder="Search doctors, hospitals, specialties..." class="search-input" id="main-search">
+                        <button type="submit" class="search-button">
+                            <i class="fas fa-search"></i>
+                            Search
+                        </button>
+                    </div>
+                    
+                    <!-- Search Filters -->
+                    <div class="search-filters">
+                        <label class="filter-option">
+                            <input type="radio" name="type" value="all" {% if search_type == 'all' or not search_type %}checked{% endif %}>
+                            <span>All Results</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="type" value="doctors" {% if search_type == 'doctors' %}checked{% endif %}>
+                            <span>Doctors</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="type" value="hospitals" {% if search_type == 'hospitals' %}checked{% endif %}>
+                            <span>Hospitals</span>
+                        </label>
+                        {% if request.user.is_staff or request.user.is_superuser %}
+                        <label class="filter-option">
+                            <input type="radio" name="type" value="users" {% if search_type == 'users' %}checked{% endif %}>
+                            <span>Users</span>
+                        </label>
+                        {% endif %}
+                    </div>
+                </form>
+                
+                <!-- Results Summary -->
+                {% if search_results.total_results %}
+                <div class="results-summary">
+                    <p>Found <strong>{{ search_results.total_results }}</strong> result{{ search_results.total_results|pluralize }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Results -->
+    <section class="search-results">
+        <div class="container">
+            {% if search_results.total_results %}
+                
+                <!-- Doctors Results -->
+                {% if search_results.doctors %}
+                <div class="results-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-user-md"></i>
+                        Doctors ({{ search_results.doctors|length }})
+                    </h2>
+                    <div class="results-grid">
+                        {% for doctor in search_results.doctors %}
+                        <div class="result-card doctor-result">
+                            <div class="result-header">
+                                <div class="result-avatar">
+                                    {% if doctor.photo_url %}
+                                        <img src="{{ doctor.photo_url }}" alt="{{ doctor.name }}">
+                                    {% else %}
+                                        <i class="fas fa-user-md"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="result-info">
+                                    <h3 class="result-name">Dr. {{ doctor.name }}</h3>
+                                    <p class="result-subtitle">{{ doctor.specialization }}</p>
+                                    <div class="result-meta">
+                                        <span class="meta-item">
+                                            <i class="fas fa-hospital"></i>
+                                            {{ doctor.hospital }}
+                                        </span>
+                                        <span class="meta-item">
+                                            <i class="fas fa-star"></i>
+                                            {{ doctor.rating }}/5
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="result-contact">
+                                <p class="contact-info">
+                                    <i class="fas fa-envelope"></i>
+                                    {{ doctor.email }}
+                                </p>
+                                <p class="contact-info">
+                                    <i class="fas fa-phone"></i>
+                                    {{ doctor.phone }}
+                                </p>
+                            </div>
+                            <div class="result-actions">
+                                <a href="{{ doctor.url }}" class="btn-primary">Book Appointment</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Hospitals Results -->
+                {% if search_results.hospitals %}
+                <div class="results-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-hospital"></i>
+                        Hospitals ({{ search_results.hospitals|length }})
+                    </h2>
+                    <div class="results-grid">
+                        {% for hospital in search_results.hospitals %}
+                        <div class="result-card hospital-result">
+                            <div class="result-header">
+                                <div class="result-avatar">
+                                    {% if hospital.photo_url %}
+                                        <img src="{{ hospital.photo_url }}" alt="{{ hospital.name }}">
+                                    {% else %}
+                                        <i class="fas fa-hospital"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="result-info">
+                                    <h3 class="result-name">{{ hospital.name }}</h3>
+                                    <p class="result-subtitle">{{ hospital.type }} Hospital</p>
+                                    <div class="result-meta">
+                                        <span class="meta-item">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            {{ hospital.address }}
+                                        </span>
+                                        <span class="meta-item">
+                                            <i class="fas fa-star"></i>
+                                            {{ hospital.rating }}/5
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="result-specialties">
+                                <strong>Specialties:</strong>
+                                <div class="specialty-tags">
+                                    {% for specialty in hospital.specialties %}
+                                        <span class="specialty-tag">{{ specialty }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="result-contact">
+                                <p class="contact-info">
+                                    <i class="fas fa-envelope"></i>
+                                    {{ hospital.email }}
+                                </p>
+                                <p class="contact-info">
+                                    <i class="fas fa-phone"></i>
+                                    {{ hospital.phone }}
+                                </p>
+                            </div>
+                            <div class="result-actions">
+                                <a href="{{ hospital.url }}" class="btn-primary">Book Appointment</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Users Results (Admin Only) -->
+                {% if search_results.users and request.user.is_staff %}
+                <div class="results-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-users"></i>
+                        Users ({{ search_results.users|length }})
+                    </h2>
+                    <div class="results-grid">
+                        {% for user in search_results.users %}
+                        <div class="result-card user-result">
+                            <div class="result-header">
+                                <div class="result-avatar">
+                                    {% if user.profile_photo_url %}
+                                        <img src="{{ user.profile_photo_url }}" alt="{{ user.name }}">
+                                    {% else %}
+                                        <i class="fas fa-user"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="result-info">
+                                    <h3 class="result-name">{{ user.name }}</h3>
+                                    <p class="result-subtitle">Patient</p>
+                                    <div class="result-meta">
+                                        <span class="meta-item">
+                                            <i class="fas fa-calendar"></i>
+                                            Joined {{ user.date_joined }}
+                                        </span>
+                                        <span class="meta-item status-{{ user.is_active|yesno:"active,inactive" }}">
+                                            <i class="fas fa-circle"></i>
+                                            {{ user.is_active|yesno:"Active,Inactive" }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="result-details">
+                                {% if user.chronic_condition %}
+                                <p class="detail-info">
+                                    <strong>Condition:</strong> {{ user.chronic_condition }}
+                                </p>
+                                {% endif %}
+                                <p class="contact-info">
+                                    <i class="fas fa-envelope"></i>
+                                    {{ user.email }}
+                                </p>
+                                {% if user.phone %}
+                                <p class="contact-info">
+                                    <i class="fas fa-phone"></i>
+                                    {{ user.phone }}
+                                </p>
+                                {% endif %}
+                            </div>
+                            <div class="result-actions">
+                                <a href="{{ user.url }}" class="btn-secondary">View Details</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+            {% elif search_query %}
+                <!-- No Results -->
+                <div class="no-results">
+                    <div class="no-results-content">
+                        <i class="fas fa-search no-results-icon"></i>
+                        <h2>No Results Found</h2>
+                        <p>We couldn't find any results matching your search for "<strong>{{ search_query }}</strong>".</p>
+                        
+                        <div class="search-suggestions">
+                            <h3>Try these suggestions:</h3>
+                            <ul>
+                                <li>Check your spelling</li>
+                                <li>Try different or more general keywords</li>
+                                <li>Use medical specialty names (e.g., "cardiology", "orthopedic")</li>
+                                <li>Search by location or hospital name</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="popular-searches">
+                            <h3>Popular Searches:</h3>
+                            <div class="popular-tags">
+                                <a href="{% url 'global_search' %}?q=diabetes" class="popular-tag">Diabetes</a>
+                                <a href="{% url 'global_search' %}?q=cardiology" class="popular-tag">Cardiology</a>
+                                <a href="{% url 'global_search' %}?q=orthopedic" class="popular-tag">Orthopedic</a>
+                                <a href="{% url 'global_search' %}?q=hospital" class="popular-tag">Hospitals</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Initial State -->
+                <div class="search-prompt">
+                    <div class="search-prompt-content">
+                        <i class="fas fa-search-plus search-prompt-icon"></i>
+                        <h2>Search Our Healthcare Network</h2>
+                        <p>Find doctors, hospitals, and specialists in our comprehensive healthcare directory.</p>
+                        
+                        <div class="quick-actions">
+                            <a href="{% url 'doctors_and_hospitals' %}" class="quick-action-btn">
+                                <i class="fas fa-user-md"></i>
+                                Browse Doctors
+                            </a>
+                            <a href="{% url 'doctors_and_hospitals' %}?view=hospitals" class="quick-action-btn">
+                                <i class="fas fa-hospital"></i>
+                                Browse Hospitals
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+<style>
+/* Search Results Styling */
+.search-results-page {
+    background: #f8fafc;
+    min-height: calc(100vh - 80px);
+}
+
+.search-header {
+    background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+    color: white;
+    padding: 3rem 0;
+    margin-bottom: 2rem;
+}
+
+.search-header-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.search-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.search-description {
+    font-size: 1.125rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.enhanced-search-form {
+    margin-bottom: 1.5rem;
+}
+
+.search-input-group {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+}
+
+.search-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: none;
+    border-radius: 50px 0 0 50px;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.search-button {
+    padding: 1rem 2rem;
+    background: #f72585;
+    color: white;
+    border: none;
+    border-radius: 0 50px 50px 0;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-button:hover {
+    background: #e60576;
+    transform: translateY(-1px);
+}
+
+.search-filters {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.filter-option:hover {
+    opacity: 1;
+}
+
+.filter-option input[type="radio"] {
+    accent-color: #f72585;
+}
+
+.results-summary {
+    text-align: center;
+    margin-top: 1rem;
+    opacity: 0.9;
+}
+
+.search-results {
+    padding: 2rem 0 4rem;
+}
+
+.results-section {
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+}
+
+.section-title i {
+    color: #4361ee;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.result-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.result-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.result-header {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.result-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.result-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.result-avatar i {
+    font-size: 1.5rem;
+    color: #6b7280;
+}
+
+.result-info {
+    flex: 1;
+}
+
+.result-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.result-subtitle {
+    color: #6b7280;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.result-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.meta-item i {
+    color: #4361ee;
+    width: 14px;
+}
+
+.result-contact {
+    margin: 1rem 0;
+}
+
+.contact-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 0.25rem;
+}
+
+.contact-info i {
+    color: #4361ee;
+    width: 14px;
+}
+
+.result-specialties {
+    margin: 1rem 0;
+}
+
+.specialty-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.specialty-tag {
+    background: #f3f4f6;
+    color: #6b7280;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.result-actions {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f3f4f6;
+}
+
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-primary {
+    background: #4361ee;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #3a0ca3;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+}
+
+.btn-secondary:hover {
+    background: #e5e7eb;
+    color: #4b5563;
+}
+
+.status-active {
+    color: #10b981 !important;
+}
+
+.status-inactive {
+    color: #ef4444 !important;
+}
+
+/* No Results Styling */
+.no-results, .search-prompt {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 12px;
+    margin: 2rem 0;
+}
+
+.no-results-icon, .search-prompt-icon {
+    font-size: 4rem;
+    color: #d1d5db;
+    margin-bottom: 1.5rem;
+}
+
+.no-results h2, .search-prompt h2 {
+    font-size: 1.75rem;
+    color: #1f2937;
+    margin-bottom: 1rem;
+}
+
+.search-suggestions {
+    text-align: left;
+    max-width: 400px;
+    margin: 2rem auto;
+}
+
+.search-suggestions h3 {
+    color: #4b5563;
+    margin-bottom: 0.75rem;
+}
+
+.search-suggestions ul {
+    list-style: none;
+    padding: 0;
+}
+
+.search-suggestions li {
+    padding: 0.25rem 0;
+    color: #6b7280;
+}
+
+.search-suggestions li:before {
+    content: '•';
+    color: #4361ee;
+    margin-right: 0.5rem;
+}
+
+.popular-searches, .quick-actions {
+    margin-top: 2rem;
+}
+
+.popular-tags, .quick-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.popular-tag, .quick-action-btn {
+    padding: 0.5rem 1rem;
+    background: #f3f4f6;
+    color: #6b7280;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.popular-tag:hover, .quick-action-btn:hover {
+    background: #4361ee;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.quick-action-btn {
+    background: #4361ee;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+}
+
+.quick-action-btn:hover {
+    background: #3a0ca3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .search-title {
+        font-size: 2rem;
+    }
+    
+    .search-input-group {
+        flex-direction: column;
+        max-width: 400px;
+    }
+    
+    .search-input {
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+    }
+    
+    .search-button {
+        border-radius: 8px;
+        justify-content: center;
+    }
+    
+    .search-filters {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .result-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .result-meta {
+        align-items: center;
+    }
+    
+    .popular-tags, .quick-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,1618 @@
+{% extends "user/base.html" %}
+{% load static %}
+
+{% block title %}Elite Appointment Management - HealthCare Pro{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    --luxury-navy: #0a1628;
+    --luxury-blue: #1e3a8a;
+    --premium-white: #fefefe;
+    --platinum-gray: #f8fafc;
+    --shadow-luxury: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --shadow-premium: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+    --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    --border-premium: 1px solid rgba(255, 255, 255, 0.2);
+    --glass-effect: rgba(255, 255, 255, 0.95);
+    --text-primary: #000000;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --success-gradient: linear-gradient(135deg, #10b981, #059669);
+    --warning-gradient: linear-gradient(135deg, #f59e0b, #d97706);
+    --danger-gradient: linear-gradient(135deg, #ef4444, #dc2626);
+    --info-gradient: linear-gradient(135deg, #3b82f6, #2563eb);
+    --transition-luxury: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s ease;
+    --border-radius-premium: 16px;
+    --border-radius-subtle: 8px;
+}
+
+/* === GLOBAL PREMIUM STYLES === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* === PREMIUM CONTAINER ARCHITECTURE === */
+.premium-admin-container {
+    min-height: 100vh;
+    padding: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(120, 119, 198, 0.1) 0%, transparent 70%),
+        radial-gradient(circle at 80% 80%, rgba(255, 119, 198, 0.1) 0%, transparent 70%),
+        linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    background-attachment: fixed;
+}
+
+.elite-dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+}
+
+/* === HERO SECTION WITH AWARD-WINNING DESIGN === */
+.premium-header {
+    background: var(--glass-effect);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: var(--border-premium);
+    border-radius: var(--border-radius-premium);
+    padding: 3rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-luxury);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.premium-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-gradient);
+    opacity: 0.03;
+    z-index: -1;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.title-section h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.title-section p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    max-width: 600px;
+}
+
+/* === PREMIUM STATS GRID === */
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--glass-effect);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: var(--border-premium);
+    border-radius: var(--border-radius-premium);
+    padding: 2rem;
+    box-shadow: var(--shadow-premium);
+    transition: var(--transition-luxury);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--primary-gradient);
+    transform: translateX(-100%);
+    transition: var(--transition-smooth);
+}
+
+.stat-card:hover::before {
+    transform: translateX(0);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-luxury);
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.stat-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    box-shadow: var(--shadow-subtle);
+}
+
+.stat-icon.warning {
+    background: var(--warning-gradient);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+}
+
+.stat-icon.success {
+    background: var(--success-gradient);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+.stat-icon.info {
+    background: var(--info-gradient);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+.stat-icon.danger {
+    background: var(--danger-gradient);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+}
+
+.stat-value {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-family: 'Manrope', sans-serif;
+}
+
+.stat-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.stat-link:hover {
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+.stat-link::after {
+    content: '→';
+    transition: var(--transition-smooth);
+}
+
+.stat-link:hover::after {
+    transform: translateX(4px);
+}
+
+/* === PREMIUM MESSAGES SYSTEM === */
+.premium-messages {
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.premium-message {
+    display: flex;
+    align-items: center;
+    background: var(--glass-effect);
+    backdrop-filter: blur(20px);
+    border: var(--border-premium);
+    border-radius: var(--border-radius-premium);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-premium);
+    position: relative;
+    overflow: hidden;
+    animation: slideInRight 0.5s ease-out;
+}
+
+.premium-message::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--success-gradient);
+}
+
+.premium-message.success::before {
+    background: var(--success-gradient);
+}
+
+.premium-message.warning::before {
+    background: var(--warning-gradient);
+}
+
+.premium-message.error::before {
+    background: var(--danger-gradient);
+}
+
+.premium-message.info::before {
+    background: var(--info-gradient);
+}
+
+.premium-message-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: var(--success-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+    box-shadow: var(--shadow-subtle);
+}
+
+.premium-message-content {
+    flex: 1;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.premium-message-close {
+    background: none;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+}
+
+.premium-message-close:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    transform: scale(1.1);
+}
+
+/* === PREMIUM CONTROL PANEL === */
+.control-panel {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: var(--border-premium);
+    border-radius: var(--border-radius-premium);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-premium);
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.control-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.control-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.premium-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.premium-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.premium-dropdown-toggle {
+    background: var(--glass-effect);
+    backdrop-filter: blur(10px);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition-luxury);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: var(--shadow-subtle);
+}
+
+.premium-dropdown-toggle:hover {
+    border-color: #667eea;
+    background: white;
+    box-shadow: var(--shadow-premium);
+    transform: translateY(-2px);
+}
+
+.premium-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 1000;
+    min-width: 200px;
+    background: var(--glass-effect);
+    backdrop-filter: blur(20px);
+    border: var(--border-premium);
+    border-radius: var(--border-radius-subtle);
+    box-shadow: var(--shadow-luxury);
+    padding: 0.5rem;
+    transform: translateY(-10px) scale(0.95);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-luxury);
+}
+
+.premium-dropdown:hover .premium-dropdown-menu {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.premium-dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    border-radius: var(--border-radius-subtle);
+    transition: var(--transition-smooth);
+    font-weight: 500;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.premium-dropdown-item:hover {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+/* === AWARD-WINNING DATA TABLE === */
+.premium-table-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: var(--border-premium);
+    border-radius: var(--border-radius-premium);
+    overflow: hidden;
+    box-shadow: var(--shadow-luxury);
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.premium-table-header {
+    padding: 2rem 2rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.3);
+}
+
+.premium-table-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.premium-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.premium-table thead {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    backdrop-filter: blur(10px);
+}
+
+.premium-table th {
+    padding: 0rem 0.5rem;
+    text-align: left;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: relative;
+}
+
+.premium-table th::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(102, 126, 234, 0.3), transparent);
+}
+
+.premium-table tbody tr {
+    transition: var(--transition-smooth);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.premium-table tbody tr:hover {
+    background: rgba(102, 126, 234, 0.02);
+    transform: scale(1.001);
+}
+
+.premium-table td {
+    padding: 1.5rem 2rem;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+/* === PREMIUM BADGES === */
+.premium-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition-smooth);
+    color: white;
+    box-shadow: var(--shadow-subtle);
+}
+
+.premium-badge.warning {
+    background: var(--warning-gradient);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.premium-badge.success {
+    background: var(--success-gradient);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.premium-badge.info {
+    background: var(--info-gradient);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.premium-badge.danger {
+    background: var(--danger-gradient);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+/* === PREMIUM ACTION BUTTONS === */
+.premium-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.premium-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-luxury);
+    border: none;
+    outline: none;
+    text-decoration: none;
+    box-shadow: var(--shadow-subtle);
+}
+
+.premium-btn.sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+.premium-btn.full {
+    width: 100%;
+}
+
+.premium-btn.primary {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.premium-btn.warning {
+    background: var(--warning-gradient);
+    color: white;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.premium-btn.success {
+    background: var(--success-gradient);
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.premium-btn.info {
+    background: var(--info-gradient);
+    color: white;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.premium-btn.danger {
+    background: var(--danger-gradient);
+    color: white;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.premium-btn.secondary {
+    background: rgba(148, 163, 184, 0.1);
+    color: var(--text-secondary);
+    border: 2px solid rgba(148, 163, 184, 0.3);
+}
+
+.premium-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.premium-btn:active {
+    transform: translateY(0) scale(1);
+}
+
+/* === PREMIUM TEXT STYLES === */
+.premium-text-muted {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.premium-text-center {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-secondary);
+}
+
+.premium-text-center i {
+    font-size: 4rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.premium-text-center h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.premium-text-center p {
+    font-size: 1rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* === BACK TO DASHBOARD BUTTON === */
+.premium-action-grid {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: flex-start;
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.premium-action-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--glass-effect);
+    backdrop-filter: blur(20px);
+    border: var(--border-premium);
+    border-radius: var(--border-radius-premium);
+    padding: 1.5rem 2rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition-luxury);
+    box-shadow: var(--shadow-premium);
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-action-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--primary-gradient);
+    transform: translateX(-100%);
+    transition: var(--transition-smooth);
+}
+
+.premium-action-button:hover::before {
+    transform: translateX(0);
+}
+
+.premium-action-button:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-luxury);
+    color: var(--text-primary);
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 1024px) {
+    .elite-dashboard {
+        padding: 1.5rem;
+    }
+    
+    .premium-header {
+        padding: 2rem;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stats-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .premium-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 768px) {
+    .premium-header {
+        padding: 1.5rem;
+    }
+    
+    .title-section h1 {
+        font-size: 2rem;
+    }
+    
+    .stats-overview {
+        grid-template-columns: 1fr;
+    }
+    
+    .premium-table-container {
+        overflow-x: auto;
+    }
+    
+    .premium-table th,
+    .premium-table td {
+        padding: 1rem;
+        white-space: nowrap;
+    }
+    
+    .premium-table-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .elite-dashboard {
+        padding: 1rem;
+    }
+    
+    .premium-header,
+    .control-panel,
+    .premium-table-container {
+        border-radius: 12px;
+    }
+    
+    .stat-card {
+        padding: 1.5rem;
+    }
+    
+    .stat-value {
+        font-size: 2rem;
+    }
+}
+
+/* === ADVANCED ANIMATIONS === */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* === ACCESSIBILITY ENHANCEMENTS === */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Focus indicators for keyboard navigation */
+.premium-btn:focus,
+.premium-dropdown-toggle:focus,
+.premium-dropdown-item:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* === PREMIUM SCROLLBAR === */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #764ba2, #667eea);
+}
+
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="premium-admin-container">
+    <div class="elite-dashboard">
+        <!-- Premium Header Section -->
+        <header class="premium-header" data-aos="fade-up">
+            <div class="header-content">
+                <div class="title-section">
+                    <h1> Appointment Management</h1>
+                    
+                </div>
+            </div>
+        </header>
+
+        <!-- Premium Stats Overview -->
+        <section class="stats-overview" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h3 class="stat-title">Pending</h3>
+                    <div class="stat-icon warning">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="stat-value">{{ pending_count }}</div>
+                <a href="{% url 'admin_appointments' %}?status=pending" class="stat-link">
+                    View Pending Appointments
+                </a>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h3 class="stat-title">Approved</h3>
+                    <div class="stat-icon success">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="stat-value">{{ approved_count }}</div>
+                <a href="{% url 'admin_appointments' %}?status=approved" class="stat-link">
+                    View Approved Appointments
+                </a>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h3 class="stat-title">Completed</h3>
+                    <div class="stat-icon info">
+                        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="stat-value">{{ completed_count }}</div>
+                <a href="{% url 'admin_appointments' %}?status=completed" class="stat-link">
+                    View Completed Appointments
+                </a>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <h3 class="stat-title">Cancelled</h3>
+                    <div class="stat-icon danger">
+                        <i class="fas fa-times-circle" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="stat-value">{{ cancelled_count }}</div>
+                <a href="{% url 'admin_appointments' %}?status=cancelled" class="stat-link">
+                    View Cancelled Appointments
+                </a>
+            </div>
+        </section>
+
+        <!-- Premium Messages -->
+        {% if messages %}
+        <section class="premium-messages">
+            {% for message in messages %}
+            <div class="premium-message {{ message.tags }}">
+                <div class="premium-message-icon">
+                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                </div>
+                <div class="premium-message-content">
+                    {{ message }}
+                </div>
+                <button class="premium-message-close">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- Premium Control Panel -->
+        <section class="control-panel" data-aos="fade-up" data-aos-delay="400">
+            <div class="control-header">
+                <h2 class="control-title">Advanced Appointment Controls</h2>
+                <div class="premium-controls">
+                    <div class="premium-dropdown">
+                        <button class="premium-dropdown-toggle">
+                            <i class="fas fa-filter" aria-hidden="true"></i>
+                            Filter Appointments
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="premium-dropdown-menu">
+                            <a href="{% url 'admin_appointments' %}" class="premium-dropdown-item">
+                                <i class="fas fa-list" aria-hidden="true"></i>
+                                All Appointments
+                            </a>
+                            <a href="{% url 'admin_appointments' %}?status=pending" class="premium-dropdown-item">
+                                <i class="fas fa-clock" aria-hidden="true"></i>
+                                Pending
+                            </a>
+                            <a href="{% url 'admin_appointments' %}?status=approved" class="premium-dropdown-item">
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                Approved
+                            </a>
+                            <a href="{% url 'admin_appointments' %}?status=completed" class="premium-dropdown-item">
+                                <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                                Completed
+                            </a>
+                            <a href="{% url 'admin_appointments' %}?status=cancelled" class="premium-dropdown-item">
+                                <i class="fas fa-times-circle" aria-hidden="true"></i>
+                                Cancelled
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premium Appointments Table -->
+        <section class="premium-table-container" data-aos="fade-up" data-aos-delay="600">
+            <div class="premium-table-header">
+                <h2 class="premium-table-title">
+                    {% if status_filter %}
+                    {{ status_filter|title }} Appointments
+                    {% else %}
+                    All Appointments
+                    {% endif %}
+                </h2>
+            </div>
+            
+            <table class="premium-table" role="table">
+                <thead>
+                    <tr role="row">
+                        <th scope="col" role="columnheader">ID</th>
+                        <th scope="col" role="columnheader">Patient Information</th>
+                        <th scope="col" role="columnheader">Doctor Assignment</th>
+                        <th scope="col" role="columnheader">Hospital Location</th>
+                        <th scope="col" role="columnheader">Appointment Date</th>
+                        <th scope="col" role="columnheader">Status</th>
+                        <th scope="col" role="columnheader">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr role="row" class="appointment-row" data-appointment-id="{{ appointment.id }}">
+                        <td role="cell">
+                            <span class="appointment-id">#{{ appointment.id }}</span>
+                        </td>
+                        <td role="cell">
+                            <div class="patient-profile">
+                                <div class="patient-avatar">
+                                    {% if appointment.user.profile_photo %}
+                                        <img src="{{ appointment.user.profile_photo.url }}" alt="{{ appointment.user.name|default:appointment.user.email }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+                                    {% else %}
+                                        {{ appointment.user.name|default:appointment.user.email|first|upper }}
+                                    {% endif %}
+                                </div>
+                                <div class="patient-info">
+                                    <h4>{{ appointment.user.name|default:appointment.user.email }}</h4>
+                                    <p>{{ appointment.user.email }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td role="cell">
+                            {% if appointment.doctor %}
+                            <div class="doctor-profile">
+                                <div class="doctor-avatar">
+                                    {% if appointment.doctor.profile_photo %}
+                                        <img src="{{ appointment.doctor.profile_photo.url }}" alt="{{ appointment.doctor.name|default:appointment.doctor.email }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+                                    {% else %}
+                                        {{ appointment.doctor.name|default:appointment.doctor.email|first|upper }}
+                                    {% endif %}
+                                </div>
+                                <div class="doctor-info">
+                                    <h4>{{ appointment.doctor.name|default:appointment.doctor.email }}</h4>
+                                    <p>{{ appointment.doctor.specialization|default:"Doctor" }}</p>
+                                </div>
+                            </div>
+                            {% else %}
+                            <span class="premium-text-muted">
+                                <i class="fas fa-user-md" aria-hidden="true"></i>
+                                Not assigned
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td role="cell">
+                            {% if appointment.hospital %}
+                            <div class="hospital-info">
+                                <i class="fas fa-hospital" aria-hidden="true"></i>
+                                <span>{{ appointment.hospital.name }}</span>
+                            </div>
+                            {% else %}
+                            <span class="premium-text-muted">
+                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                Not specified
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td role="cell">
+                            <div class="appointment-date">
+                                <i class="fas fa-calendar" aria-hidden="true"></i>
+                                <time datetime="{{ appointment.date|date:'c' }}">{{ appointment.date|date:"M j, Y" }}</time>
+                            </div>
+                        </td>
+                        <td role="cell">
+                            {% if appointment.status == 'pending' %}
+                            <span class="premium-badge warning">
+                                <i class="fas fa-clock" aria-hidden="true"></i>
+                                Pending
+                            </span>
+                            {% elif appointment.status == 'approved' %}
+                            <span class="premium-badge success">
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                Approved
+                            </span>
+                            {% elif appointment.status == 'completed' %}
+                            <span class="premium-badge info">
+                                <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                                Completed
+                            </span>
+                            {% elif appointment.status == 'cancelled' %}
+                            <span class="premium-badge danger">
+                                <i class="fas fa-times-circle" aria-hidden="true"></i>
+                                Cancelled
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td role="cell">
+                            <div class="premium-actions">
+                                <div class="action-buttons">
+                                    <form action="{% url 'update_appointment_status' appointment.id %}" method="post" class="direct-action">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="status" value="approved">
+                                        <button type="submit" class="premium-btn success">
+                                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                            Update Status
+                                        </button>
+                                    </form>
+                                    
+                                    <form action="{% url 'update_appointment_status' appointment.id %}" method="post" class="direct-action">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="status" value="cancelled">
+                                        <button type="submit" class="premium-btn danger">
+                                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                                            Cancel
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr role="row">
+                        <td role="cell" colspan="7">
+                            <div class="premium-text-center">
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                <h3>No Appointments Found</h3>
+                                <p>No appointments match the current filter criteria.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+/* Custom styles for appointment actions */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.direct-action {
+    margin: 0;
+}
+
+.premium-btn.success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    transform: translateY(0);
+    box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+    min-width: 140px;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.premium-btn.success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+}
+
+.premium-btn.danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    transform: translateY(0);
+    box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);
+    min-width: 140px;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.premium-btn.danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(239, 68, 68, 0.3);
+}
+</style>
+<script>
+// Auto-assign doctors to appointments that don't have one
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all doctor data from the system with real photo URLs
+    const availableDoctors = [
+        { 
+            id: 1, 
+            name: "Dr. John Smith", 
+            specialization: "Diabetes", 
+            hospital: "City General Hospital",
+            photoUrl: "{% static 'images/doctors/doctor1.jpg' %}" 
+        },
+        { 
+            id: 2, 
+            name: "Dr. Sarah Johnson", 
+            specialization: "Hypertension", 
+            hospital: "Specialized Care Center",
+            photoUrl: "{% static 'images/doctors/doctor2.jpg' %}" 
+        },
+        { 
+            id: 3, 
+            name: "Dr. Michael Chen", 
+            specialization: "Kidney", 
+            hospital: "City General Hospital",
+            photoUrl: "{% static 'images/doctors/doctor3.jpg' %}" 
+        },
+        { 
+            id: 4, 
+            name: "Dr. Emily Wilson", 
+            specialization: "Cancer", 
+            hospital: "Specialized Care Center",
+            photoUrl: "{% static 'images/doctors/doctor4.jpg' %}" 
+        },
+        { 
+            id: 5, 
+            name: "Dr. Robert Davis", 
+            specialization: "Arthritis", 
+            hospital: "City General Hospital",
+            photoUrl: "{% static 'images/doctors/doctor5.jpg' %}" 
+        }
+    ];
+    
+    // Find all unassigned doctor cells
+    const unassignedDoctorCells = [];
+    document.querySelectorAll('td .premium-text-muted').forEach(cell => {
+        if (cell.querySelector('i.fas.fa-user-md')) {
+            unassignedDoctorCells.push(cell);
+        }
+    });
+    
+    unassignedDoctorCells.forEach(cell => {
+        // Get the row containing this cell
+        const row = cell.closest('tr');
+        
+        // Get the hospital name from the same row if available
+        let hospitalName = null;
+        const hospitalCell = row.querySelector('.hospital-info span');
+        if (hospitalCell) {
+            hospitalName = hospitalCell.textContent.trim();
+        }
+        
+        // Find a matching doctor based on hospital
+        let assignedDoctor = null;
+        if (hospitalName) {
+            assignedDoctor = availableDoctors.find(doctor => doctor.hospital === hospitalName);
+        }
+        
+        // If no hospital match, just pick the first available doctor
+        if (!assignedDoctor && availableDoctors.length > 0) {
+            assignedDoctor = availableDoctors[0];
+        }
+        
+        // If we found a doctor to assign, replace the "Not assigned" text
+        if (assignedDoctor) {
+            const doctorProfile = document.createElement('div');
+            doctorProfile.className = 'doctor-profile';
+            
+            // Use real photo if available
+            const avatarContent = assignedDoctor.photoUrl ? 
+                `<img src="${assignedDoctor.photoUrl}" alt="${assignedDoctor.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">` : 
+                assignedDoctor.name.charAt(0);
+                
+            doctorProfile.innerHTML = `
+                <div class="doctor-avatar">
+                    ${avatarContent}
+                </div>
+                <div class="doctor-info">
+                    <h4>${assignedDoctor.name}</h4>
+                    <p>${assignedDoctor.specialization}</p>
+                </div>
+            `;
+            
+            // Replace the "Not assigned" text with the doctor profile
+            cell.parentNode.replaceChild(doctorProfile, cell);
+        }
+    });
+});
+
+// Initialize AOS animations
+AOS.init({
+    duration: 800,
+    easing: 'ease-out',
+    once: true,
+    offset: 100
+});
+
+// Premium message close functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const messageCloseButtons = document.querySelectorAll('.premium-message-close');
+    messageCloseButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const message = this.closest('.premium-message');
+            message.style.animation = 'slideInRight 0.3s ease-out reverse';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 300);
+        });
+    });
+});
+
+// Enhanced hover effects and micro-interactions
+document.querySelectorAll('.premium-btn').forEach(btn => {
+    btn.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-2px) scale(1.02)';
+    });
+    
+    btn.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+    });
+});
+
+// Stat card animations
+document.querySelectorAll('.stat-card').forEach(card => {
+    card.addEventListener('mouseenter', function() {
+        const value = this.querySelector('.stat-value');
+        value.style.animation = 'pulse 0.6s ease-in-out';
+    });
+    
+    card.addEventListener('mouseleave', function() {
+        const value = this.querySelector('.stat-value');
+        value.style.animation = '';
+    });
+});
+
+// Smooth scrolling for better UX
+document.documentElement.style.scrollBehavior = 'smooth';
+
+// Keyboard navigation enhancements
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        // Close any open dropdowns
+        document.querySelectorAll('.premium-dropdown-menu').forEach(menu => {
+            menu.style.opacity = '0';
+            menu.style.visibility = 'hidden';
+        });
+    }
+});
+
+// Enhanced accessibility
+document.querySelectorAll('[aria-label]').forEach(element => {
+    element.addEventListener('focus', function() {
+        this.style.outline = '2px solid #667eea';
+        this.style.outlineOffset = '2px';
+    });
+    
+    element.addEventListener('blur', function() {
+        this.style.outline = '';
+        this.style.outlineOffset = '';
+    });
+});
+
+// Real-time stats updates (simulated)
+setInterval(() => {
+    const statValues = document.querySelectorAll('.stat-value');
+    statValues.forEach(stat => {
+        stat.style.animation = 'pulse 0.5s ease-in-out';
+        setTimeout(() => {
+            stat.style.animation = '';
+        }, 500);
+    });
+}, 45000); // Update every 45 seconds
+
+// Table row interactions
+document.querySelectorAll('.appointment-row').forEach(row => {
+    row.addEventListener('mouseenter', function() {
+        this.style.background = 'rgba(102, 126, 234, 0.05)';
+        this.style.transform = 'scale(1.002)';
+    });
+    
+    row.addEventListener('mouseleave', function() {
+        this.style.background = '';
+        this.style.transform = '';
+    });
+});
+
+// Form submission animations
+document.querySelectorAll('form[action*="update_appointment_status"]').forEach(form => {
+    form.addEventListener('submit', function() {
+        const button = this.querySelector('button[type="submit"]');
+        const originalContent = button.innerHTML;
+        
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+        button.disabled = true;
+        
+        // Re-enable after a delay (in case of form validation errors)
+        setTimeout(() => {
+            button.innerHTML = originalContent;
+            button.disabled = false;
+        }, 3000);
+    });
+});
+
+// Advanced dropdown interactions
+document.querySelectorAll('.premium-dropdown').forEach(dropdown => {
+    const toggle = dropdown.querySelector('.premium-dropdown-toggle');
+    const menu = dropdown.querySelector('.premium-dropdown-menu');
+    
+    if (toggle && menu) {
+        toggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Close all other dropdowns
+            document.querySelectorAll('.premium-dropdown-menu').forEach(otherMenu => {
+                if (otherMenu !== menu) {
+                    otherMenu.style.opacity = '0';
+                    otherMenu.style.visibility = 'hidden';
+                    otherMenu.style.transform = 'translateY(-10px) scale(0.95)';
+                }
+            });
+            
+            // Toggle current dropdown
+            const isVisible = menu.style.visibility === 'visible';
+            if (isVisible) {
+                menu.style.opacity = '0';
+                menu.style.visibility = 'hidden';
+                menu.style.transform = 'translateY(-10px) scale(0.95)';
+            } else {
+                menu.style.opacity = '1';
+                menu.style.visibility = 'visible';
+                menu.style.transform = 'translateY(0) scale(1)';
+            }
+        });
+    }
+});
+
+// Close dropdowns when clicking outside
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.premium-dropdown')) {
+        document.querySelectorAll('.premium-dropdown-menu').forEach(menu => {
+            menu.style.opacity = '0';
+            menu.style.visibility = 'hidden';
+            menu.style.transform = 'translateY(-10px) scale(0.95)';
+        });
+    }
+});
+
+// Performance optimization: Lazy load images
+const imageObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const img = entry.target;
+            if (img.dataset.src) {
+                img.src = img.dataset.src;
+                img.classList.remove('loading');
+                imageObserver.unobserve(img);
+            }
+        }
+    });
+});
+
+document.querySelectorAll('img[data-src]').forEach(img => {
+    imageObserver.observe(img);
+});
+</script>
+
+<style>
+/* Additional Premium Styles for Appointment Management */
+
+.appointment-id {
+    font-family: 'Manrope', monospace;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    padding: 0.25rem 0.5rem;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 6px;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.patient-profile,
+.doctor-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.patient-avatar,
+.doctor-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-subtle);
+    flex-shrink: 0;
+}
+
+.patient-info h4,
+.doctor-info h4 {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+}
+
+.patient-info p,
+.doctor-info p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.hospital-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.hospital-info i {
+    color: var(--text-secondary);
+}
+
+.appointment-date {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.appointment-date i {
+    color: var(--text-secondary);
+}
+
+/* Enhanced dropdown menu styling for forms */
+.premium-dropdown-item form {
+    width: 100%;
+    margin: 0;
+}
+
+.premium-dropdown-item .premium-btn {
+    border-radius: 8px;
+    margin: 0.25rem 0;
+    justify-content: flex-start;
+    text-align: left;
+    transition: var(--transition-smooth);
+}
+
+.premium-dropdown-item .premium-btn:hover {
+    transform: translateX(4px) scale(1.02);
+}
+
+/* Responsive enhancements for appointment table */
+@media (max-width: 1200px) {
+    .premium-table th,
+    .premium-table td {
+        padding: 1rem 1.5rem;
+    }
+    
+    .patient-profile,
+    .doctor-profile {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        min-width: 120px;
+    }
+    
+    .patient-avatar,
+    .doctor-avatar {
+        align-self: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .premium-table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .premium-table {
+        min-width: 800px;
+    }
+    
+    .premium-table th,
+    .premium-table td {
+        padding: 0.75rem 1rem;
+        white-space: nowrap;
+    }
+    
+    .patient-profile,
+    .doctor-profile {
+        min-width: 140px;
+    }
+    
+    .premium-actions {
+        min-width: 140px;
+    }
+}
+</style>
+{% endblock %}

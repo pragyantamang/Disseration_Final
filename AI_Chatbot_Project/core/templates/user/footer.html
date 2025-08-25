@@ -1,0 +1,414 @@
+<!-- core/templates/user/footer.html -->
+{% load static %}
+<footer class="modern-footer">
+    <div class="footer-top">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Section -->
+                <div class="footer-brand fade-in-element">
+                    <div class="footer-logo">
+                        <img src="{% static 'images/logo.png' %}" alt="Logo" class="footer-logo-img">
+                        <h3 class="footer-logo-text">HealthCare Portal</h3>
+                    </div>
+                    <p class="footer-tagline">Your comprehensive healthcare solution for finding specialized doctors and managing your health with world-class medical professionals.</p>
+                    <div class="footer-social" role="navigation" aria-label="Social media links">
+                        <a href="#" class="social-link" aria-label="Visit our Facebook page">
+                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            <span class="sr-only">Facebook</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Visit our Twitter page">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
+                            <span class="sr-only">Twitter</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Visit our LinkedIn page">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            <span class="sr-only">LinkedIn</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Visit our Instagram page">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                            <span class="sr-only">Instagram</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links fade-in-element" style="--delay: 0.1s">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-list staggered-list">
+                        <li class="staggered-item"><a href="{% url 'home' %}" class="footer-link"><i class="fas fa-chevron-right"></i>Home</a></li>
+                        <li class="staggered-item"><a href="{% url 'about' %}" class="footer-link"><i class="fas fa-chevron-right"></i>About Us</a></li>
+                        <li class="staggered-item"><a href="{% url 'services' %}" class="footer-link"><i class="fas fa-chevron-right"></i>Services</a></li>
+                        <li class="staggered-item"><a href="{% url 'contact' %}" class="footer-link"><i class="fas fa-chevron-right"></i>Contact</a></li>
+                        <li class="staggered-item"><a href="{% url 'doctors_and_hospitals' %}" class="footer-link"><i class="fas fa-chevron-right"></i>Find Doctors</a></li>
+                    </ul>
+                </div>
+
+                <!-- Medical Specialties -->
+                <div class="footer-specialties fade-in-element" style="--delay: 0.2s">
+                    <h4 class="footer-heading">Medical Specialties</h4>
+                    <ul class="footer-list staggered-list">
+                        <li class="staggered-item"><a href="{% url 'doctors_and_hospitals' %}?condition=kidney" class="footer-link"><i class="fas fa-chevron-right"></i>Nephrology</a></li>
+                        <li class="staggered-item"><a href="{% url 'doctors_and_hospitals' %}?condition=cancer" class="footer-link"><i class="fas fa-chevron-right"></i>Oncology</a></li>
+                        <li class="staggered-item"><a href="{% url 'doctors_and_hospitals' %}?condition=heart" class="footer-link"><i class="fas fa-chevron-right"></i>Cardiology</a></li>
+                        <li class="staggered-item"><a href="{% url 'doctors_and_hospitals' %}?condition=diabetes" class="footer-link"><i class="fas fa-chevron-right"></i>Endocrinology</a></li>
+                        <li class="staggered-item"><a href="{% url 'doctors_and_hospitals' %}?condition=asthma" class="footer-link"><i class="fas fa-chevron-right"></i>Pulmonology</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-contact fade-in-element" style="--delay: 0.3s">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="footer-list contact-list staggered-list">
+                        <li class="contact-item staggered-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Kathmandu, Jorpati, Nepal</span>
+                        </li>
+                        <li class="contact-item staggered-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>support@healthcareportal123.com</span>
+                        </li>
+                        <li class="contact-item staggered-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+91 1234 5678</span>
+                        </li>
+                        <li class="contact-item staggered-item">
+                            <i class="fas fa-clock"></i>
+                            <span>24/7 Support Available</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-container fade-in-element" style="--delay: 0.4s">
+                <div class="newsletter-content">
+                    <h4 class="newsletter-heading">Subscribe to Our Newsletter</h4>
+                    <p class="newsletter-text">Stay updated with the latest medical advancements and health tips</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form">
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input 
+                        type="email" 
+                        placeholder="Enter your email" 
+                        class="newsletter-input" 
+                        id="newsletter-email" 
+                        name="email"
+                        aria-describedby="newsletter-description"
+                        required
+                    >
+                    <button type="submit" class="newsletter-button">
+                        <span class="button-text">Subscribe</span>
+                        <span class="button-icon" aria-hidden="true"><i class="fas fa-paper-plane"></i></span>
+                    </button>
+                    <div id="newsletter-description" class="sr-only">
+                        Subscribe to receive updates about medical advancements and health tips
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+        <div class="container">
+            <p class="copyright">&copy; {% now "Y" %} HealthCare Portal. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#" class="footer-bottom-link">Privacy Policy</a>
+                <a href="#" class="footer-bottom-link">Terms of Service</a>
+                <a href="#" class="footer-bottom-link">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button 
+        id="back-to-top" 
+        class="back-to-top" 
+        aria-label="Back to top of page"
+        title="Scroll back to top of page"
+    >
+        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+        <span class="sr-only">Back to top</span>
+    </button>
+</footer>
+
+<!-- Footer Animations and Interactions with Accessibility -->
+<style>
+    /* Fade In Animation */
+    .fade-in-element {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+        transition-delay: var(--delay, 0s);
+    }
+    
+    .fade-in-element.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* Staggered List Animation */
+    .staggered-item {
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    
+    .staggered-item.visible {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+        position: fixed;
+        bottom: -60px;
+        right: 30px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        color: white;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--shadow-lg);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 99;
+        opacity: 0;
+    }
+    
+    .back-to-top.visible {
+        bottom: 30px;
+        opacity: 1;
+    }
+    
+    .back-to-top:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .back-to-top i {
+        transition: transform 0.3s ease;
+    }
+    
+    .back-to-top:hover i {
+        transform: translateY(-2px);
+    }
+    
+    /* Newsletter Button Animation */
+    .newsletter-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .button-icon {
+        transition: transform 0.3s ease;
+    }
+    
+    .newsletter-button:hover .button-icon {
+        transform: translateX(3px);
+    }
+    
+    /* Accessibility Enhancements */
+    .footer-link:focus,
+    .social-link:focus,
+    .newsletter-input:focus,
+    .newsletter-button:focus,
+    .footer-bottom-link:focus,
+    .back-to-top:focus {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+    }
+    
+    /* High contrast focus styles */
+    @media (forced-colors: active) {
+        .footer-link:focus,
+        .social-link:focus,
+        .newsletter-input:focus,
+        .newsletter-button:focus,
+        .footer-bottom-link:focus,
+        .back-to-top:focus {
+            outline: 3px solid HighlightText;
+        }
+    }
+    
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+        .fade-in-element {
+            transition: opacity 0.1s ease;
+            transform: none;
+        }
+        
+        .staggered-item {
+            transition: opacity 0.1s ease;
+            transform: none;
+        }
+        
+        .back-to-top {
+            transition: opacity 0.1s ease;
+        }
+        
+        .back-to-top:hover {
+            transform: none;
+        }
+        
+        .back-to-top i {
+            transition: none;
+        }
+        
+        .back-to-top:hover i {
+            transform: none;
+        }
+        
+        .button-icon {
+            transition: none;
+        }
+        
+        .newsletter-button:hover .button-icon {
+            transform: none;
+        }
+        
+        .footer-link:hover {
+            transform: none;
+        }
+        
+        .footer-link:hover i {
+            transform: none;
+        }
+        
+        .social-link:hover {
+            transform: none;
+        }
+    }
+    
+    /* Improved color contrast for accessibility */
+    .footer-link, .contact-item, .newsletter-text, .copyright {
+        color: var(--gray-700); /* Darker than original gray-600 for better contrast */
+    }
+    
+    /* Improve focus visibility for screen readers */
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Intersection Observer for fade-in elements
+        const fadeElements = document.querySelectorAll('.fade-in-element');
+        const staggeredItems = document.querySelectorAll('.staggered-item');
+        
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // If this is a parent with staggered items, animate them too
+                    if (entry.target.querySelector('.staggered-item')) {
+                        const items = entry.target.querySelectorAll('.staggered-item');
+                        items.forEach((item, index) => {
+                            setTimeout(() => {
+                                item.classList.add('visible');
+                            }, 100 * (index + 1));
+                        });
+                    }
+                    
+                    // Unobserve after animation
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        fadeElements.forEach(element => {
+            fadeObserver.observe(element);
+        });
+        
+        // Back to Top Button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Newsletter Form Submission
+        const newsletterForm = document.getElementById('newsletter-form');
+        const newsletterEmail = document.getElementById('newsletter-email');
+        
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (newsletterEmail.value) {
+                    // Show success message
+                    const button = newsletterForm.querySelector('.newsletter-button');
+                    const originalText = button.innerHTML;
+                    
+                    button.innerHTML = '<i class="fas fa-check"></i> Subscribed!';
+                    button.style.background = 'var(--gradient-green)';
+                    
+                    // Reset form after delay
+                    setTimeout(() => {
+                        newsletterForm.reset();
+                        button.innerHTML = originalText;
+                        button.style.background = '';
+                    }, 3000);
+                }
+            });
+        }
+        
+        // Add ripple effect to social links
+        const socialLinks = document.querySelectorAll('.social-link');
+        
+        socialLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple-effect');
+                this.appendChild(ripple);
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = `${size * 2}px`;
+                ripple.style.left = `${e.clientX - rect.left - size}px`;
+                ripple.style.top = `${e.clientY - rect.top - size}px`;
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    });
+</script>

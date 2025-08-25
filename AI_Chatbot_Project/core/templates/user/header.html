@@ -1,0 +1,501 @@
+<!-- core/templates/user/header.html -->
+{% load static %}
+<header class="modern-header">
+    <div class="container header-container">
+        <div class="logo-container">
+            <a href="{% url 'home' %}" class="logo-link">
+                <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo-image">
+                <span class="logo-text">HealthCare Portal</span>
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <!-- Admin Navigation -->
+                {% if request.user.is_authenticated and request.user.is_staff %}
+                    <li class="nav-item"><a href="{% url 'admin_dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">Dashboard</a></li>
+                    <li class="nav-item"><a href="{% url 'doctor_list' %}" class="nav-link {% if request.resolver_match.url_name == 'doctor_list' %}active{% endif %}">Doctors</a></li>
+                    <li class="nav-item"><a href="{% url 'admin_user_list' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_user_list' %}active{% endif %}">Users</a></li>
+                    <li class="nav-item"><a href="{% url 'hospital_list' %}" class="nav-link {% if request.resolver_match.url_name == 'hospital_list' %}active{% endif %}">Hospitals</a></li>
+                    <li class="nav-item"><a href="{% url 'admin_appointments' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_appointments' %}active{% endif %}">Appointments</a></li>
+                
+                <!-- Normal User Navigation -->
+                {% elif request.user.is_authenticated %}
+                    <li class="nav-item"><a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a></li>
+                    <li class="nav-item"><a href="{% url 'doctors_and_hospitals' %}" class="nav-link {% if request.resolver_match.url_name == 'doctors_and_hospitals' %}active{% endif %}">Find Doctors</a></li>
+                
+                <!-- Guest (Not Logged In) Navigation -->
+                {% else %}
+                    <li class="nav-item"><a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+                    <li class="nav-item"><a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+                    <li class="nav-item"><a href="{% url 'services' %}" class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}">Services</a></li>
+                    <li class="nav-item"><a href="{% url 'contact' %}" class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <!-- Enhanced Search Bar -->
+            <div class="search-wrapper">
+                <form class="search-form" action="{% url 'global_search' %}" method="get">
+                    <input type="text" name="q" placeholder="Search doctors, hospitals..." class="search-input" id="global-search" autocomplete="off">
+                    <button type="submit" class="search-button"><i class="fa fa-search"></i></button>
+                    <div class="search-suggestions" id="search-suggestions"></div>
+                </form>
+            </div>
+
+            <!-- User Actions -->
+            <div class="user-actions">
+                {% if request.user.is_authenticated %}
+                    <div class="user-menu">
+                        <div class="user-avatar">
+                            {% if request.user.profile_photo %}
+                                <img src="{{ request.user.profile_photo.url }}" alt="{{ request.user.username }}" class="avatar-image">
+                            {% else %}
+                                {{ request.user.username|first }}
+                            {% endif %}
+                        </div>
+                        <div class="user-dropdown">
+                            <a href="{% url 'profile' %}" class="dropdown-item">
+                                <i class="fas fa-user"></i> My Profile
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="{% url 'logout' %}" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{% url 'login' %}" class="login-button">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </a>
+                {% endif %}
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<script>
+    // Premium Header Interactions
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add item index to nav items for staggered animations
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach((item, index) => {
+            item.style.setProperty('--item-index', index);
+        });
+        
+        // User menu dropdown with enhanced interactions
+        const userAvatar = document.querySelector('.user-avatar');
+        if (userAvatar) {
+            userAvatar.addEventListener('click', function(e) {
+                e.preventDefault();
+                const dropdown = document.querySelector('.user-dropdown');
+                dropdown.classList.toggle('active');
+                
+                // Add ripple effect on click
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple-effect');
+                userAvatar.appendChild(ripple);
+                
+                const rect = userAvatar.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = `${size * 2}px`;
+                ripple.style.left = `${e.clientX - rect.left - size}px`;
+                ripple.style.top = `${e.clientY - rect.top - size}px`;
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.user-dropdown');
+            const userAvatar = document.querySelector('.user-avatar');
+            if (dropdown && userAvatar && !userAvatar.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+        
+        // Header scroll effect
+        const header = document.querySelector('.modern-header');
+        let lastScrollTop = 0;
+        
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+        
+        // Add ripple effect to all buttons and interactive elements
+        const interactiveElements = document.querySelectorAll('.nav-link, .login-button, .dropdown-item, .search-button');
+        
+        interactiveElements.forEach(element => {
+            element.addEventListener('click', createRippleEffect);
+        });
+        
+        function createRippleEffect(e) {
+            const element = this;
+            
+            // Only add ripple if it doesn't exist already
+            if (element.querySelector('.ripple-effect')) return;
+            
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple-effect');
+            element.appendChild(ripple);
+            
+            const rect = element.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = `${size * 2}px`;
+            ripple.style.left = `${e.clientX - rect.left - size}px`;
+            ripple.style.top = `${e.clientY - rect.top - size}px`;
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+        
+        // Enhanced Search Functionality with Autocomplete
+        const searchInput = document.getElementById('global-search');
+        const searchSuggestions = document.getElementById('search-suggestions');
+        let searchTimeout;
+        
+        if (searchInput && searchSuggestions) {
+            // Show suggestions on input
+            searchInput.addEventListener('input', function() {
+                const query = this.value.trim();
+                
+                if (searchTimeout) {
+                    clearTimeout(searchTimeout);
+                }
+                
+                if (query.length >= 2) {
+                    searchTimeout = setTimeout(() => {
+                        fetchSearchSuggestions(query);
+                    }, 300);
+                } else {
+                    hideSuggestions();
+                }
+            });
+            
+            // Handle focus events
+            searchInput.addEventListener('focus', function() {
+                if (this.value.trim().length >= 2) {
+                    fetchSearchSuggestions(this.value.trim());
+                }
+            });
+            
+            // Hide suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchSuggestions.contains(e.target)) {
+                    hideSuggestions();
+                }
+            });
+            
+            // Handle keyboard navigation
+            searchInput.addEventListener('keydown', function(e) {
+                const suggestions = searchSuggestions.querySelectorAll('.suggestion-item');
+                const activeSuggestion = searchSuggestions.querySelector('.suggestion-item.active');
+                let activeIndex = -1;
+                
+                if (activeSuggestion) {
+                    activeIndex = Array.from(suggestions).indexOf(activeSuggestion);
+                }
+                
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    if (activeIndex < suggestions.length - 1) {
+                        if (activeSuggestion) activeSuggestion.classList.remove('active');
+                        suggestions[activeIndex + 1].classList.add('active');
+                    }
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    if (activeIndex > 0) {
+                        if (activeSuggestion) activeSuggestion.classList.remove('active');
+                        suggestions[activeIndex - 1].classList.add('active');
+                    }
+                } else if (e.key === 'Enter' && activeSuggestion) {
+                    e.preventDefault();
+                    activeSuggestion.click();
+                } else if (e.key === 'Escape') {
+                    hideSuggestions();
+                }
+            });
+        }
+        
+        function fetchSearchSuggestions(query) {
+            fetch(`/api/search/suggestions/?q=${encodeURIComponent(query)}`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                displaySuggestions(data.suggestions);
+            })
+            .catch(error => {
+                console.error('Search suggestions error:', error);
+                hideSuggestions();
+            });
+        }
+        
+        function displaySuggestions(suggestions) {
+            if (!suggestions || suggestions.length === 0) {
+                hideSuggestions();
+                return;
+            }
+            
+            let html = '';
+            suggestions.forEach(suggestion => {
+                html += `
+                    <div class="suggestion-item" data-text="${suggestion.text}" data-type="${suggestion.type}">
+                        <i class="${suggestion.icon}"></i>
+                        <div class="suggestion-content">
+                            <div class="suggestion-text">${suggestion.text}</div>
+                            <div class="suggestion-subtitle">${suggestion.subtitle}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            searchSuggestions.innerHTML = html;
+            searchSuggestions.style.display = 'block';
+            
+            // Add click handlers to suggestions
+            searchSuggestions.querySelectorAll('.suggestion-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    const type = this.getAttribute('data-type');
+                    
+                    searchInput.value = text;
+                    hideSuggestions();
+                    
+                    // Submit the search form
+                    searchInput.closest('form').submit();
+                });
+                
+                // Add hover effect
+                item.addEventListener('mouseenter', function() {
+                    searchSuggestions.querySelectorAll('.suggestion-item').forEach(s => s.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+        
+        function hideSuggestions() {
+            searchSuggestions.style.display = 'none';
+            searchSuggestions.innerHTML = '';
+        }
+    });
+    
+    // Enhanced mobile menu toggle with animations
+    function toggleMenu() {
+        const mainNav = document.querySelector('.main-nav');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const body = document.body;
+        
+        mainNav.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+        
+        // Toggle body scroll
+        if (mainNav.classList.contains('active')) {
+            body.style.overflow = 'hidden';
+        } else {
+            body.style.overflow = '';
+        }
+    }
+</script>
+
+<!-- Add ripple effect styles and accessibility enhancements -->
+<style>
+    .ripple-effect {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.5);
+        transform: scale(0);
+        animation: ripple 0.6s linear;
+        pointer-events: none;
+        z-index: 0;
+    }
+    
+    @keyframes ripple {
+        to {
+            transform: scale(2);
+            opacity: 0;
+        }
+    }
+    
+    .nav-link, .login-button, .dropdown-item, .search-button, .user-avatar {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    /* Accessibility Enhancements */
+    .nav-link:focus,
+    .login-button:focus,
+    .dropdown-item:focus,
+    .search-button:focus,
+    .search-input:focus,
+    .user-avatar:focus {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+    }
+    
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+        .ripple-effect {
+            animation: none;
+        }
+        
+        .logo-link:hover .logo-image {
+            transform: none;
+        }
+        
+        .logo-link:hover .logo-text::after {
+            transition: none;
+        }
+        
+        .nav-link::before {
+            transition: none;
+        }
+        
+        .login-button::before {
+            transition: none;
+        }
+        
+        .login-button:hover {
+            transform: none;
+        }
+        
+        .user-avatar:hover {
+            transform: none;
+        }
+        
+        .user-dropdown {
+            transition: opacity 0.1s ease, visibility 0.1s ease;
+        }
+    }
+    
+    /* Skip to content link for keyboard users */
+    .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--primary-color);
+        color: white;
+        padding: 8px 16px;
+        z-index: var(--z-maximum);
+        transition: top 0.2s ease;
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
+    }
+    
+    .skip-link:focus {
+        top: 0;
+        outline: none;
+    }
+    
+    /* Enhanced Search Suggestions Styling */
+    .search-wrapper {
+        position: relative;
+    }
+    
+    .search-suggestions {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+        box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        display: none;
+        z-index: 1000;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .suggestion-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border-bottom: 1px solid #f3f4f6;
+    }
+    
+    .suggestion-item:last-child {
+        border-bottom: none;
+    }
+    
+    .suggestion-item:hover,
+    .suggestion-item.active {
+        background: #f8fafc;
+        border-left: 3px solid #4361ee;
+    }
+    
+    .suggestion-item i {
+        width: 18px;
+        color: #6b7280;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+    
+    .suggestion-item:hover i,
+    .suggestion-item.active i {
+        color: #4361ee;
+    }
+    
+    .suggestion-content {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .suggestion-text {
+        font-weight: 600;
+        color: #1f2937;
+        font-size: 14px;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .suggestion-subtitle {
+        color: #6b7280;
+        font-size: 12px;
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    /* Search input focus state */
+    .search-input:focus {
+        border-radius: 8px 8px 0 0;
+    }
+    
+    .search-input:focus + .search-button {
+        border-radius: 0 8px 0 0;
+    }
+</style>
+
+<!-- Skip to content link for accessibility -->
+<a href="#main-content" class="skip-link">Skip to content</a>

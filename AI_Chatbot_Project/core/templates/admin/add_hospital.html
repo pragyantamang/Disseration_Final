@@ -1,0 +1,167 @@
+{% extends "user/base.html" %}
+{% load static %}
+
+{% block title %}Add Hospital - Premium Healthcare Portal{% endblock %}
+
+{% block extra_head %}
+<!-- Premium fonts for forms -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/premium-forms.css' %}">
+{% endblock %}
+
+{% block admin_content %}
+<!-- Premium Form Container -->
+<div class="premium-form-container">
+    <!-- Dynamic Background -->
+    <div class="premium-form-background">
+        <div class="floating-medical-elements">
+            <div class="medical-element element-1"><i class="fas fa-hospital"></i></div>
+            <div class="medical-element element-2"><i class="fas fa-ambulance"></i></div>
+            <div class="medical-element element-3"><i class="fas fa-heartbeat"></i></div>
+            <div class="medical-element element-4"><i class="fas fa-procedures"></i></div>
+            <div class="medical-element element-5"><i class="fas fa-prescription-bottle-alt"></i></div>
+            <div class="medical-element element-6"><i class="fas fa-first-aid"></i></div>
+        </div>
+        <div class="gradient-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+    </div>
+
+    <div class="premium-form-content">
+        <div class="premium-form-card">
+            <div class="premium-form-header">
+                <div class="premium-brand-section">
+                    <div class="premium-logo-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                </div>
+                <h1 class="premium-form-title">Add New Hospital</h1>
+                <p class="premium-form-subtitle">Add a new healthcare facility to the network</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" class="premium-form">
+                {% csrf_token %}
+                
+                <div class="premium-form-grid">
+                    {% for field in form %}
+                    <div class="premium-form-group {% if field.name in 'description,address,specialties' %}full-width{% endif %}">
+                        <label for="{{ field.id_for_label }}" class="premium-form-label">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                            <span class="premium-required">*</span>
+                            {% endif %}
+                        </label>
+                        
+                        {{ field }}
+                        
+                        {% if field.help_text %}
+                        <div class="premium-help-text">{{ field.help_text }}</div>
+                        {% endif %}
+                        
+                        {% if field.errors %}
+                        <div class="premium-error-message">{{ field.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="premium-form-actions">
+                    <button type="submit" class="premium-btn premium-btn-primary">
+                        <span>Add Hospital</span>
+                        <i class="fas fa-plus premium-btn-icon"></i>
+                    </button>
+                    <a href="{% url 'hospital_list' %}" class="premium-btn premium-btn-secondary">
+                        <span>Cancel</span>
+                        <i class="fas fa-times premium-btn-icon"></i>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add icons to form inputs based on field type
+        const iconMap = {
+            'name': 'hospital',
+            'email': 'envelope',
+            'phone': 'phone',
+            'address': 'map-marker-alt',
+            'type': 'building',
+            'rating': 'star',
+            'photo': 'image',
+            'description': 'info-circle',
+            'specialties': 'list-ul'
+        };
+        
+        // Add icons and enhance styling for form fields
+        document.querySelectorAll('.premium-form-group').forEach(group => {
+            const label = group.querySelector('label');
+            const fieldName = label.getAttribute('for').split('-').pop();
+            const icon = iconMap[fieldName] || 'clipboard-list';
+            
+            // Get the input/select/textarea
+            const input = group.querySelector('input, select, textarea');
+            
+            if (input) {
+                // Add appropriate classes
+                if (input.tagName === 'SELECT') {
+                    input.classList.add('premium-form-select');
+                } else if (input.tagName === 'TEXTAREA') {
+                    input.classList.add('premium-form-textarea');
+                } else if (input.type === 'file') {
+                    input.classList.add('premium-file-input');
+                    
+                    // Create custom file input UI
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'premium-file-input-wrapper';
+                    
+                    const fileNameDisplay = document.createElement('div');
+                    fileNameDisplay.className = 'premium-file-name';
+                    fileNameDisplay.textContent = 'No file selected';
+                    
+                    input.addEventListener('change', function() {
+                        if (this.files.length > 0) {
+                            fileNameDisplay.textContent = this.files[0].name;
+                        } else {
+                            fileNameDisplay.textContent = 'No file selected';
+                        }
+                    });
+                    
+                    // Replace the input with our custom UI
+                    input.parentNode.insertBefore(wrapper, input);
+                    wrapper.appendChild(input);
+                    wrapper.appendChild(fileNameDisplay);
+                } else {
+                    input.classList.add('premium-form-input');
+                    
+                    // Add icon
+                    const iconElement = document.createElement('div');
+                    iconElement.className = 'premium-input-icon';
+                    iconElement.innerHTML = `<i class="fas fa-${icon}"></i>`;
+                    input.parentNode.insertBefore(iconElement, input.nextSibling);
+                }
+            }
+        });
+        
+        // Handle multiple select for specialties
+        const specialtiesSelect = document.querySelector('select[name="specialties"]');
+        if (specialtiesSelect && specialtiesSelect.multiple) {
+            specialtiesSelect.classList.add('premium-multi-select');
+            specialtiesSelect.setAttribute('size', '5');
+            
+            // Add help text if not already present
+            const helpText = specialtiesSelect.parentNode.querySelector('.premium-help-text');
+            if (!helpText) {
+                const newHelpText = document.createElement('div');
+                newHelpText.className = 'premium-help-text';
+                newHelpText.textContent = 'Hold Ctrl (or Cmd on Mac) to select multiple specialties';
+                specialtiesSelect.parentNode.appendChild(newHelpText);
+            }
+        }
+    });
+</script>
+{% endblock %}

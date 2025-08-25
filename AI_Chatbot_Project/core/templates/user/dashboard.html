@@ -1,0 +1,2874 @@
+{% extends "user/base.html" %}
+{% load static %}
+{% block title %}Healthcare Dashboard - World-Class Medical Care{% endblock %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Premium World-Class Dashboard Design System */
+    :root {
+        /* Core Brand Colors */
+        --primary-color: #4361ee;
+        --primary-light: #4895ef;
+        --primary-dark: #3a0ca3;
+        --secondary-color: #4cc9f0;
+        --accent-color: #f72585;
+        --success-color: #06d6a0;
+        --warning-color: #ffd166;
+        --danger-color: #ef476f;
+        
+        /* Neutral Palette */
+        --neutral-50: #fafafa;
+        --neutral-100: #f5f5f5;
+        --neutral-200: #e5e5e5;
+        --neutral-300: #d4d4d4;
+        --neutral-400: #a3a3a3;
+        --neutral-500: #737373;
+        --neutral-600: #525252;
+        --neutral-700: #404040;
+        --neutral-800: #262626;
+        --neutral-900: #171717;
+        
+        /* Premium Gradients */
+        --primary-gradient: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+        --secondary-gradient: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%);
+        --accent-gradient: linear-gradient(135deg, #f72585 0%, #b5179e 100%);
+        --success-gradient: linear-gradient(135deg, #06d6a0 0%, #1b9aaa 100%);
+        --warning-gradient: linear-gradient(135deg, #ffd166 0%, #f4a261 100%);
+        --danger-gradient: linear-gradient(135deg, #ef476f 0%, #d90429 100%);
+        --luxury-gradient: linear-gradient(135deg, #c9d6ff 0%, #e2e2e2 100%);
+        --dark-gradient: linear-gradient(135deg, #2d3436 0%, #000000 100%);
+        
+        /* Shadows */
+        --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+        --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.06);
+        --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.05);
+        --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.08), 0 10px 10px -5px rgba(0,0,0,0.04);
+        --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+        --shadow-inner: inset 0 2px 4px 0 rgba(0,0,0,0.06);
+        --shadow-outline: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        
+        /* Premium Glow Effects */
+        --glow-primary: 0 0 20px rgba(67, 97, 238, 0.3);
+        --glow-accent: 0 0 20px rgba(247, 37, 133, 0.3);
+        --glow-success: 0 0 20px rgba(6, 214, 160, 0.3);
+        
+        /* Borders */
+        --border-radius-sm: 0.375rem;
+        --border-radius: 0.5rem;
+        --border-radius-md: 0.75rem;
+        --border-radius-lg: 1rem;
+        --border-radius-xl: 1.5rem;
+        --border-radius-2xl: 2rem;
+        --border-radius-full: 9999px;
+        
+        /* Typography */
+        --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --font-display: 'Playfair Display', Georgia, serif;
+        
+        /* Transitions */
+        --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        
+        /* Glass Effects */
+        --glass-bg: rgba(255, 255, 255, 0.95);
+        --glass-border: rgba(255, 255, 255, 0.3);
+        --glass-blur: blur(20px);
+    }
+
+    /* Dashboard Container */
+    .dashboard-wrapper {
+        padding: 0;
+        min-height: 100vh;
+        background-color: var(--neutral-50);
+        position: relative;
+        overflow: hidden;
+        font-family: var(--font-sans);
+        color: var(--neutral-800);
+    }
+
+    .dashboard-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="rgba(67,97,238,0.02)"/><circle cx="37" cy="37" r="1.5" fill="rgba(76,201,240,0.02)"/><circle cx="45" cy="5" r="1" fill="rgba(67,97,238,0.02)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        opacity: 0.6;
+        animation: float 60s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    .dashboard-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 2rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        25% { transform: translateY(-5px) rotate(0.25deg); }
+        50% { transform: translateY(0px) rotate(0.5deg); }
+        75% { transform: translateY(5px) rotate(0.25deg); }
+    }
+
+    /* Utility Classes */
+    .text-gradient {
+        background-image: var(--primary-gradient);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+
+    .text-accent {
+        color: var(--accent-color);
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+        opacity: 0;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.8s var(--transition-bounce) forwards;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    .animate-delay-1 { animation-delay: 0.1s; }
+    .animate-delay-2 { animation-delay: 0.2s; }
+    .animate-delay-3 { animation-delay: 0.3s; }
+    .animate-delay-4 { animation-delay: 0.4s; }
+    .animate-delay-5 { animation-delay: 0.5s; }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+        from { 
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Hero Welcome Section */
+    .hero-section {
+        position: relative;
+        margin-bottom: 5rem;
+        overflow: hidden;
+        border-radius: var(--border-radius-xl);
+        background-image: linear-gradient(135deg, rgba(67, 97, 238, 0.03) 0%, rgba(76, 201, 240, 0.03) 100%);
+    }
+
+    .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .hero-background::before {
+        content: '';
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(67, 97, 238, 0.08) 0%, rgba(76, 201, 240, 0) 70%);
+        top: -400px;
+        right: -200px;
+        animation: pulse 15s infinite alternate ease-in-out;
+    }
+
+    .hero-background::after {
+        content: '';
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(247, 37, 133, 0.08) 0%, rgba(247, 37, 133, 0) 70%);
+        bottom: -300px;
+        left: -100px;
+        animation: pulse 15s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.05); opacity: 0.8; }
+        100% { transform: scale(1); opacity: 0.5; }
+    }
+
+    .hero-welcome {
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        -webkit-backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--border-radius-xl);
+        padding: 4rem 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        margin: 2rem 0;
+    }
+
+    .hero-welcome::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: var(--primary-gradient);
+    }
+
+    .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .hero-welcome h1 {
+        font-family: var(--font-display);
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: var(--primary-gradient);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-welcome h1 span {
+        display: block;
+        font-family: var(--font-sans);
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--accent-color);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        -webkit-text-fill-color: var(--accent-color);
+    }
+
+    .hero-welcome p {
+        font-size: 1.25rem;
+        color: var(--neutral-600);
+        margin-bottom: 2.5rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.7;
+    }
+
+    .hero-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 2rem;
+        background: var(--primary-gradient);
+        color: white;
+        font-weight: 600;
+        border-radius: var(--border-radius-lg);
+        text-decoration: none;
+        transition: var(--transition);
+        box-shadow: var(--shadow-md);
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--glow-primary);
+    }
+
+    .hero-cta::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.8);
+        opacity: 0;
+        border-radius: 100%;
+        transform: scale(1, 1) translate(-50%);
+        transform-origin: 50% 50%;
+    }
+
+    .hero-cta:hover::after {
+        animation: ripple 1s ease-out;
+    }
+
+    @keyframes ripple {
+        0% {
+            transform: scale(0, 0);
+            opacity: 0.5;
+        }
+        100% {
+            transform: scale(20, 20);
+            opacity: 0;
+        }
+    }
+
+    .welcome-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .stat-badge {
+        background: white;
+        border-radius: var(--border-radius-lg);
+        padding: 1.75rem 1.5rem;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .stat-badge::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--primary-gradient);
+        opacity: 0;
+        transition: var(--transition);
+        z-index: -1;
+    }
+
+    .stat-badge:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .stat-badge:hover::before {
+        opacity: 1;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: var(--primary-gradient);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        display: block;
+        margin-bottom: 0.75rem;
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: var(--neutral-500);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Section Headers */
+    .section-header {
+        text-align: center;
+        margin: 6rem 0 4rem 0;
+        position: relative;
+    }
+
+    .section-header::before {
+        content: '';
+        position: absolute;
+        width: 80px;
+        height: 3px;
+        background: var(--primary-gradient);
+        bottom: -1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: var(--border-radius-full);
+    }
+
+    .section-eyebrow {
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-family: var(--font-display);
+        font-size: 2.75rem;
+        font-weight: 700;
+        background: var(--primary-gradient);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+        font-size: 1.25rem;
+        color: var(--neutral-600);
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.7;
+    }
+
+    .section-actions {
+        margin-top: 2rem;
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.875rem 1.75rem;
+        font-weight: 600;
+        border-radius: var(--border-radius-lg);
+        text-decoration: none;
+        transition: var(--transition);
+        gap: 0.5rem;
+    }
+
+    .btn-primary {
+        background: var(--primary-gradient);
+        color: white;
+        box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--glow-primary);
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+    }
+
+    .btn-outline:hover {
+        background: rgba(67, 97, 238, 0.05);
+        transform: translateY(-2px);
+    }
+
+    /* Condition Cards Grid */
+    .conditions-section {
+        position: relative;
+        padding: 2rem 0 4rem;
+    }
+
+    .conditions-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+        margin-bottom: 5rem;
+        position: relative;
+        z-index: 2;
+    }
+    
+    @media (max-width: 1200px) {
+        .conditions-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .conditions-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .condition-card {
+        background: white;
+        border-radius: var(--border-radius-xl);
+        padding: 2.5rem;
+        text-decoration: none;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--neutral-100);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .condition-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-position: center;
+        background-size: cover;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .condition-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .condition-card:hover::before {
+        opacity: 0.02;
+    }
+
+    .condition-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .condition-header {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+    }
+
+    .condition-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: var(--border-radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        margin-right: 1.5rem;
+        box-shadow: var(--shadow-md);
+        flex-shrink: 0;
+        transition: var(--transition-bounce);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .condition-icon::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.1);
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .condition-card:hover .condition-icon::after {
+        opacity: 1;
+    }
+
+    /* Kidney - Pink */
+    .condition-card:nth-child(1) .condition-icon { 
+        background: linear-gradient(135deg, #FF6B8B 0%, #FF8E53 100%);
+        box-shadow: 0 10px 20px rgba(255, 107, 139, 0.2);
+    }
+    
+    /* Cancer - Orange */
+    .condition-card:nth-child(2) .condition-icon { 
+        background: linear-gradient(135deg, #FF9F5A 0%, #FF7676 100%); 
+        box-shadow: 0 10px 20px rgba(255, 159, 90, 0.2);
+    }
+    
+    /* Heart - Blue */
+    .condition-card:nth-child(3) .condition-icon { 
+        background: linear-gradient(135deg, #4EADFF 0%, #2B8AFF 100%);
+        box-shadow: 0 10px 20px rgba(78, 173, 255, 0.2);
+    }
+    
+    /* Diabetes - Teal */
+    .condition-card:nth-child(4) .condition-icon { 
+        background: linear-gradient(135deg, #2DD4BF 0%, #14B8A6 100%);
+        box-shadow: 0 10px 20px rgba(45, 212, 191, 0.2);
+    }
+    
+    /* Hypertension - Purple */
+    .condition-card:nth-child(5) .condition-icon { 
+        background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%);
+        box-shadow: 0 10px 20px rgba(167, 139, 250, 0.2);
+    }
+    
+    /* Asthma - Indigo */
+    .condition-card:nth-child(6) .condition-icon { 
+        background: linear-gradient(135deg, #818CF8 0%, #6366F1 100%);
+        box-shadow: 0 10px 20px rgba(129, 140, 248, 0.2);
+    }
+
+    .condition-info {
+        flex: 1;
+    }
+
+    .condition-info h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin: 0 0 0.75rem 0;
+        line-height: 1.2;
+    }
+
+    .condition-tag {
+        display: inline-flex;
+        align-items: center;
+        background: var(--neutral-100);
+        color: var(--neutral-700);
+        padding: 0.375rem 1rem;
+        border-radius: var(--border-radius-full);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .condition-card:nth-child(1) .condition-tag { 
+        background: rgba(255, 107, 139, 0.1); 
+        color: #FF6B8B;
+    }
+    .condition-card:nth-child(2) .condition-tag { 
+        background: rgba(255, 159, 90, 0.1); 
+        color: #FF9F5A;
+    }
+    .condition-card:nth-child(3) .condition-tag { 
+        background: rgba(78, 173, 255, 0.1); 
+        color: #4EADFF;
+    }
+    .condition-card:nth-child(4) .condition-tag { 
+        background: rgba(45, 212, 191, 0.1); 
+        color: #2DD4BF;
+    }
+    .condition-card:nth-child(5) .condition-tag { 
+        background: rgba(167, 139, 250, 0.1); 
+        color: #A78BFA;
+    }
+    .condition-card:nth-child(6) .condition-tag { 
+        background: rgba(129, 140, 248, 0.1); 
+        color: #818CF8;
+    }
+
+    .condition-card p {
+        color: var(--neutral-600);
+        line-height: 1.7;
+        margin: 1.5rem 0;
+        font-size: 1rem;
+    }
+
+    .condition-features {
+        display: grid;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.9375rem;
+        color: var(--neutral-700);
+    }
+
+    .feature-icon {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        flex-shrink: 0;
+        transition: var(--transition);
+        background: var(--neutral-100);
+    }
+    
+    .condition-card:nth-child(1) .feature-icon { 
+        color: #FF6B8B; 
+        background: rgba(255, 107, 139, 0.1);
+    }
+    .condition-card:nth-child(2) .feature-icon { 
+        color: #FF9F5A; 
+        background: rgba(255, 159, 90, 0.1);
+    }
+    .condition-card:nth-child(3) .feature-icon { 
+        color: #4EADFF; 
+        background: rgba(78, 173, 255, 0.1);
+    }
+    .condition-card:nth-child(4) .feature-icon { 
+        color: #2DD4BF; 
+        background: rgba(45, 212, 191, 0.1);
+    }
+    .condition-card:nth-child(5) .feature-icon { 
+        color: #A78BFA; 
+        background: rgba(167, 139, 250, 0.1);
+    }
+    .condition-card:nth-child(6) .feature-icon { 
+        color: #818CF8; 
+        background: rgba(129, 140, 248, 0.1);
+    }
+
+    .condition-card:hover .feature-icon {
+        transform: scale(1.1);
+    }
+
+    .condition-cta {
+        margin-top: auto;
+        padding: 1rem 1.75rem;
+        color: white;
+        border-radius: var(--border-radius-lg);
+        font-weight: 600;
+        font-size: 0.9375rem;
+        text-align: center;
+        transition: var(--transition);
+        border: none;
+        width: 100%;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .condition-card:nth-child(1) .condition-cta { 
+        background: linear-gradient(135deg, #FF6B8B 0%, #FF8E53 100%);
+    }
+    .condition-card:nth-child(2) .condition-cta { 
+        background: linear-gradient(135deg, #FF9F5A 0%, #FF7676 100%);
+    }
+    .condition-card:nth-child(3) .condition-cta { 
+        background: linear-gradient(135deg, #4EADFF 0%, #2B8AFF 100%);
+    }
+    .condition-card:nth-child(4) .condition-cta { 
+        background: linear-gradient(135deg, #2DD4BF 0%, #14B8A6 100%);
+    }
+    .condition-card:nth-child(5) .condition-cta { 
+        background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%);
+    }
+    .condition-card:nth-child(6) .condition-cta { 
+        background: linear-gradient(135deg, #818CF8 0%, #6366F1 100%);
+    }
+
+    .condition-card:hover .condition-cta {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .condition-cta i {
+        transition: var(--transition);
+        font-size: 0.875rem;
+    }
+    
+    .condition-card:hover .condition-cta i {
+        transform: translateX(3px);
+    }
+
+    /* Premium AI Health Assistant */
+    .chatbot-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 70px;
+        height: 70px;
+        border-radius: var(--border-radius-full);
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        box-shadow: var(--shadow-xl);
+        transition: var(--transition-bounce);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+    }
+    
+    .chatbot-btn:focus {
+        outline: 2px solid rgba(67, 97, 238, 0.5);
+        outline-offset: 2px;
+    }
+
+    .chatbot-btn::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+        top: -50%;
+        left: -50%;
+        transition: var(--transition);
+    }
+
+    .chatbot-btn:hover {
+        transform: scale(1.05) translateY(-5px);
+        box-shadow: var(--glow-primary);
+    }
+
+    .chatbot-btn:hover::before {
+        top: -20%;
+        left: -20%;
+    }
+
+    .chatbot-btn-pulse {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: var(--border-radius-full);
+        animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        opacity: 0;
+    }
+
+    @keyframes pulse-ring {
+        0% {
+            transform: scale(0.8);
+            opacity: 0;
+        }
+        50% {
+            opacity: 0.2;
+        }
+        100% {
+            transform: scale(1.3);
+            opacity: 0;
+        }
+    }
+
+    .chatbot-btn i {
+        animation: pulse-icon 2s infinite;
+        position: relative;
+        z-index: 2;
+    }
+
+    @keyframes pulse-icon {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    .chatbot-btn-label {
+        position: absolute;
+        right: 80px;
+        background: var(--neutral-800);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: var(--border-radius-lg);
+        font-size: 0.875rem;
+        font-weight: 500;
+        opacity: 0;
+        transform: translateX(10px);
+        transition: var(--transition);
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    .chatbot-btn-label::after {
+        content: '';
+        position: absolute;
+        right: -5px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-top: 6px solid transparent;
+        border-bottom: 6px solid transparent;
+        border-left: 6px solid var(--neutral-800);
+    }
+
+    .chatbot-btn:hover .chatbot-btn-label {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Premium Chatbot Modal */
+    .chatbot-modal {
+        position: fixed;
+        bottom: 120px;
+        right: 30px;
+        width: 420px;
+        height: 650px;
+        background: white;
+        border-radius: var(--border-radius-xl);
+        box-shadow: var(--shadow-xl);
+        display: none;
+        flex-direction: column;
+        z-index: 1001;
+        overflow: hidden;
+        border: 1px solid var(--neutral-200);
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .chatbot-modal.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .chatbot-header {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 1.125rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .chatbot-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><circle cx="50" cy="50" r="30" stroke="rgba(255,255,255,0.1)" stroke-width="1" fill="none"/></svg>');
+        background-size: 30px 30px;
+        opacity: 0.3;
+    }
+
+    .chatbot-header-title {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .chatbot-header-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--border-radius-full);
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+
+    .chatbot-close {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        font-size: 1.25rem;
+        cursor: pointer;
+        padding: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--border-radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+        outline: none;
+        position: relative;
+        z-index: 10;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+    }
+
+    .chatbot-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+    }
+    
+    .chatbot-close:active {
+        background: rgba(255, 255, 255, 0.5);
+        transform: scale(0.95);
+    }
+
+    .chatbot-messages {
+        flex: 1;
+        padding: 1.5rem;
+        overflow-y: auto;
+        background: var(--neutral-50);
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        scroll-behavior: smooth;
+    }
+
+    .message {
+        display: flex;
+        max-width: 80%;
+    }
+
+    .message.bot {
+        align-self: flex-start;
+    }
+
+    .message.user {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--border-radius-full);
+        margin-right: 1rem;
+        flex-shrink: 0;
+        overflow: hidden;
+        background: var(--primary-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+    }
+
+    .message.user .message-avatar {
+        margin-right: 0;
+        margin-left: 1rem;
+        background: var(--accent-gradient);
+    }
+
+    .message-content {
+        padding: 1rem 1.25rem;
+        border-radius: var(--border-radius-lg);
+        position: relative;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .message.bot .message-content {
+        background: white;
+        border: 1px solid var(--neutral-200);
+        border-top-left-radius: 0;
+    }
+
+    .message.user .message-content {
+        background: var(--primary-gradient);
+        color: white;
+        border-top-right-radius: 0;
+    }
+
+    .message-time {
+        font-size: 0.75rem;
+        color: var(--neutral-400);
+        margin-top: 0.5rem;
+        text-align: right;
+    }
+
+    .message.user .message-time {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .typing-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem;
+        background: white;
+        border-radius: var(--border-radius-lg);
+        border: 1px solid var(--neutral-200);
+        max-width: 100px;
+        margin-bottom: 1rem;
+    }
+
+    .typing-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--primary-color);
+        opacity: 0.6;
+    }
+
+    .typing-dot:nth-child(1) {
+        animation: typing 1s infinite 0s;
+    }
+
+    .typing-dot:nth-child(2) {
+        animation: typing 1s infinite 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+        animation: typing 1s infinite 0.4s;
+    }
+
+    @keyframes typing {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+        100% { transform: translateY(0); }
+    }
+
+    .chatbot-input-area {
+        padding: 1.25rem;
+        border-top: 1px solid var(--neutral-200);
+        display: flex;
+        gap: 0.75rem;
+        background: white;
+        position: relative;
+    }
+
+    .chatbot-input-area input {
+        flex: 1;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--neutral-200);
+        border-radius: var(--border-radius-lg);
+        outline: none;
+        transition: var(--transition);
+        font-size: 0.9375rem;
+        color: var(--neutral-800);
+        box-shadow: var(--shadow-xs);
+    }
+
+    .chatbot-input-area input:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    }
+
+    .chatbot-input-area input::placeholder {
+        color: var(--neutral-400);
+    }
+
+    .chatbot-input-area button {
+        padding: 0 1.25rem;
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius-lg);
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .chatbot-input-area button:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .chatbot-input-area button i {
+        font-size: 1rem;
+        transition: var(--transition);
+    }
+
+    .chatbot-input-area button:hover i {
+        transform: translateX(2px);
+    }
+
+    /* Symptoms Display */
+    .symptoms-display {
+        max-height: 200px;
+        overflow-y: auto;
+        padding: 1.25rem;
+        background: white;
+        border-top: 1px solid var(--neutral-200);
+        scrollbar-width: thin;
+        scrollbar-color: var(--neutral-300) transparent;
+    }
+
+    .symptoms-display::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .symptoms-display::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .symptoms-display::-webkit-scrollbar-thumb {
+        background-color: var(--neutral-300);
+        border-radius: var(--border-radius-full);
+    }
+
+    .disease-symptoms {
+        margin-bottom: 1rem;
+    }
+
+    .disease-symptoms:last-child {
+        margin-bottom: 0;
+    }
+
+    .symptom-buttons {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        scrollbar-width: none;
+    }
+
+    .symptom-buttons::-webkit-scrollbar {
+        display: none;
+    }
+
+    .symptom-btn {
+        padding: 0.625rem 1.25rem;
+        background: var(--neutral-100);
+        border: 1px solid var(--neutral-200);
+        border-radius: var(--border-radius-full);
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: var(--transition);
+        color: var(--neutral-700);
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .symptom-btn:hover {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+    }
+
+    /* Premium Responsive Design */
+    @media (max-width: 1440px) {
+        .dashboard-inner {
+            padding: 1.5rem;
+        }
+        
+        .welcome-stats {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+    
+    @media (max-width: 1200px) {
+        .welcome-stats {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .hero-welcome h1 {
+            font-size: 3rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .hero-welcome {
+            padding: 3rem 2rem;
+        }
+        
+        .hero-welcome h1 {
+            font-size: 2.75rem;
+        }
+        
+        .hero-welcome p {
+            font-size: 1.125rem;
+        }
+        
+        .section-title {
+            font-size: 2.25rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-inner {
+            padding: 1rem;
+        }
+        
+        .hero-section {
+            margin-bottom: 3rem;
+        }
+        
+        .hero-welcome {
+            padding: 2.5rem 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .hero-welcome h1 {
+            font-size: 2.25rem;
+        }
+        
+        .hero-welcome h1 span {
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+        
+        .hero-welcome p {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .welcome-stats {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .stat-badge {
+            padding: 1.25rem 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+        }
+        
+        .section-header {
+            margin: 4rem 0 3rem 0;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1rem;
+        }
+        
+        .conditions-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .condition-header {
+            align-items: center;
+        }
+        
+        .condition-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 1.75rem;
+        }
+        
+        .condition-info h2 {
+            font-size: 1.5rem;
+        }
+        
+        .chatbot-modal {
+            width: calc(100vw - 2rem);
+            height: 80vh;
+            max-height: 600px;
+            right: 1rem;
+            left: 1rem;
+            bottom: 100px;
+        }
+        
+        .chatbot-btn {
+            width: 60px;
+            height: 60px;
+            font-size: 1.25rem;
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .hero-welcome {
+            padding: 2rem 1.25rem;
+        }
+        
+        .hero-welcome h1 {
+            font-size: 1.75rem;
+        }
+        
+        .hero-welcome p {
+            font-size: 0.9375rem;
+        }
+        
+        .welcome-stats {
+            grid-template-columns: 1fr;
+        }
+        
+        .stat-badge {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 1.75rem;
+            margin-bottom: 0;
+        }
+        
+        .section-header {
+            margin: 3rem 0 2rem 0;
+        }
+        
+        .section-title {
+            font-size: 1.75rem;
+        }
+        
+        .section-subtitle {
+            font-size: 0.9375rem;
+        }
+        
+        .condition-card {
+            padding: 1.5rem;
+        }
+        
+        .condition-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .condition-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        .condition-info h2 {
+            font-size: 1.25rem;
+        }
+        
+        .condition-tag {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.75rem;
+        }
+        
+        .condition-card p {
+            font-size: 0.9375rem;
+            margin: 1rem 0;
+        }
+        
+        .feature-item {
+            font-size: 0.875rem;
+        }
+        
+        .condition-cta {
+            padding: 0.875rem 1.25rem;
+            font-size: 0.875rem;
+        }
+        
+        .chatbot-modal {
+            height: calc(100vh - 120px);
+            max-height: none;
+            bottom: 90px;
+        }
+        
+        .chatbot-header {
+            padding: 1.25rem;
+        }
+        
+        .chatbot-messages {
+            padding: 1.25rem;
+        }
+        
+        .message {
+            max-width: 90%;
+        }
+        
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+        }
+        
+        .message-content {
+            padding: 0.875rem 1rem;
+            font-size: 0.9375rem;
+        }
+        
+        .chatbot-input-area {
+            padding: 1rem;
+        }
+        
+        .chatbot-input-area input {
+            padding: 0.875rem 1rem;
+        }
+    }
+    
+    /* Print Styles */
+    @media print {
+        .chatbot-btn,
+        .chatbot-modal {
+            display: none !important;
+        }
+        
+        .dashboard-wrapper::before {
+            display: none;
+        }
+        
+        .hero-background {
+            display: none;
+        }
+        
+        .hero-welcome {
+            box-shadow: none;
+            border: 1px solid #ddd;
+            background: white;
+        }
+        
+        .hero-welcome::before {
+            display: none;
+        }
+        
+        .condition-card {
+            break-inside: avoid;
+            box-shadow: none;
+            border: 1px solid #ddd;
+        }
+        
+        .condition-icon {
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+    }
+
+    /* Health Insights Section */
+    .health-insights-section {
+        margin-bottom: 5rem;
+    }
+    
+    /* Appointments Section */
+    .appointments-section {
+        margin-bottom: 5rem;
+    }
+    
+    .appointments-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+    
+    .appointment-card {
+        background: white;
+        border-radius: var(--border-radius-lg);
+        box-shadow: var(--shadow-md);
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .appointment-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--primary-gradient);
+        opacity: 0.7;
+    }
+    
+    .appointment-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .appointment-date {
+        background: var(--neutral-100);
+        border-radius: var(--border-radius-lg);
+        padding: 1rem;
+        text-align: center;
+        min-width: 80px;
+        transition: var(--transition);
+    }
+    
+    .appointment-card:hover .appointment-date {
+        background: var(--primary-color);
+        color: white;
+    }
+    
+    .appointment-day {
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1;
+        margin-bottom: 0.25rem;
+    }
+    
+    .appointment-month {
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .appointment-details {
+        flex: 1;
+    }
+    
+    .appointment-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin: 0 0 0.5rem 0;
+        color: var(--neutral-900);
+    }
+    
+    .appointment-meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .appointment-time,
+    .appointment-location {
+        font-size: 0.875rem;
+        color: var(--neutral-600);
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+    
+    .appointment-status {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--border-radius-full);
+        background: var(--neutral-100);
+        color: var(--neutral-700);
+    }
+    
+    .appointment-status.pending {
+        background: rgba(255, 209, 102, 0.2);
+        color: #B45309;
+    }
+    
+    .appointment-status.approved {
+        background: rgba(6, 214, 160, 0.2);
+        color: #047857;
+    }
+    
+    .appointment-status.completed {
+        background: rgba(79, 70, 229, 0.2);
+        color: #4338CA;
+    }
+    
+    .appointment-status.cancelled {
+        background: rgba(239, 71, 111, 0.2);
+        color: #BE123C;
+    }
+    
+    .appointment-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .btn-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--border-radius-full);
+        background: var(--neutral-100);
+        color: var(--neutral-600);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    
+    .btn-icon:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 3rem;
+        background: white;
+        border-radius: var(--border-radius-xl);
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .empty-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: var(--border-radius-full);
+        background: var(--neutral-100);
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .empty-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0 0 0.75rem 0;
+        color: var(--neutral-900);
+    }
+    
+    .empty-description {
+        font-size: 1rem;
+        color: var(--neutral-600);
+        margin-bottom: 1.5rem;
+        max-width: 400px;
+    }
+    
+    @media (max-width: 768px) {
+        .appointments-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .health-insight-card {
+        background: white;
+        border-radius: var(--border-radius-xl);
+        box-shadow: var(--shadow-lg);
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        position: relative;
+        transition: var(--transition);
+    }
+    
+    .health-insight-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .insight-icon-wrapper {
+        width: 30%;
+        background: var(--neutral-100);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .insight-icon-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="rgba(0,0,0,0.03)" stroke-width="1"/><circle cx="50" cy="50" r="30" stroke="rgba(0,0,0,0.03)" stroke-width="1" fill="none"/></svg>');
+        background-size: 30px 30px;
+        opacity: 0.5;
+    }
+    
+    .insight-icon {
+        width: 120px;
+        height: 120px;
+        border-radius: var(--border-radius-xl);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        z-index: 1;
+        transition: var(--transition-bounce);
+    }
+    
+    .health-insight-card:hover .insight-icon {
+        transform: scale(1.05) rotate(5deg);
+    }
+    
+    .insight-content {
+        flex: 1;
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .insight-title {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+    
+    .insight-description {
+        font-size: 1.125rem;
+        line-height: 1.7;
+        color: var(--neutral-600);
+        margin-bottom: 2rem;
+    }
+    
+    .insight-actions {
+        margin-top: auto;
+        display: flex;
+        gap: 1rem;
+    }
+    
+    @media (max-width: 992px) {
+        .health-insight-card {
+            flex-direction: column;
+        }
+        
+        .insight-icon-wrapper {
+            width: 100%;
+            padding: 2rem 0;
+        }
+        
+        .insight-content {
+            padding: 2rem;
+        }
+        
+        .insight-title {
+            font-size: 1.75rem;
+        }
+        
+        .insight-description {
+            font-size: 1rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .insight-icon {
+            width: 100px;
+            height: 100px;
+            font-size: 2.5rem;
+        }
+        
+        .insight-content {
+            padding: 1.5rem;
+        }
+        
+        .insight-title {
+            font-size: 1.5rem;
+        }
+        
+        .insight-actions {
+            flex-direction: column;
+        }
+    }
+
+    /* Loading Animations */
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .condition-card {
+        animation: slideInUp 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    }
+
+    .condition-card:nth-child(1) { animation-delay: 0.1s; }
+    .condition-card:nth-child(2) { animation-delay: 0.2s; }
+    .condition-card:nth-child(3) { animation-delay: 0.3s; }
+    .condition-card:nth-child(4) { animation-delay: 0.4s; }
+    .condition-card:nth-child(5) { animation-delay: 0.5s; }
+    .condition-card:nth-child(6) { animation-delay: 0.6s; }
+</style>
+
+<div class="dashboard-wrapper">
+    <div class="dashboard-inner">
+        <!-- Hero Welcome Section -->
+        <section class="hero-section">
+            <div class="hero-background"></div>
+            <div class="hero-welcome">
+                <div class="hero-content">
+                    <h1>
+                        <span class="animate-fade-in animate-delay-1">Welcome to</span>
+                        {% if request.user.is_authenticated %}
+                            Welcome back, <span class="text-accent">{{ request.user.first_name|default:request.user.username }}</span>!
+                        {% else %}
+                            Your Premium Health Journey
+                        {% endif %}
+                    </h1>
+                    <p class="animate-slide-up animate-delay-2">Your comprehensive healthcare portal for finding specialized doctors, booking appointments, and managing your health with world-class medical professionals.</p>
+                    
+                    <a href="{% url 'doctors_and_hospitals' %}" class="hero-cta animate-slide-up animate-delay-3">
+                        Find a Specialist <i class="fas fa-arrow-right"></i>
+                    </a>
+                    
+                    <div class="welcome-stats">
+                        <div class="stat-badge animate-slide-up animate-delay-4">
+                            <span class="stat-number" id="doctor-count">{{ doctor_count }}{% if doctor_count >= 50 %}+{% endif %}</span>
+                            <div class="stat-label">Expert Doctors</div>
+                        </div>
+                        <div class="stat-badge animate-slide-up animate-delay-4">
+                            <span class="stat-number" id="hospital-count">{{ hospital_count }}{% if hospital_count >= 15 %}+{% endif %}</span>
+                            <div class="stat-label">Partner Hospitals</div>
+                        </div>
+                        <div class="stat-badge animate-slide-up animate-delay-5">
+                            <span class="stat-number" id="specialty-count">{{ specialty_count }}</span>
+                            <div class="stat-label">Specialties</div>
+                        </div>
+                        <div class="stat-badge animate-slide-up animate-delay-5">
+                            <span class="stat-number" id="ai-support">{{ ai_support }}</span>
+                            <div class="stat-label">AI Support</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personalized Health Insights Section -->
+        {% if request.user.is_authenticated and request.user.chronic_disease_type %}
+        <section class="health-insights-section">
+            <div class="section-header">
+                <div class="section-eyebrow animate-fade-in">Personalized For You</div>
+                <h2 class="section-title animate-slide-up">Your Health Insights</h2>
+                <p class="section-subtitle animate-slide-up animate-delay-1">
+                    Tailored recommendations and insights based on your health profile
+                </p>
+            </div>
+            
+            <div class="health-insight-card animate-slide-up animate-delay-2">
+                <div class="insight-icon-wrapper">
+                    {% if request.user.chronic_disease_type == 'diabetes' %}
+                        <div class="insight-icon" style="background: linear-gradient(135deg, #2DD4BF 0%, #14B8A6 100%);">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                    {% elif request.user.chronic_disease_type == 'hypertension' %}
+                        <div class="insight-icon" style="background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%);">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                    {% elif request.user.chronic_disease_type == 'asthma' %}
+                        <div class="insight-icon" style="background: linear-gradient(135deg, #818CF8 0%, #6366F1 100%);">
+                            <i class="fas fa-lungs"></i>
+                        </div>
+                    {% elif request.user.chronic_disease_type == 'arthritis' %}
+                        <div class="insight-icon" style="background: linear-gradient(135deg, #FB7185 0%, #E11D48 100%);">
+                            <i class="fas fa-bone"></i>
+                        </div>
+                    {% elif request.user.chronic_disease_type == 'kidney' %}
+                        <div class="insight-icon" style="background: linear-gradient(135deg, #FF6B8B 0%, #FF8E53 100%);">
+                            <i class="fas fa-procedures"></i>
+                        </div>
+                    {% elif request.user.chronic_disease_type == 'cancer' %}
+                        <div class="insight-icon" style="background: linear-gradient(135deg, #FF9F5A 0%, #FF7676 100%);">
+                            <i class="fas fa-ribbon"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="insight-content">
+                    <h3 class="insight-title">
+                        {% if request.user.chronic_disease_type == 'diabetes' %}
+                            Managing Your Diabetes
+                        {% elif request.user.chronic_disease_type == 'hypertension' %}
+                            Blood Pressure Management
+                        {% elif request.user.chronic_disease_type == 'asthma' %}
+                            Asthma Care Tips
+                        {% elif request.user.chronic_disease_type == 'arthritis' %}
+                            Joint Health Recommendations
+                        {% elif request.user.chronic_disease_type == 'kidney' %}
+                            Kidney Health Focus
+                        {% elif request.user.chronic_disease_type == 'cancer' %}
+                            Cancer Care Support
+                        {% endif %}
+                    </h3>
+                    
+                    <p class="insight-description">
+                        {% if request.user.chronic_disease_type == 'diabetes' %}
+                            Based on your health profile, we recommend regular monitoring of your blood sugar levels and scheduling a checkup with an endocrinologist every 3-6 months.
+                        {% elif request.user.chronic_disease_type == 'hypertension' %}
+                            Regular blood pressure monitoring is essential for your condition. We recommend consulting with a cardiologist for a comprehensive heart health assessment.
+                        {% elif request.user.chronic_disease_type == 'asthma' %}
+                            Keep your inhaler accessible at all times and consider scheduling a pulmonary function test with a respiratory specialist.
+                        {% elif request.user.chronic_disease_type == 'arthritis' %}
+                            Low-impact exercises and proper joint care can help manage your condition. Consider consulting with a rheumatologist for personalized treatment options.
+                        {% elif request.user.chronic_disease_type == 'kidney' %}
+                            Regular kidney function tests are important for monitoring your condition. We recommend consulting with a nephrologist for specialized care.
+                        {% elif request.user.chronic_disease_type == 'cancer' %}
+                            Your treatment journey requires specialized care. We recommend maintaining regular appointments with your oncologist and support team.
+                        {% endif %}
+                    </p>
+                    
+                    <div class="insight-actions">
+                        <a href="{% url 'doctors_and_hospitals' %}?condition={{ request.user.chronic_disease_type }}" class="btn btn-primary">
+                            Find Specialists <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline" onclick="document.getElementById('chatbot-btn').click(); return false;">
+                            Ask AI Assistant <i class="fas fa-robot"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Medical Specialties Section -->
+        <section class="conditions-section">
+            <div class="section-header">
+                <div class="section-eyebrow animate-fade-in">Expert Care</div>
+                <h2 class="section-title animate-slide-up">Choose Your Medical Specialty</h2>
+                <p class="section-subtitle animate-slide-up animate-delay-1">
+                    Select a medical condition to find specialized doctors and healthcare facilities tailored to your needs
+                </p>
+            </div>
+        
+            <div class="conditions-grid">
+        <!-- Kidney Disease Card -->
+                <a href="{% url 'doctors_and_hospitals' %}?condition=kidney" class="condition-card">
+            <div class="condition-header">
+                <div class="condition-icon">
+                    <i class="fas fa-procedures"></i>
+                </div>
+                <div class="condition-info">
+                    <h2>Kidney Disease</h2>
+                    <span class="condition-tag">NEPHROLOGY</span>
+                </div>
+            </div>
+            <p>Specialized care for chronic kidney disease and related conditions</p>
+            <div class="condition-features">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Dialysis treatment</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Kidney transplant consultation</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Chronic kidney disease management</span>
+                </div>
+            </div>
+            <div class="condition-cta">Find Specialists <i class="fas fa-arrow-right"></i></div>
+        </a>
+        
+        <!-- Cancer Card -->
+                <a href="{% url 'doctors_and_hospitals' %}?condition=cancer" class="condition-card">
+            <div class="condition-header">
+                <div class="condition-icon">
+                    <i class="fas fa-ribbon"></i>
+                </div>
+                <div class="condition-info">
+                    <h2>Cancer</h2>
+                    <span class="condition-tag">ONCOLOGY</span>
+                </div>
+            </div>
+            <p>Comprehensive cancer treatment and care options</p>
+            <div class="condition-features">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Chemotherapy</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Radiation therapy</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Surgical oncology</span>
+                </div>
+            </div>
+            <div class="condition-cta">Find Specialists <i class="fas fa-arrow-right"></i></div>
+        </a>
+        
+        <!-- Heart Disease Card -->
+                <a href="{% url 'doctors_and_hospitals' %}?condition=heart" class="condition-card">
+            <div class="condition-header">
+                <div class="condition-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="condition-info">
+                    <h2>Heart Disease</h2>
+                    <span class="condition-tag">CARDIOLOGY</span>
+                </div>
+            </div>
+            <p>Expert care for cardiovascular conditions and treatments</p>
+            <div class="condition-features">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Cardiac rehabilitation</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Heart surgery</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Preventive cardiology</span>
+                </div>
+            </div>
+            <div class="condition-cta">Find Specialists <i class="fas fa-arrow-right"></i></div>
+        </a>
+        
+        <!-- Diabetes Card -->
+                <a href="{% url 'doctors_and_hospitals' %}?condition=diabetes" class="condition-card">
+            <div class="condition-header">
+                <div class="condition-icon">
+                    <i class="fas fa-syringe"></i>
+                </div>
+                <div class="condition-info">
+                    <h2>Diabetes</h2>
+                    <span class="condition-tag">ENDOCRINOLOGY</span>
+                </div>
+            </div>
+            <p>Comprehensive management for type 1 & type 2 diabetes</p>
+            <div class="condition-features">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Blood sugar monitoring</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Insulin management</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Lifestyle counseling</span>
+                </div>
+            </div>
+            <div class="condition-cta">Find Specialists <i class="fas fa-arrow-right"></i></div>
+        </a>
+        
+        <!-- Hypertension Card -->
+                <a href="{% url 'doctors_and_hospitals' %}?condition=hypertension" class="condition-card">
+            <div class="condition-header">
+                <div class="condition-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="condition-info">
+                    <h2>Hypertension</h2>
+                    <span class="condition-tag">CARDIOLOGY</span>
+                </div>
+            </div>
+            <p>Specialized care for high blood pressure management</p>
+            <div class="condition-features">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Blood pressure monitoring</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Medication management</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Dietary counseling</span>
+                </div>
+            </div>
+            <div class="condition-cta">Find Specialists <i class="fas fa-arrow-right"></i></div>
+        </a>
+        
+        <!-- Asthma Card -->
+                <a href="{% url 'doctors_and_hospitals' %}?condition=asthma" class="condition-card">
+            <div class="condition-header">
+                <div class="condition-icon">
+                    <i class="fas fa-lungs"></i>
+                </div>
+                <div class="condition-info">
+                    <h2>Asthma</h2>
+                    <span class="condition-tag">PULMONOLOGY</span>
+                </div>
+            </div>
+            <p>Expert care for managing respiratory conditions</p>
+            <div class="condition-features">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Inhaler therapy</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Pulmonary function tests</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-check"></i></div>
+                    <span>Asthma action plans</span>
+                </div>
+            </div>
+            <div class="condition-cta">Find Specialists <i class="fas fa-arrow-right"></i></div>
+                </a>
+            </div>
+    <!-- Upcoming Appointments Section -->
+    {% if request.user.is_authenticated %}
+    <section class="appointments-section">
+        <div class="section-header">
+            <div class="section-eyebrow animate-fade-in">Your Schedule</div>
+            <h2 class="section-title animate-slide-up">Upcoming Appointments</h2>
+            <p class="section-subtitle animate-slide-up animate-delay-1">
+                Track your scheduled appointments with healthcare professionals
+            </p>
+            <div class="section-actions">
+                <a href="{% url 'appointments' %}" class="btn btn-outline">
+                    View All Appointments <i class="fas fa-calendar-alt"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="appointments-grid">
+            <!-- If there are appointments, show them -->
+            {% if upcoming_appointments %}
+                {% for appointment in upcoming_appointments %}
+                    <div class="appointment-card animate-slide-up" data-delay="{{ forloop.counter|add:1 }}">
+                        <div class="appointment-date">
+                            <div class="appointment-day">{{ appointment.date|date:"d" }}</div>
+                            <div class="appointment-month">{{ appointment.date|date:"M" }}</div>
+                        </div>
+                        <div class="appointment-details">
+                            <h3 class="appointment-title">
+                                {% if appointment.doctor %}
+                                    Dr. {{ appointment.doctor.name }}
+                                {% else %}
+                                    Medical Appointment
+                                {% endif %}
+                            </h3>
+                            <div class="appointment-meta">
+                                <span class="appointment-time">
+                                    <i class="fas fa-clock"></i> {{ appointment.time|default:"Scheduled" }}
+                                </span>
+                                <span class="appointment-location">
+                                    <i class="fas fa-map-marker-alt"></i> 
+                                    {% if appointment.hospital %}
+                                        {{ appointment.hospital.name }}
+                                    {% else %}
+                                        Hospital
+                                    {% endif %}
+                                </span>
+                            </div>
+                            <div class="appointment-status {{ appointment.status }}">
+                                {{ appointment.get_status_display }}
+                            </div>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn-icon" title="Reschedule">
+                                <i class="fas fa-calendar-plus"></i>
+                            </button>
+                            <button class="btn-icon" title="Cancel">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state animate-fade-in">
+                    <div class="empty-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="empty-title">No Upcoming Appointments</h3>
+                    <p class="empty-description">You don't have any scheduled appointments at the moment.</p>
+                    <a href="{% url 'doctors_and_hospitals' %}" class="btn btn-primary">
+                        Find a Doctor <i class="fas fa-search"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Enhanced Chatbot Button -->
+    <button id="chatbot-btn" class="chatbot-btn" title="Chat with us">
+        <div class="chatbot-btn-pulse"></div>
+        <i class="fas fa-comments"></i> <span class="chatbot-btn-label">Help & Chat</span>
+    </button>
+
+    <!-- Enhanced Chatbot Modal -->
+    <div id="chatbot-modal" class="chatbot-modal">
+        <div class="chatbot-header">
+            <div class="chatbot-header-title">
+                <div class="chatbot-header-icon"><i class="fas fa-robot"></i></div>
+                <span>AI Health Assistant</span>
+            </div>
+            <button id="chatbot-close" class="chatbot-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="chatbot-messages" class="chatbot-messages"></div>
+        <div id="symptoms-display" class="symptoms-display">
+            {% if request.user.is_authenticated and request.user.chronic_disease_type %}
+                <!-- Show symptoms for user's specific disease -->
+                {% if request.user.chronic_disease_type == 'diabetes' %}
+                    <div class="disease-symptoms">
+                        <div class="symptom-buttons">
+                            <button class="symptom-btn" onclick="fillMessageBox('I am feeling very thirsty and urinating frequently')">Thirst & frequent urination</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I have blurred vision and feel very tired')">Blurred vision & fatigue</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('My wounds are healing slowly and I feel weak')">Slow healing & weakness</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I have tingling in my hands and feet')">Tingling in extremities</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I feel constantly hungry and thirsty')">Excessive hunger & thirst</button>
+                        </div>
+                    </div>
+                {% elif request.user.chronic_disease_type == 'hypertension' %}
+                    <div class="disease-symptoms">
+                        <div class="symptom-buttons">
+                            <button class="symptom-btn" onclick="fillMessageBox('I have severe headaches and chest pain')">Headaches & chest pain</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I feel dizzy and have shortness of breath')">Dizziness & breathing issues</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I have nosebleeds and headaches')">Nosebleeds & headaches</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('My chest hurts and I feel lightheaded')">Chest pain & lightheadedness</button>
+                        </div>
+                    </div>
+                {% elif request.user.chronic_disease_type == 'asthma' %}
+                    <div class="disease-symptoms">
+                        <div class="symptom-buttons">
+                            <button class="symptom-btn" onclick="fillMessageBox('I am wheezing and have a persistent cough')">Wheezing & coughing</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('My chest feels tight when I breathe deeply')">Chest tightness & breathing issues</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I have difficulty breathing and feel short of breath')">Breathing difficulty</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I wake up at night gasping for air')">Night breathing problems</button>
+                        </div>
+                    </div>
+                {% elif request.user.chronic_disease_type == 'arthritis' %}
+                    <div class="disease-symptoms">
+                        <div class="symptom-buttons">
+                            <button class="symptom-btn" onclick="fillMessageBox('My joints are swollen and painful')">Swollen & painful joints</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I have morning stiffness and limited mobility')">Stiffness & limited movement</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('My knees hurt when I walk up stairs')">Knee pain with movement</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('My fingers are stiff and hard to move')">Finger stiffness</button>
+                        </div>
+                    </div>
+                {% elif request.user.chronic_disease_type == 'kidney' %}
+                    <div class="disease-symptoms">
+                        <div class="symptom-buttons">
+                            <button class="symptom-btn" onclick="fillMessageBox('I have lower back pain and swelling in my ankles')">Back pain & ankle swelling</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I am urinating less and feel confused')">Reduced urination & confusion</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I have blood in my urine and pain')">Blood in urine & pain</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I feel nauseous and have no appetite')">Nausea & loss of appetite</button>
+                        </div>
+                    </div>
+                {% elif request.user.chronic_disease_type == 'cancer' %}
+                    <div class="disease-symptoms">
+                        <div class="symptom-buttons">
+                            <button class="symptom-btn" onclick="fillMessageBox('I have unexplained weight loss and feel constantly tired')">Weight loss & fatigue</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I found an unusual lump and have persistent pain')">Unusual lump & pain</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I have night sweats and fever')">Night sweats & fever</button>
+                            <button class="symptom-btn" onclick="fillMessageBox('I notice changes in my skin or moles')">Skin changes</button>
+                        </div>
+                    </div>
+                {% endif %}
+            {% else %}
+                <!-- For non-authenticated users or users without disease type, show all symptoms -->
+                <div class="disease-symptoms">
+                    <div class="symptom-buttons">
+                        <button class="symptom-btn" onclick="fillMessageBox('I am feeling very thirsty and urinating frequently')">Thirst & frequent urination</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I have blurred vision and feel very tired')">Blurred vision & fatigue</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('My wounds are healing slowly and I feel weak')">Slow healing & weakness</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I have tingling in my hands and feet')">Tingling in extremities</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I feel constantly hungry and thirsty')">Excessive hunger & thirst</button>
+                    </div>
+                </div>
+                
+                <div class="disease-symptoms">
+                    <div class="symptom-buttons">
+                        <button class="symptom-btn" onclick="fillMessageBox('I have severe headaches and chest pain')">Headaches & chest pain</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I feel dizzy and have shortness of breath')">Dizziness & breathing issues</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I have nosebleeds and headaches')">Nosebleeds & headaches</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('My chest hurts and I feel lightheaded')">Chest pain & lightheadedness</button>
+                    </div>
+                </div>
+                
+                <div class="disease-symptoms">
+                    <div class="symptom-buttons">
+                        <button class="symptom-btn" onclick="fillMessageBox('I am wheezing and have a persistent cough')">Wheezing & coughing</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('My chest feels tight when I breathe deeply')">Chest tightness & breathing issues</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I have difficulty breathing and feel short of breath')">Breathing difficulty</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I wake up at night gasping for air')">Night breathing problems</button>
+                    </div>
+                </div>
+                
+                <div class="disease-symptoms">
+                    <div class="symptom-buttons">
+                        <button class="symptom-btn" onclick="fillMessageBox('My joints are swollen and painful')">Swollen & painful joints</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I have morning stiffness and limited mobility')">Stiffness & limited movement</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('My knees hurt when I walk up stairs')">Knee pain with movement</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('My fingers are stiff and hard to move')">Finger stiffness</button>
+                    </div>
+                </div>
+                
+                <div class="disease-symptoms">
+                    <div class="symptom-buttons">
+                        <button class="symptom-btn" onclick="fillMessageBox('I have lower back pain and swelling in my ankles')">Back pain & ankle swelling</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I am urinating less and feel confused')">Reduced urination & confusion</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I have blood in my urine and pain')">Blood in urine & pain</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I feel nauseous and have no appetite')">Nausea & loss of appetite</button>
+                    </div>
+                </div>
+                
+                <div class="disease-symptoms">
+                    <div class="symptom-buttons">
+                        <button class="symptom-btn" onclick="fillMessageBox('I have unexplained weight loss and feel constantly tired')">Weight loss & fatigue</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I found an unusual lump and have persistent pain')">Unusual lump & pain</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I have night sweats and fever')">Night sweats & fever</button>
+                        <button class="symptom-btn" onclick="fillMessageBox('I notice changes in my skin or moles')">Skin changes</button>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" id="chatbot-input" placeholder="Type your message..." autocomplete="off" />
+            <button id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+            {% if request.user.is_authenticated %}
+            <input type="hidden" id="user-id" value="{{ request.user.id }}" />
+            {% endif %}
+            {% csrf_token %}
+        </div>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Chatbot functionality
+        const chatbotBtn = document.getElementById('chatbot-btn');
+        const chatbotModal = document.getElementById('chatbot-modal');
+        const chatbotClose = document.getElementById('chatbot-close');
+        const chatbotMessages = document.getElementById('chatbot-messages');
+        const chatbotInput = document.getElementById('chatbot-input');
+        const chatbotSend = document.getElementById('chatbot-send');
+        const symptomsDisplay = document.getElementById('symptoms-display');
+        let conversationState = {};
+        
+        // Toggle chatbot modal
+        chatbotBtn.addEventListener('click', function(e) {
+            console.log('Chatbot button clicked');
+            e.preventDefault();
+            e.stopPropagation();
+            
+            if (chatbotModal.style.display === 'flex') {
+                console.log('Closing chatbot');
+                closeChatbot();
+            } else {
+                console.log('Opening chatbot');
+                chatbotModal.style.display = 'flex';
+                setTimeout(() => {
+                    chatbotModal.classList.add('active');
+                }, 10);
+                chatbotInput.focus();
+                
+                // If no welcome message yet, add one
+                if (chatbotMessages.children.length === 0) {
+                    addMessage('Hi! I am your HealthCare Assistant. How can I help you?', 'bot');
+                }
+            }
+        });
+        
+        // Close chatbot modal - Multiple methods for reliability
+        function closeChatbot() {
+            console.log('Closing chatbot modal');
+            chatbotModal.classList.remove('active');
+            setTimeout(() => {
+                chatbotModal.style.display = 'none';
+                // Ensure chatbot button remains visible and accessible
+                if (chatbotBtn) {
+                    chatbotBtn.style.display = 'flex';
+                    chatbotBtn.style.visibility = 'visible';
+                    chatbotBtn.style.opacity = '1';
+                    console.log('Chatbot button visibility restored');
+                }
+            }, 300);
+        }
+        
+        // Add multiple event listeners for the close button
+        if (chatbotClose) {
+            console.log('Chatbot close button found, adding event listeners');
+            
+            chatbotClose.addEventListener('click', function(e) {
+                console.log('Close button clicked!');
+                e.preventDefault();
+                e.stopPropagation();
+                closeChatbot();
+            });
+            
+            // Also add mousedown event as backup
+            chatbotClose.addEventListener('mousedown', function(e) {
+                console.log('Close button mousedown!');
+                e.preventDefault();
+                e.stopPropagation();
+                closeChatbot();
+            });
+            
+            // Add touch event for mobile
+            chatbotClose.addEventListener('touchstart', function(e) {
+                console.log('Close button touchstart!');
+                e.preventDefault();
+                e.stopPropagation();
+                closeChatbot();
+            });
+            
+            // Add visual feedback when hovering
+            chatbotClose.addEventListener('mouseenter', function() {
+                console.log('Close button hovered');
+                this.style.backgroundColor = 'rgba(255, 255, 255, 0.3)';
+            });
+            
+            chatbotClose.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+            });
+            
+            // Test if element is actually clickable
+            console.log('Close button element:', chatbotClose);
+            console.log('Close button computed style:', window.getComputedStyle(chatbotClose));
+        } else {
+            console.error('Chatbot close button not found');
+        }
+        
+        // Send message on Enter key
+        chatbotInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Send message on button click
+        chatbotSend.addEventListener('click', sendMessage);
+        
+        // Function to fill message box (for symptom buttons)
+        window.fillMessageBox = function(text) {
+            chatbotInput.value = text;
+            chatbotInput.focus();
+        };
+        
+        // Function to send message
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                // Add user message to chat
+                addMessage(message, 'user');
+                
+                // Clear input
+                chatbotInput.value = '';
+                
+                // Show typing indicator
+                showTypingIndicator();
+                
+                // Get user ID if available
+                const userId = document.getElementById('user-id') ? 
+                    document.getElementById('user-id').value : null;
+                
+                // Get CSRF token
+                const csrftoken = getCookie('csrftoken');
+                
+                // Send message to backend
+                fetch('/medical-nlp/api/analyze/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrftoken
+                    },
+                    body: JSON.stringify({ 
+                        text: message,
+                        user_id: userId,
+                        conversation_state: conversationState
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Hide typing indicator
+                    hideTypingIndicator();
+                    
+                    // Update conversation state if provided
+                    if (data.conversation_state) {
+                        conversationState = data.conversation_state;
+                    }
+                    
+                    // Add bot response
+                    addMessage(data.message || "I received your message.", 'bot');
+                    
+                    // Show symptoms if any
+                    if (data.symptoms && data.symptoms.length > 0) {
+                        showSymptoms(data.symptoms);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    hideTypingIndicator();
+                    
+                    // Show connection error message and symptom buttons
+                    addMessage("I'm having trouble connecting to my knowledge base right now. Please try again later.", 'bot');
+                    
+                    // Show common symptom buttons as fallback
+                    const commonSymptoms = [
+                        ["Thirst & frequent urination", "Blurred vision & fatigue"],
+                        ["Headache & fever", "Chest pain & shortness of breath"]
+                    ];
+                    showSymptoms(commonSymptoms);
+                });
+            }
+        }
+        
+        // Function to add message to chat
+        function addMessage(message, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', sender);
+            
+            const avatar = document.createElement('div');
+            avatar.classList.add('message-avatar');
+            
+            if (sender === 'bot') {
+                avatar.innerHTML = '<i class="fas fa-robot"></i>';
+            } else {
+                const userInitial = document.getElementById('user-id') ? 
+                    '{{ request.user.username|first|default:"U" }}' : 'U';
+                avatar.textContent = userInitial;
+            }
+            
+            const content = document.createElement('div');
+            content.classList.add('message-content');
+            content.innerHTML = message;
+            
+            const time = document.createElement('div');
+            time.classList.add('message-time');
+            time.textContent = getCurrentTime();
+            content.appendChild(time);
+            
+            messageElement.appendChild(avatar);
+            messageElement.appendChild(content);
+            
+            chatbotMessages.appendChild(messageElement);
+            
+            // Scroll to bottom
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+        
+        // Function to show typing indicator
+        function showTypingIndicator() {
+            const typingElement = document.createElement('div');
+            typingElement.classList.add('typing-indicator');
+            typingElement.id = 'typing-indicator';
+            
+            for (let i = 0; i < 3; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('typing-dot');
+                typingElement.appendChild(dot);
+            }
+            
+            chatbotMessages.appendChild(typingElement);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+        
+        // Function to hide typing indicator
+        function hideTypingIndicator() {
+            const typingElement = document.getElementById('typing-indicator');
+            if (typingElement) {
+                typingElement.remove();
+            }
+        }
+        
+        // Function to show symptoms
+        function showSymptoms(symptoms) {
+            if (!symptomsDisplay) return;
+            
+            symptomsDisplay.innerHTML = '';
+            
+            // Ensure symptoms is an array
+            if (!Array.isArray(symptoms)) {
+                console.error("Symptoms is not an array:", symptoms);
+                symptoms = [["Headache & fever", "Chest pain"]]; // Fallback
+            }
+            
+            symptoms.forEach(symptomGroup => {
+                // Ensure symptomGroup is an array
+                if (!Array.isArray(symptomGroup)) {
+                    console.error("Symptom group is not an array:", symptomGroup);
+                    symptomGroup = ["General discomfort"];
+                }
+                
+                const diseaseSymptoms = document.createElement('div');
+                diseaseSymptoms.classList.add('disease-symptoms');
+                
+                const symptomButtons = document.createElement('div');
+                symptomButtons.classList.add('symptom-buttons');
+                
+                symptomGroup.forEach(symptom => {
+                    if (typeof symptom !== 'string') {
+                        console.error("Symptom is not a string:", symptom);
+                        symptom = "Unknown symptom";
+                    }
+                    
+                    const button = document.createElement('button');
+                    button.classList.add('symptom-btn');
+                    button.textContent = symptom;
+                    button.addEventListener('click', () => {
+                        chatbotInput.value = symptom;
+                        chatbotInput.focus();
+                    });
+                    symptomButtons.appendChild(button);
+                });
+                
+                diseaseSymptoms.appendChild(symptomButtons);
+                symptomsDisplay.appendChild(diseaseSymptoms);
+            });
+            
+            symptomsDisplay.style.display = 'block';
+        }
+        
+        // Function to get current time
+        function getCurrentTime() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            return `${hours}:${minutes} ${ampm}`;
+        }
+        
+        // Function to get CSRF token
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        // Animate stats counters
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(stat => {
+            const target = stat.textContent;
+            const suffix = target.includes('+') ? '+' : '';
+            const numericTarget = parseFloat(target.replace(/[^0-9.]/g, ''));
+            
+            let start = 0;
+            const duration = 2000;
+            const startTime = performance.now();
+            
+            function updateCounter(currentTime) {
+                const elapsedTime = currentTime - startTime;
+                const progress = Math.min(elapsedTime / duration, 1);
+                const easedProgress = easeOutQuart(progress);
+                const current = Math.floor(easedProgress * numericTarget);
+                
+                stat.textContent = current + suffix;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    stat.textContent = target;
+                }
+            }
+            
+            requestAnimationFrame(updateCounter);
+        });
+        
+        // Easing function for smooth animation
+        function easeOutQuart(x) {
+            return 1 - Math.pow(1 - x, 4);
+        }
+        
+        // Add hover effects to condition cards
+        const conditionCards = document.querySelectorAll('.condition-card');
+        conditionCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.condition-icon');
+                icon.style.transform = 'scale(1.1) translateY(-5px)';
+                icon.style.transition = 'transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.condition-icon');
+                icon.style.transform = 'scale(1) translateY(0)';
+            });
+        });
+    
+        // Real-time dashboard statistics update
+        function fetchDashboardStats() {
+            fetch('/dashboard/stats/', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Update statistics with animation
+                updateStatWithAnimation('doctor-count', data.doctor_count + (data.doctor_count >= 50 ? '+' : ''));
+                updateStatWithAnimation('hospital-count', data.hospital_count + (data.hospital_count >= 15 ? '+' : ''));
+                updateStatWithAnimation('specialty-count', data.specialty_count);
+                // AI support is static, no need to update
+            })
+            .catch(error => {
+                console.error('Error fetching dashboard stats:', error);
+            });
+        }
+
+        // Function to update stat with animation
+        function updateStatWithAnimation(elementId, newValue) {
+            const element = document.getElementById(elementId);
+            const currentValue = element.textContent;
+            
+            if (currentValue !== newValue.toString()) {
+                // Add highlight effect
+                element.classList.add('stat-updated');
+                
+                // Update value
+                element.textContent = newValue;
+                
+                // Remove highlight effect after animation completes
+                setTimeout(() => {
+                    element.classList.remove('stat-updated');
+                }, 1500);
+            }
+        }
+
+        // Add CSS for stat update animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes stat-highlight {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.1); color: var(--primary-color); }
+                100% { transform: scale(1); }
+            }
+            
+            .stat-updated {
+                animation: stat-highlight 1.5s ease;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Fetch stats initially
+        fetchDashboardStats();
+        
+        // Set up periodic refresh (every 30 seconds)
+        setInterval(fetchDashboardStats, 30000);
+
+        // Handle animation delays for dynamically loaded content
+        document.querySelectorAll('[data-delay]').forEach(element => {
+            const delay = element.getAttribute('data-delay');
+            element.style.animationDelay = delay + '00ms';
+        });
+    });
+</script>
+
+{% endblock %}

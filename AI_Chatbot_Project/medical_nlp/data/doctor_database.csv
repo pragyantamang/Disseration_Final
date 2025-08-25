@@ -1,0 +1,21 @@
+id,name,specialization,hospital,rating,email,phone
+1,John Smith,Endocrinologist,City General Hospital,4.8,john.smith@cityhospital.com,555-123-4567
+2,Emily Johnson,Cardiologist,Memorial Medical Center,4.9,emily.johnson@memorialmed.com,555-234-5678
+3,Michael Brown,Pulmonologist,University Hospital,4.7,michael.brown@universityhospital.com,555-345-6789
+4,Sarah Davis,Rheumatologist,Community Health Center,4.6,sarah.davis@commhealth.com,555-456-7890
+5,Robert Wilson,Nephrologist,Kidney Care Clinic,4.8,robert.wilson@kidneyclinic.com,555-567-8901
+6,Jennifer Lee,Oncologist,Cancer Treatment Center,4.9,jennifer.lee@cancercenter.com,555-678-9012
+7,David Martinez,General Practitioner,City General Hospital,4.5,david.martinez@cityhospital.com,555-789-0123
+8,Lisa Taylor,Infectious Disease Specialist,Memorial Medical Center,4.7,lisa.taylor@memorialmed.com,555-890-1234
+9,James Wilson,Pulmonologist,University Hospital,4.6,james.wilson@universityhospital.com,555-901-2345
+10,Patricia Moore,Gastroenterologist,Digestive Health Center,4.8,patricia.moore@digestivehealth.com,555-012-3456
+11,Richard Anderson,Neurologist,Neurology Associates,4.9,richard.anderson@neuroassoc.com,555-123-4567
+12,Susan Thomas,Otolaryngologist,Ear Nose & Throat Clinic,4.7,susan.thomas@entclinic.com,555-234-5678
+13,Charles Jackson,Urologist,Urology Specialists,4.8,charles.jackson@urologyspec.com,555-345-6789
+14,Mary White,Orthopedist,Bone & Joint Center,4.6,mary.white@bonejoint.com,555-456-7890
+15,Joseph Harris,Endocrinologist,Endocrine Institute,4.7,joseph.harris@endoinstitute.com,555-567-8901
+16,Margaret Clark,Cardiologist,Heart & Vascular Center,4.9,margaret.clark@heartcenter.com,555-678-9012
+17,Thomas Lewis,Pulmonologist,Respiratory Care Center,4.8,thomas.lewis@respiratorycare.com,555-789-0123
+18,Elizabeth Walker,Rheumatologist,Arthritis & Rheumatism Center,4.7,elizabeth.walker@arthritiscenter.com,555-890-1234
+19,Daniel Hall,Nephrologist,Renal Specialists,4.8,daniel.hall@renalspec.com,555-901-2345
+20,Nancy Allen,Oncologist,Comprehensive Cancer Institute,4.9,nancy.allen@cancerinstitutecom,555-012-3456

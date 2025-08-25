@@ -1,0 +1,51 @@
+id,name,description
+1,fever,Elevated body temperature above the normal range
+2,cough,Sudden expulsion of air from the lungs
+3,headache,Pain in the head or upper neck
+4,fatigue,Extreme tiredness resulting from physical or mental exertion
+5,nausea,Feeling of sickness with an inclination to vomit
+6,vomiting,Forceful expulsion of stomach contents through the mouth
+7,diarrhea,Loose or watery bowel movements
+8,chest pain,Discomfort or pain in the chest area
+9,shortness of breath,Difficulty breathing or catching your breath
+10,sore throat,Pain or irritation in the throat
+11,runny nose,Excess discharge of mucus from the nose
+12,muscle pain,Pain affecting muscles
+13,joint pain,Pain in the joints
+14,rash,Area of irritated or swollen skin
+15,dizziness,Feeling of lightheadedness or unsteadiness
+16,abdominal pain,Pain in the area between the chest and groin
+17,back pain,Pain in the back
+18,swelling,Abnormal enlargement of a body part
+19,weight loss,Reduction in body weight
+20,weight gain,Increase in body weight
+21,loss of appetite,Reduced desire to eat
+22,difficulty swallowing,Trouble or pain when swallowing
+23,difficulty breathing,Trouble breathing or shortness of breath
+24,high blood pressure,Blood pressure that is higher than normal
+25,low blood pressure,Blood pressure that is lower than normal
+26,high blood sugar,Elevated glucose levels in the blood
+27,low blood sugar,Reduced glucose levels in the blood
+28,blurred vision,Lack of sharpness of vision
+29,hearing loss,Partial or total inability to hear
+30,numbness,Absence of sensation
+31,tingling,Pins and needles sensation
+32,tremors,Involuntary shaking movements
+33,memory loss,Unusual forgetfulness
+34,confusion,Impaired thinking and decision making
+35,anxiety,Feeling of worry or nervousness
+36,depression,Persistent feeling of sadness and loss of interest
+37,insomnia,Difficulty falling or staying asleep
+38,excessive thirst,Abnormal feeling of needing to drink fluids
+39,frequent urination,Need to urinate more often than usual
+40,blood in urine,Presence of blood in urine
+41,blood in stool,Presence of blood in feces
+42,kidney pain,Pain in the kidney area
+43,liver pain,Pain in the liver area
+44,jaundice,Yellowing of the skin and whites of the eyes
+45,itching,Irritating sensation that makes you want to scratch
+46,sweating,Moisture exuded through the pores of the skin
+47,chills,Feeling of cold with shivering
+48,weakness,Lack of physical or muscle strength
+49,fainting,Temporary loss of consciousness
+50,seizures,Sudden uncontrolled electrical disturbance in the brain

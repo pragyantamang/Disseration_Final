@@ -1,0 +1,1446 @@
+<!-- AI_Chatbot_Project/core/templates/user/contact.html -->
+{% extends "user/base.html" %}
+{% load static %}
+
+{% block title %}Contact Us - AI ChatDoc | Get Help Finding Doctors & Booking Appointments{% endblock %}
+
+{% block extra_head %}
+<!-- Premium fonts for professional communication -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Meta tags for SEO -->
+<meta name="description" content="Need help finding a doctor or booking an appointment? Contact AI ChatDoc support for quick assistance with our AI-powered doctor and hospital recommendation system.">
+<meta name="keywords" content="contact doctor finder, AI chatbot support, book doctor online, hospital recommendation, healthcare chatbot help">
+
+<!-- Critical CSS for immediate rendering -->
+<style>
+    /* Minimal critical CSS for initial render */
+    .contact-hero {
+        min-height: 70vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+  
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Premium Loading Screen -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+        <div class="loading-spinner">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="loading-text">Preparing your AI assistant experience...</div>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section class="contact-hero">
+    <div class="hero-background">
+        <div class="floating-elements">
+            <div class="float-element float-1"></div>
+            <div class="float-element float-2"></div>
+            <div class="float-element float-3"></div>
+            <div class="float-element float-4"></div>
+        </div>
+        <div class="hero-pattern"></div>
+    </div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge animate-fade-up" data-delay="100">
+                <i class="fas fa-robot"></i>
+                <span>AI-Powered Assistance</span>
+            </div>
+            <h1 class="hero-title animate-fade-up" data-delay="200">
+                <span class="title-primary">Need Help Finding a Doctor?</span>
+                <span class="title-secondary">We're Here to Help</span>
+            </h1>
+            <p class="hero-subtitle animate-fade-up" data-delay="300">
+                Whether you need help using our AI assistant, finding the right specialist, or booking an appointment, our support team is ready to assist you.
+            </p>
+            <div class="hero-stats animate-fade-up" data-delay="400">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-message"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number">{{ avg_response_time }}</div>
+                        <div class="stat-label">Average Response</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number">{{ doctor_count }}+</div>
+                        <div class="stat-label">Doctors Listed</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number">{{ satisfaction_rating }}</div>
+                        <div class="stat-label">User Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Methods Section -->
+<section class="contact-methods">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-eyebrow animate-fade-up">Multiple Ways to Connect</span>
+            <h2 class="section-title animate-fade-up">Get Help with Doctor & Hospital Booking</h2>
+            <p class="section-description animate-fade-up">
+                Choose the best way to get assistance with finding doctors, viewing profiles, or booking your appointment.
+            </p>
+        </div>
+        <div class="contact-grid">
+            <!-- AI Chat Assistant -->
+            <div class="contact-card premium animate-slide-up" data-delay="100">
+                <div class="card-header">
+                    <div class="contact-icon chat-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="contact-badge">Recommended</div>
+                </div>
+                <div class="card-content">
+                    <h3 class="contact-title">AI Chat Assistant</h3>
+                    <p class="contact-description">
+                        Get instant help from our AI assistant to find doctors, check availability, and book appointments 24/7.
+                    </p>
+                    <div class="contact-actions">
+                        <a href="#" class="contact-button chat-btn">
+                            <i class="fas fa-comments"></i>
+                            <span>Open AI Assistant</span>
+                        </a>
+                        <div class="contact-info">
+                            <span class="response-time">Instant Response</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book Consultation -->
+            <div class="contact-card animate-slide-up" data-delay="200">
+                <div class="card-header">
+                    <div class="contact-icon video-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="contact-title">Find & Book Doctors</h3>
+                    <p class="contact-description">
+                        Browse verified doctor and hospital profiles, check availability, and book your appointment in seconds.
+                    </p>
+                    <div class="contact-actions">
+                        <a href="{% url 'doctors_and_hospitals' %}" class="contact-button video-btn">
+                            <i class="fas fa-search"></i>
+                            <span>Find Doctors</span>
+                        </a>
+                        <div class="contact-info">
+                            <span class="response-time">Available Now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Team -->
+            <div class="contact-card animate-slide-up" data-delay="300">
+                <div class="card-header">
+                    <div class="contact-icon support-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="contact-title">Human Support</h3>
+                    <p class="contact-description">
+                        Need personal assistance? Contact our support team for help with accounts, bookings, or technical issues.
+                    </p>
+                    <div class="contact-actions">
+                        <button class="contact-button support-btn" onclick="openSupportChat()">
+                            <i class="fas fa-envelope"></i>
+                            <span>Send Message</span>
+                        </button>
+                        <div class="contact-info">
+                            <span class="response-time">Within 24 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="contact-form-section">
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="form-intro">
+                <h2 class="form-title animate-fade-up">Need Personal Assistance?</h2>
+                <p class="form-description animate-fade-up">
+                    Have questions about finding doctors, booking appointments, or using our AI assistant? Send us a message and we'll help you out.
+                </p>
+                <div class="form-benefits animate-fade-up">
+                    <div class="benefit-item">
+                        <i class="fas fa-robot"></i>
+                        <span>AI-Powered Support</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-user-md"></i>
+                        <span>Verified Doctors</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Easy Booking</span>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-container animate-slide-up" data-delay="200">
+                <form class="premium-contact-form" id="contactForm" novalidate>
+                    {% csrf_token %}
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">Your Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">
+                                    <span class="label-text">First Name</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="firstName" name="firstName" class="form-input" required>
+                                    <div class="input-icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="validation-feedback"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">
+                                    <span class="label-text">Last Name</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="lastName" name="lastName" class="form-input" required>
+                                    <div class="input-icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="validation-feedback"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email" class="form-label">
+                                    <span class="label-text">Email Address</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="email" id="email" name="email" class="form-input" required>
+                                    <div class="input-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="validation-feedback"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" class="form-label">
+                                    <span class="label-text">Phone Number</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="tel" id="phone" name="phone" class="form-input">
+                                    <div class="input-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div class="validation-feedback"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Inquiry Details -->
+                    <div class="form-section">
+                        <h3 class="section-title">How Can We Help?</h3>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="inquiryType" class="form-label">
+                                    <span class="label-text">Type of Inquiry</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="select-wrapper">
+                                    <select id="inquiryType" name="inquiryType" class="form-select" required>
+                                        <option value="">Choose inquiry type...</option>
+                                        <option value="general">General Questions</option>
+                                        <option value="doctor">Finding a Doctor</option>
+                                        <option value="hospital">Finding a Hospital</option>
+                                        <option value="booking">Appointment Booking</option>
+                                        <option value="profile">Doctor Profile Help</option>
+                                        <option value="technical">Technical Support</option>
+                                        <option value="feedback">Feedback & Suggestions</option>
+                                    </select>
+                                    <div class="select-icon">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                    <div class="validation-feedback"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="subject" class="form-label">
+                                    <span class="label-text">Subject</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="subject" name="subject" class="form-input" required placeholder="Brief description of your inquiry">
+                                    <div class="input-icon">
+                                        <i class="fas fa-tag"></i>
+                                    </div>
+                                    <div class="validation-feedback"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="message" class="form-label">
+                                    <span class="label-text">Message</span>
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="textarea-wrapper">
+                                    <textarea id="message" name="message" class="form-textarea" required rows="6" placeholder="Please tell us about your doctor or booking needs..."></textarea>
+                                    <div class="character-count">
+                                        <span id="charCount">0</span>/<span id="charLimit">1000</span>
+                                    </div>
+                                    <div class="validation-feedback"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Preferences -->
+                    <div class="form-section">
+                        <h3 class="section-title">Communication Preferences</h3>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label class="consent-checkbox">
+                                    <input type="checkbox" name="consent" id="consent" required>
+                                    <span class="consent-indicator"></span>
+                                    <span class="consent-text">
+                                        I agree to the <a href="#" class="consent-link">Privacy Policy</a> and consent to receive information about doctors and healthcare services.
+                                    </span>
+                                </label>
+                                <div class="validation-feedback"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Submit Button -->
+                    <div class="form-submit">
+                        <button type="submit" class="submit-button" id="submitBtn">
+                            <span class="button-text">Send Message</span>
+                            <span class="button-icon">
+                                <i class="fas fa-paper-plane"></i>
+                            </span>
+                            <div class="button-loader">
+                                <div class="loader-spinner"></div>
+                            </div>
+                        </button>
+                        <p class="submit-note">
+                            <i class="fas fa-clock"></i>
+                            Expected response time: Within 24 hours
+                        </p>
+                    </div>
+                </form>
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="success-title">Message Sent Successfully!</h3>
+                    <p class="success-description">
+                        Thank you for contacting us. Our team will help you find the right doctor and respond within 24 hours.
+                    </p>
+                    <div class="success-actions">
+                        <button class="success-button" onclick="resetForm()">
+                            <span>Send Another Message</span>
+                        </button>
+                        <a href="{% url 'home' %}" class="success-link">
+                            <span>Return to Home</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Streamlined Design System - Only necessary CSS */
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        
+        --neutral-0: #ffffff;
+        --neutral-50: #fafafa;
+        --neutral-100: #f5f5f5;
+        --neutral-200: #eeeeee;
+        --neutral-300: #e0e0e0;
+        --neutral-400: #bdbdbd;
+        --neutral-500: #9e9e9e;
+        --neutral-600: #757575;
+        --neutral-700: #616161;
+        --neutral-800: #424242;
+        --neutral-900: #212121;
+        
+        --font-display: 'Playfair Display', Georgia, serif;
+        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 2rem;
+        --space-2xl: 3rem;
+        --space-3xl: 4rem;
+        --space-4xl: 6rem;
+        --space-5xl: 8rem;
+        
+        --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        
+        --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    /* Loading Screen */
+    .loading-content {
+        text-align: center;
+        color: white;
+    }
+
+    .loading-spinner {
+        font-size: 4rem;
+        margin-bottom: var(--space-lg);
+        animation: pulse 2s infinite;
+    }
+
+    .loading-text {
+        font-family: var(--font-body);
+        font-size: 1.1rem;
+        opacity: 0.9;
+        animation: fadeInOut 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.7; }
+    }
+
+    @keyframes fadeInOut {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+    }
+
+    /* Hero Section */
+    .contact-hero {
+        color: white;
+        position: relative;
+    }
+
+    .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .floating-elements {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+    }
+
+    .float-element {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .float-1 { width: 60px; height: 60px; top: 20%; left: 10%; animation-delay: 0s; }
+    .float-2 { width: 80px; height: 80px; top: 60%; right: 15%; animation-delay: 2s; }
+    .float-3 { width: 40px; height: 40px; bottom: 30%; left: 20%; animation-delay: 4s; }
+    .float-4 { width: 100px; height: 100px; top: 10%; right: 30%; animation-delay: 1s; }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        33% { transform: translateY(-20px) rotate(120deg); }
+        66% { transform: translateY(10px) rotate(240deg); }
+    }
+
+    .hero-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="medical" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10,5 L10,15 M5,10 L15,10" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23medical)"/></svg>');
+        opacity: 0.3;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--space-lg);
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-content {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        padding: var(--space-sm) var(--space-xl);
+        margin-bottom: var(--space-xl);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: var(--space-lg);
+    }
+
+    .title-secondary {
+        display: block;
+        background: linear-gradient(45deg, #fbbf24, #f59e0b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-top: var(--space-sm);
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+        opacity: 0.9;
+        line-height: 1.6;
+        margin-bottom: var(--space-2xl);
+    }
+
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-3xl);
+        margin-top: var(--space-3xl);
+    }
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        padding: var(--space-lg) var(--space-xl);
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(45deg, #fbbf24, #f59e0b);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--neutral-900);
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #fbbf24;
+        display: block;
+        margin-bottom: var(--space-xs);
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    /* Contact Methods */
+    .contact-methods {
+        padding: var(--space-5xl) 0;
+        background: var(--neutral-50);
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: var(--space-4xl);
+    }
+
+    .section-eyebrow {
+        display: inline-block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #667eea;
+        margin-bottom: var(--space-md);
+        position: relative;
+    }
+
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 40px;
+        height: 1px;
+        background: #667eea;
+    }
+
+    .section-eyebrow::before { right: 100%; margin-right: var(--space-md); }
+    .section-eyebrow::after { left: 100%; margin-left: var(--space-md); }
+
+    .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-lg);
+        line-height: 1.2;
+    }
+
+    .section-description {
+        font-size: 1.2rem;
+        color: var(--neutral-600);
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: var(--space-2xl);
+    }
+
+    .contact-card {
+        background: white;
+        border-radius: 24px;
+        padding: var(--space-2xl);
+        border: 1px solid var(--neutral-200);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .contact-card.premium {
+        border: 2px solid #667eea;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        transform: scale(1.02);
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: var(--space-lg);
+    }
+
+    .contact-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .video-icon {
+        background: var(--primary-gradient);
+    }
+
+    .chat-icon {
+        background: var(--accent-gradient);
+    }
+
+    .contact-icon::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, rgba(255, 255, 255, 0.2), transparent);
+        border-radius: inherit;
+    }
+
+    .contact-badge {
+        padding: var(--space-xs) var(--space-sm);
+        border-radius: var(--space-sm);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: #667eea;
+        color: white;
+    }
+
+    .contact-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-md);
+    }
+
+    .contact-description {
+        color: var(--neutral-600);
+        line-height: 1.6;
+        margin-bottom: var(--space-lg);
+    }
+
+    .contact-actions {
+        margin-bottom: var(--space-lg);
+    }
+
+    .contact-button {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: var(--space-md) var(--space-xl);
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-family: var(--font-body);
+        margin-bottom: var(--space-md);
+    }
+
+    .video-btn {
+        background: var(--primary-gradient);
+        color: white;
+    }
+
+    .chat-btn {
+        background: var(--accent-gradient);
+        color: white;
+    }
+
+    .contact-button:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .contact-info {
+        font-size: 0.9rem;
+        color: var(--neutral-500);
+    }
+
+    /* Contact Form */
+    .contact-form-section {
+        padding: var(--space-5xl) 0;
+        background: white;
+    }
+
+    .form-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: var(--space-4xl);
+        align-items: start;
+    }
+
+    .form-intro {
+        position: sticky;
+        top: var(--space-2xl);
+    }
+
+    .form-title {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-lg);
+    }
+
+    .form-description {
+        font-size: 1.2rem;
+        color: var(--neutral-600);
+        line-height: 1.6;
+        margin-bottom: var(--space-xl);
+    }
+
+    .form-benefits {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-weight: 500;
+        color: var(--neutral-700);
+    }
+
+    .benefit-item i {
+        color: #10b981;
+        font-size: 1.1rem;
+    }
+
+    .contact-form-container {
+        background: var(--neutral-50);
+        border-radius: 24px;
+        padding: var(--space-3xl);
+        border: 1px solid var(--neutral-200);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-form-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--primary-gradient);
+    }
+
+    /* Form Styles - Clean input styling from login page */
+    .form-section {
+        margin-bottom: var(--space-2xl);
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-lg);
+        padding-bottom: var(--space-sm);
+        border-bottom: 1px solid var(--neutral-200);
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+        margin-bottom: var(--space-2xl);
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+    
+    .form-group {
+        margin-bottom: var(--space-xl);
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: var(--space-sm);
+        font-weight: 500;
+        color: var(--neutral-700);
+        font-size: 0.9rem;
+    }
+
+    .required {
+        color: #ef4444;
+        margin-left: var(--space-xs);
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: var(--space-md) var(--space-lg);
+        padding-left: 2.8rem;
+        border: 2px solid var(--neutral-300);
+        border-radius: 10px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        background: var(--neutral-0);
+        transition: all 0.3s ease;
+        outline: none;
+    }
+
+    .form-input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-input.error {
+        border-color: #ef4444;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+
+    .input-icon {
+        position: absolute;
+        left: var(--space-md);
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--neutral-500);
+        font-size: 1rem;
+        transition: color 0.3s ease;
+    }
+
+    .form-input:focus + .input-icon {
+        color: #667eea;
+    }
+
+    .validation-feedback {
+        margin-top: var(--space-sm);
+        font-size: 0.8rem;
+        min-height: 1rem;
+    }
+
+    .validation-feedback.error {
+        color: #ef4444;
+    }
+
+    .validation-feedback.success {
+        color: #10b981;
+    }
+
+    /* Select styling */
+    .select-wrapper {
+        position: relative;
+    }
+
+    .form-select {
+        width: 100%;
+        padding: var(--space-md) var(--space-lg);
+        padding-right: 2.8rem;
+        border: 2px solid var(--neutral-300);
+        border-radius: 10px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        background: var(--neutral-0);
+        transition: all 0.3s ease;
+        outline: none;
+        appearance: none;
+    }
+
+    .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .select-icon {
+        position: absolute;
+        right: var(--space-md);
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: var(--neutral-500);
+        font-size: 1rem;
+    }
+
+    /* Textarea styling */
+    .textarea-wrapper {
+        position: relative;
+    }
+
+    .form-textarea {
+        width: 100%;
+        padding: var(--space-md) var(--space-lg);
+        border: 2px solid var(--neutral-300);
+        border-radius: 10px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        background: var(--neutral-0);
+        transition: all 0.3s ease;
+        outline: none;
+        resize: vertical;
+    }
+
+    .form-textarea:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .character-count {
+        display: flex;
+        justify-content: flex-end;
+        font-size: 0.8rem;
+        color: var(--neutral-500);
+        margin-top: var(--space-sm);
+    }
+
+    /* Consent checkbox */
+    .consent-checkbox {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        cursor: pointer;
+        user-select: none;
+        font-size: 0.9rem;
+    }
+
+    .consent-checkbox input[type="checkbox"] {
+        display: none;
+    }
+
+    .consent-indicator {
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--neutral-400);
+        border-radius: 4px;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .consent-checkbox input[type="checkbox"]:checked + .consent-indicator {
+        background: #667eea;
+        border-color: #667eea;
+    }
+
+    .consent-checkbox input[type="checkbox"]:checked + .consent-indicator::after {
+        content: '✓';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .consent-text {
+        color: var(--neutral-700);
+    }
+
+    .consent-link {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .consent-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Submit Button */
+    .form-submit {
+        margin-top: var(--space-2xl);
+    }
+
+    .submit-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-sm);
+        width: 100%;
+        padding: var(--space-md) var(--space-lg);
+        border-radius: 10px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        position: relative;
+        overflow: hidden;
+        background: var(--primary-gradient);
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    .submit-button:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .submit-button:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .button-loader {
+        position: absolute;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .submit-button.loading .button-loader {
+        opacity: 1;
+    }
+
+    .submit-button.loading .button-text,
+    .submit-button.loading .button-icon {
+        opacity: 0;
+    }
+
+    .loader-spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top: 2px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Success Message */
+    .success-message {
+        display: none;
+        text-align: center;
+        padding: var(--space-3xl);
+    }
+
+    .success-message.show {
+        display: block;
+    }
+
+    .success-icon {
+        font-size: 4rem;
+        color: #10b981;
+        margin-bottom: var(--space-lg);
+    }
+
+    .success-title {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--neutral-900);
+        margin-bottom: var(--space-lg);
+    }
+
+    .success-description {
+        font-size: 1.1rem;
+        color: var(--neutral-600);
+        margin-bottom: var(--space-xl);
+    }
+
+    .success-actions {
+        display: flex;
+        gap: var(--space-lg);
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .success-button {
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        padding: var(--space-md) var(--space-xl);
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .success-button:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .success-link {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        padding: var(--space-md) var(--space-xl);
+        border: 2px solid #667eea;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+    }
+
+    .success-link:hover {
+        background: #667eea;
+        color: white;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .form-wrapper {
+            grid-template-columns: 1fr;
+            gap: var(--space-2xl);
+        }
+        
+        .form-intro {
+            position: static;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .hero-stats {
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            padding: 0 var(--space-md);
+        }
+        
+        .contact-form-container {
+            padding: var(--space-2xl);
+        }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    /* Focus states */
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus,
+    .submit-button:focus,
+    .success-button:focus,
+    .success-link:focus {
+        outline: 2px solid #fbbf24;
+        outline-offset: 2px;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Remove loading screen
+    setTimeout(() => {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+    }, 1500);
+
+    // Initialize scroll animations
+    initScrollAnimations();
+    
+    // Initialize form functionality
+    initContactForm();
+
+    console.log('🚀 AI ChatDoc Contact Page Loaded Successfully!');
+});
+
+// Scroll animations
+function initScrollAnimations() {
+    const animatedElements = document.querySelectorAll('.animate-fade-up, .animate-slide-up');
+    const options = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const element = entry.target;
+                const delay = element.getAttribute('data-delay') || 0;
+                
+                setTimeout(() => {
+                    element.classList.add('animated');
+                }, delay);
+                
+                observer.unobserve(element);
+            }
+        });
+    }, options);
+
+    animatedElements.forEach(element => observer.observe(element));
+}
+
+// Contact form functionality
+function initContactForm() {
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successMessage = document.getElementById('successMessage');
+    const messageTextarea = document.getElementById('message');
+    const charCount = document.getElementById('charCount');
+    const charLimit = parseInt(document.getElementById('charLimit').textContent);
+    
+    // Character count for message
+    messageTextarea.addEventListener('input', function() {
+        const count = this.value.length;
+        charCount.textContent = count;
+        
+        if (count > charLimit) {
+            charCount.style.color = '#ef4444';
+        } else if (count > charLimit * 0.8) {
+            charCount.style.color = '#f59e0b';
+        } else {
+            charCount.style.color = '#9e9e9e';
+        }
+    });
+    
+    // Real-time validation
+    const inputs = form.querySelectorAll('.form-input, .form-textarea, .form-select');
+    inputs.forEach(input => {
+        input.addEventListener('blur', () => validateField(input));
+        input.addEventListener('input', () => clearValidation(input));
+    });
+    
+    // Form submission
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        if (!validateForm()) {
+            return;
+        }
+        
+        // Show loading state
+        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
+        
+        try {
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Show success message
+            form.style.display = 'none';
+            successMessage.classList.add('show');
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+        } catch (error) {
+            console.error('Form submission error:', error);
+            alert('There was an error sending your message. Please try again.');
+        } finally {
+            submitBtn.classList.remove('loading');
+            submitBtn.disabled = false;
+        }
+    });
+}
+
+function validateField(field) {
+    const value = field.value.trim();
+    const wrapper = field.closest('.form-group') || field.closest('.input-wrapper') || field.closest('.textarea-wrapper') || field.closest('.select-wrapper');
+    const feedback = wrapper.querySelector('.validation-feedback');
+    
+    let isValid = true;
+    let message = '';
+    
+    if (field.hasAttribute('required') && !value) {
+        isValid = false;
+        message = 'This field is required.';
+    }
+    
+    if (field.type === 'email' && value) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(value)) {
+            isValid = false;
+            message = 'Please enter a valid email address.';
+        }
+    }
+    
+    field.classList.remove('error', 'success');
+    field.classList.add(isValid ? 'success' : 'error');
+    
+    if (feedback) {
+        feedback.textContent = message;
+        feedback.className = `validation-feedback ${isValid ? 'success' : 'error'}`;
+    }
+    
+    return isValid;
+}
+
+function clearValidation(field) {
+    field.classList.remove('error', 'success');
+    const wrapper = field.closest('.form-group') || field.closest('.input-wrapper') || field.closest('.textarea-wrapper') || field.closest('.select-wrapper');
+    const feedback = wrapper.querySelector('.validation-feedback');
+    if (feedback) {
+        feedback.textContent = '';
+        feedback.className = 'validation-feedback';
+    }
+}
+
+function validateForm() {
+    const form = document.getElementById('contactForm');
+    const inputs = form.querySelectorAll('.form-input, .form-textarea, .form-select');
+    const consentCheckbox = document.getElementById('consent');
+    
+    let isValid = true;
+    
+    inputs.forEach(input => {
+        if (!validateField(input)) {
+            isValid = false;
+        }
+    });
+    
+    if (!consentCheckbox.checked) {
+        isValid = false;
+        const wrapper = consentCheckbox.closest('.form-group');
+        const feedback = wrapper.querySelector('.validation-feedback');
+        if (feedback) {
+            feedback.textContent = 'You must agree to the privacy policy and terms of service.';
+            feedback.className = 'validation-feedback error';
+        }
+    }
+    
+    return isValid;
+}
+
+function resetForm() {
+    const form = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+    
+    form.reset();
+    form.style.display = 'block';
+    successMessage.classList.remove('show');
+    
+    document.getElementById('charCount').textContent = '0';
+    document.getElementById('charCount').style.color = '#9e9e9e';
+    
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+{% endblock %}

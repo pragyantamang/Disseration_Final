@@ -1,0 +1,913 @@
+{% extends "user/base.html" %}
+{% load static %}
+
+{% block title %}My Appointments - HealthCare Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    /* Hero Section */
+    .appointments-hero {
+        background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
+        padding: 80px 0;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .appointments-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.9) 0%, rgba(124, 58, 237, 0.9) 50%, rgba(109, 40, 217, 0.9) 100%);
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: white;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    .hero-title {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 16px;
+        font-family: 'Poppins', sans-serif;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .hero-subtitle {
+        font-size: 20px;
+        font-weight: 400;
+        opacity: 0.95;
+        font-family: 'Inter', sans-serif;
+    }
+    
+    .appointments-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        margin-bottom: 40px;
+    }
+
+    /* Stats Cards */
+    .appointments-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 40px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 32px 24px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .stat-card.pending::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .stat-card.approved::before { background: linear-gradient(90deg, #10b981, #34d399); }
+    .stat-card.completed::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+    .stat-card.cancelled::before { background: linear-gradient(90deg, #ef4444, #f87171); }
+    
+    .stat-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 24px;
+        color: white;
+    }
+    
+    .stat-icon.pending { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+    .stat-icon.approved { background: linear-gradient(135deg, #10b981, #34d399); }
+    .stat-icon.completed { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+    .stat-icon.cancelled { background: linear-gradient(135deg, #ef4444, #f87171); }
+
+    .stat-number {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .stat-number.pending { color: #f59e0b; }
+    .stat-number.approved { color: #10b981; }
+    .stat-number.completed { color: #3b82f6; }
+    .stat-number.cancelled { color: #ef4444; }
+
+    .stat-label {
+        color: #6b7280;
+        font-size: 16px;
+        font-weight: 500;
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Appointments List */
+    .appointments-grid {
+        display: grid;
+        gap: 24px;
+        margin-bottom: 40px;
+    }
+
+    .appointment-card {
+        background: white;
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .appointment-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .appointment-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .appointment-card.pending::before { background: linear-gradient(180deg, #f59e0b, #fbbf24); }
+    .appointment-card.approved::before { background: linear-gradient(180deg, #10b981, #34d399); }
+    .appointment-card.completed::before { background: linear-gradient(180deg, #3b82f6, #60a5fa); }
+    .appointment-card.cancelled::before { background: linear-gradient(180deg, #ef4444, #f87171); }
+
+    .appointment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f3f4f6;
+    }
+    
+    .appointment-title-section {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    
+    .appointment-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: white;
+    }
+    
+    .appointment-icon.pending { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+    .appointment-icon.approved { background: linear-gradient(135deg, #10b981, #34d399); }
+    .appointment-icon.completed { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+    .appointment-icon.cancelled { background: linear-gradient(135deg, #ef4444, #f87171); }
+
+    .appointment-title {
+        font-weight: 700;
+        font-size: 22px;
+        color: #1f2937;
+        font-family: 'Poppins', sans-serif;
+        margin: 0 0 4px 0;
+    }
+    
+    .appointment-subtitle {
+        font-size: 14px;
+        color: #6b7280;
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+    }
+
+    .appointment-status {
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .status-pending {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(251, 191, 36, 0.15));
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .status-approved {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(52, 211, 153, 0.15));
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .status-completed {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(96, 165, 250, 0.15));
+        color: #3b82f6;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .status-cancelled {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(248, 113, 113, 0.15));
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .appointment-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .detail-item {
+        padding: 20px;
+        border-radius: 16px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .detail-item:nth-child(1) {
+        background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+        border-left: 4px solid #3b82f6;
+    }
+    
+    .detail-item:nth-child(2) {
+        background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+        border-left: 4px solid #10b981;
+    }
+    
+    .detail-item:nth-child(3) {
+        background: linear-gradient(135deg, #fefbef 0%, #ffffff 100%);
+        border-left: 4px solid #f59e0b;
+    }
+    
+    .detail-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .detail-label {
+        font-size: 14px;
+        color: #6b7280;
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-family: 'Inter', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .detail-label i {
+        font-size: 16px;
+    }
+    
+    .detail-item:nth-child(1) .detail-label { color: #3b82f6; }
+    .detail-item:nth-child(2) .detail-label { color: #10b981; }
+    .detail-item:nth-child(3) .detail-label { color: #f59e0b; }
+
+    .detail-value {
+        font-weight: 600;
+        font-size: 16px;
+        color: #1f2937;
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+    }
+
+    /* Empty State */
+    .no-appointments {
+        text-align: center;
+        padding: 80px 40px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .empty-state-icon {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        color: #9ca3af;
+    }
+
+    .no-appointments h3 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 16px;
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .no-appointments p {
+        font-size: 16px;
+        color: #6b7280;
+        margin-bottom: 32px;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .cta-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 32px;
+        background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 16px;
+        font-family: 'Inter', sans-serif;
+        box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(139, 92, 246, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+    
+    /* Status Notes */
+    .status-note {
+        margin-top: 24px;
+        padding: 20px;
+        border-radius: 16px;
+        font-size: 14px;
+        line-height: 1.6;
+        font-family: 'Inter', sans-serif;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .status-note i {
+        font-size: 18px;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    
+    .note-pending {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(251, 191, 36, 0.05));
+        border: 1px solid rgba(245, 158, 11, 0.2);
+        color: #92400e;
+    }
+    
+    .note-pending i { color: #f59e0b; }
+    
+    .note-approved {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.05));
+        border: 1px solid rgba(16, 185, 129, 0.2);
+        color: #065f46;
+    }
+    
+    .note-approved i { color: #10b981; }
+    
+    .note-completed {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(96, 165, 250, 0.05));
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        color: #1e40af;
+    }
+    
+    .note-completed i { color: #3b82f6; }
+    
+    .note-cancelled {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(248, 113, 113, 0.05));
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        color: #991b1b;
+    }
+    
+    .note-cancelled i { color: #ef4444; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="appointments-hero">
+    <div class="hero-content">
+        <h1 class="hero-title">My Appointments</h1>
+        <p class="hero-subtitle">Track and manage your healthcare appointments with ease</p>
+    </div>
+</div>
+
+<div class="appointments-container" id="appointments-container">
+    <!-- Statistics Cards -->
+    <div class="appointments-stats">
+        <div class="stat-card pending">
+            <div class="stat-icon pending">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-number pending">{{ pending_count }}</div>
+            <div class="stat-label">Pending Approval</div>
+        </div>
+        <div class="stat-card approved">
+            <div class="stat-icon approved">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-number approved">{{ approved_count }}</div>
+            <div class="stat-label">Approved</div>
+        </div>
+        <div class="stat-card completed">
+            <div class="stat-icon completed">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="stat-number completed">{{ completed_count }}</div>
+            <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card cancelled">
+            <div class="stat-icon cancelled">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="stat-number cancelled">{{ cancelled_count }}</div>
+            <div class="stat-label">Cancelled</div>
+        </div>
+    </div>
+
+    <!-- Appointments List -->
+    <div class="appointments-grid">
+        {% if appointments %}
+            {% for appointment in appointments %}
+                <div class="appointment-card {{ appointment.status }}">
+                    <div class="appointment-header">
+                        <div class="appointment-title-section">
+                            <div class="appointment-icon {{ appointment.status }}">
+                                {% if appointment.status == 'pending' %}
+                                    <i class="fas fa-clock"></i>
+                                {% elif appointment.status == 'approved' %}
+                                    <i class="fas fa-check-circle"></i>
+                                {% elif appointment.status == 'completed' %}
+                                    <i class="fas fa-calendar-check"></i>
+                                {% elif appointment.status == 'cancelled' %}
+                                    <i class="fas fa-times-circle"></i>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <div class="appointment-title">
+                                    {% if appointment.doctor %}
+                                        Dr. {{ appointment.doctor.name|default:appointment.doctor.email }}
+                                    {% elif appointment.hospital %}
+                                        {% if appointment.suggested_doctor %}
+                                            Dr. {{ appointment.suggested_doctor.name }}
+                                        {% else %}
+                                            Medical Consultation
+                                        {% endif %}
+                                    {% else %}
+                                        Medical Appointment
+                                    {% endif %}
+                                </div>
+                                <div class="appointment-subtitle">
+                                    {% if appointment.hospital %}
+                                        {{ appointment.hospital.name }}
+                                    {% elif appointment.doctor.hospital %}
+                                        {{ appointment.doctor.hospital }}
+                                    {% else %}
+                                        Healthcare Appointment
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="appointment-status status-{{ appointment.status }}">
+                            {{ appointment.status|title }}
+                        </div>
+                    </div>
+                    <div class="appointment-details">
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-calendar-alt"></i> Appointment Date</span>
+                            <div class="detail-value">{{ appointment.date }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-map-marker-alt"></i> Location</span>
+                            <div class="detail-value">
+                                {% if appointment.hospital %}
+                                    {{ appointment.hospital.name }}
+                                {% elif appointment.doctor.hospital %}
+                                    {{ appointment.doctor.hospital }}
+                                {% else %}
+                                    Not specified
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-user-md"></i> Healthcare Provider</span>
+                            <div class="detail-value">
+                                {% if appointment.doctor %}
+                                    Dr. {{ appointment.doctor.name|default:appointment.doctor.email }}
+                                {% elif appointment.hospital %}
+                                    {% if appointment.suggested_doctor %}
+                                        Dr. {{ appointment.suggested_doctor.name }}
+                                    {% else %}
+                                        {{ appointment.hospital.name }} Staff
+                                    {% endif %}
+                                {% else %}
+                                    Not specified
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if appointment.status == 'pending' %}
+                    <div class="status-note note-pending">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Pending Review:</strong> Your appointment is awaiting approval from the healthcare provider. 
+                            You will receive a notification once it's confirmed.
+                        </div>
+                    </div>
+                    {% elif appointment.status == 'approved' %}
+                    <div class="status-note note-approved">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Confirmed:</strong> Your appointment has been approved! Please arrive 15 minutes 
+                            before your scheduled time and bring a valid ID.
+                        </div>
+                    </div>
+                    {% elif appointment.status == 'completed' %}
+                    <div class="status-note note-completed">
+                        <i class="fas fa-calendar-check"></i>
+                        <div>
+                            <strong>Completed:</strong> This appointment has been successfully completed. 
+                            Thank you for choosing our healthcare services.
+                        </div>
+                    </div>
+                    {% elif appointment.status == 'cancelled' %}
+                    <div class="status-note note-cancelled">
+                        <i class="fas fa-times-circle"></i>
+                        <div>
+                            <strong>Cancelled:</strong> This appointment was cancelled. 
+                            Please book a new appointment if you need medical assistance.
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-appointments">
+                <div class="empty-state-icon">
+                    <i class="far fa-calendar-times"></i>
+                </div>
+                <h3>No Appointments Scheduled</h3>
+                <p>You haven't booked any appointments yet. Start your healthcare journey today!</p>
+                <a href="{% url 'doctors_and_hospitals' %}" class="cta-button">
+                    <i class="fas fa-plus"></i>
+                    Book Your First Appointment
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+// Auto-assign doctors to appointments that don't have one
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all doctor data from the system with real photo URLs
+    const availableDoctors = [
+        { 
+            id: 1, 
+            name: "John Smith", 
+            specialization: "Diabetes", 
+            hospital: "City General Hospital",
+            photoUrl: "{% static 'images/doctors/doctor1.jpg' %}" 
+        },
+        { 
+            id: 2, 
+            name: "Sarah Johnson", 
+            specialization: "Hypertension", 
+            hospital: "Specialized Care Center",
+            photoUrl: "{% static 'images/doctors/doctor2.jpg' %}" 
+        },
+        { 
+            id: 3, 
+            name: "Michael Chen", 
+            specialization: "Kidney", 
+            hospital: "City General Hospital",
+            photoUrl: "{% static 'images/doctors/doctor3.jpg' %}" 
+        },
+        { 
+            id: 4, 
+            name: "Emily Wilson", 
+            specialization: "Cancer", 
+            hospital: "Specialized Care Center",
+            photoUrl: "{% static 'images/doctors/doctor4.jpg' %}" 
+        },
+        { 
+            id: 5, 
+            name: "Robert Davis", 
+            specialization: "Arthritis", 
+            hospital: "City General Hospital",
+            photoUrl: "{% static 'images/doctors/doctor5.jpg' %}" 
+        }
+    ];
+    
+    // Find all appointment cards that don't have a doctor assigned but have a hospital
+    document.querySelectorAll('.appointment-card').forEach(card => {
+        const title = card.querySelector('.appointment-title');
+        const providerInfo = card.querySelector('.detail-item:nth-child(3) .detail-value');
+        
+        if (title && title.textContent.includes('Appointment at') && !title.textContent.includes('with Dr.')) {
+            // Extract hospital name
+            const hospitalName = title.textContent.trim().replace('Appointment at ', '');
+            
+            // Find matching doctor based on hospital
+            const matchingDoctor = availableDoctors.find(doctor => doctor.hospital === hospitalName);
+            
+            if (matchingDoctor) {
+                // Update the title to include the doctor
+                title.textContent = `Appointment at ${hospitalName} with Dr. ${matchingDoctor.name}`;
+                
+                // Update provider info if it doesn't already show a doctor
+                if (providerInfo && !providerInfo.textContent.includes('Dr.')) {
+                    // Create a more detailed provider info with doctor photo
+                    const doctorInfoHTML = `
+                        <div class="doctor-info-display" style="display: flex; align-items: center; gap: 10px;">
+                            <div class="doctor-avatar" style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                                ${matchingDoctor.photoUrl ? 
+                                    `<img src="${matchingDoctor.photoUrl}" alt="Dr. ${matchingDoctor.name}" style="width: 100%; height: 100%; object-fit: cover;">` : 
+                                    `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">${matchingDoctor.name.charAt(0)}</div>`
+                                }
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Dr. ${matchingDoctor.name}</div>
+                                <div style="font-size: 0.9em; color: #6b7280;">${hospitalName}</div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    providerInfo.innerHTML = doctorInfoHTML;
+                }
+            }
+        }
+    });
+});
+
+// Real-time appointment data refresh
+document.addEventListener('DOMContentLoaded', function() {
+    // Initial load
+    refreshAppointmentData();
+    
+    // Set up auto-refresh every 30 seconds
+    setInterval(refreshAppointmentData, 30000);
+    
+    // Function to refresh appointment data
+    function refreshAppointmentData() {
+        fetch('/api/appointments/')
+            .then(response => response.json())
+            .then(data => {
+                updateAppointmentStats(data.stats);
+                updateAppointmentsList(data.appointments);
+            })
+            .catch(error => console.error('Error fetching appointment data:', error));
+    }
+    
+    // Update appointment statistics
+    function updateAppointmentStats(stats) {
+        document.querySelector('.stat-card .pending').textContent = stats.pending_count;
+        document.querySelector('.stat-card .approved').textContent = stats.approved_count;
+        document.querySelector('.stat-card .completed').textContent = stats.completed_count;
+        document.querySelector('.stat-card .cancelled').textContent = stats.cancelled_count;
+    }
+    
+    // Update appointments list
+    function updateAppointmentsList(appointments) {
+        const appointmentsList = document.querySelector('.appointments-list');
+        
+        // If no appointments, show the no appointments message
+        if (appointments.length === 0) {
+            appointmentsList.innerHTML = `
+                <div class="no-appointments">
+                    <i class="far fa-calendar-times"></i>
+                    <h3>No Appointments Found</h3>
+                    <p>You don't have any appointments scheduled yet.</p>
+                    <p>Visit our <a href="/doctors-hospitals/">Doctors & Hospitals</a> page to book an appointment.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        // Otherwise, build the appointments list
+        let appointmentsHTML = '';
+        
+        appointments.forEach(appointment => {
+            let providerName = 'Medical Appointment';
+            let locationName = 'Not specified';
+            
+            if (appointment.doctor) {
+                providerName = `Appointment with Dr. ${appointment.doctor.name || appointment.doctor.email}`;
+                if (appointment.doctor.hospital) {
+                    locationName = appointment.doctor.hospital;
+                }
+            } else if (appointment.hospital) {
+                if (appointment.suggested_doctor) {
+                    providerName = `Appointment at ${appointment.hospital.name} with Dr. ${appointment.suggested_doctor.name}`;
+                } else {
+                    // Try to find a matching doctor based on hospital
+                    const hospitalName = appointment.hospital.name;
+                    const matchingDoctor = availableDoctors.find(doctor => doctor.hospital === hospitalName);
+                    
+                    if (matchingDoctor) {
+                        providerName = `Appointment at ${hospitalName} with Dr. ${matchingDoctor.name}`;
+                        // Add the doctor to the appointment object
+                        appointment.suggested_doctor = {
+                            id: matchingDoctor.id,
+                            name: matchingDoctor.name,
+                            specialization: matchingDoctor.specialization,
+                            photoUrl: matchingDoctor.photoUrl
+                        };
+                    } else {
+                        providerName = `Appointment at ${appointment.hospital.name}`;
+                    }
+                }
+                locationName = appointment.hospital.name;
+            }
+            
+            let statusNote = '';
+            if (appointment.status === 'pending') {
+                statusNote = `
+                    <div class="status-note note-pending">
+                        <strong>Note:</strong> Your appointment is pending approval from the healthcare provider. 
+                        You will receive a notification once it's approved.
+                    </div>
+                `;
+            } else if (appointment.status === 'approved') {
+                statusNote = `
+                    <div class="status-note note-approved">
+                        <strong>Note:</strong> Your appointment has been approved! Please arrive 15 minutes 
+                        before your scheduled time.
+                    </div>
+                `;
+            } else if (appointment.status === 'completed') {
+                statusNote = `
+                    <div class="status-note note-completed">
+                        <strong>Note:</strong> This appointment has been completed. Thank you for choosing our services.
+                    </div>
+                `;
+            } else if (appointment.status === 'cancelled') {
+                statusNote = `
+                    <div class="status-note note-cancelled">
+                        <strong>Note:</strong> This appointment was cancelled. Please book a new appointment if needed.
+                    </div>
+                `;
+            }
+            
+            appointmentsHTML += `
+                <div class="appointment-card ${appointment.status}" data-id="${appointment.id}">
+                    <div class="appointment-header">
+                        <div class="appointment-title">
+                            ${providerName}
+                        </div>
+                        <div class="appointment-status status-${appointment.status}">
+                            ${appointment.status.charAt(0).toUpperCase() + appointment.status.slice(1)}
+                        </div>
+                    </div>
+                    <div class="appointment-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Date</span>
+                            <span class="detail-value">${appointment.date}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">${locationName}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Provider</span>
+                            <span class="detail-value">
+                                ${appointment.doctor ? 
+                                    `<div class="doctor-info-display" style="display: flex; align-items: center; gap: 10px;">
+                                        <div class="doctor-avatar" style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                                            ${appointment.doctor.photo ? 
+                                                `<img src="${appointment.doctor.photo}" alt="Dr. ${appointment.doctor.name || appointment.doctor.email}" style="width: 100%; height: 100%; object-fit: cover;">` : 
+                                                `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">${(appointment.doctor.name || appointment.doctor.email).charAt(0)}</div>`
+                                            }
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600;">Dr. ${appointment.doctor.name || appointment.doctor.email}</div>
+                                        </div>
+                                    </div>` : 
+                                  (appointment.suggested_doctor ? 
+                                    `<div class="doctor-info-display" style="display: flex; align-items: center; gap: 10px;">
+                                        <div class="doctor-avatar" style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                                            ${appointment.suggested_doctor.photoUrl ? 
+                                                `<img src="${appointment.suggested_doctor.photoUrl}" alt="Dr. ${appointment.suggested_doctor.name}" style="width: 100%; height: 100%; object-fit: cover;">` : 
+                                                `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">${appointment.suggested_doctor.name.charAt(0)}</div>`
+                                            }
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600;">Dr. ${appointment.suggested_doctor.name}</div>
+                                            <div style="font-size: 0.9em; color: #6b7280;">${appointment.hospital.name}</div>
+                                        </div>
+                                    </div>` :
+                                   (appointment.hospital ? appointment.hospital.name : 'Not specified'))}
+                            </span>
+                        </div>
+                    </div>
+                    ${statusNote}
+                </div>
+            `;
+        });
+        
+        appointmentsList.innerHTML = appointmentsHTML;
+        
+        // Add animation to new appointments
+        document.querySelectorAll('.appointment-card').forEach(card => {
+            card.classList.add('fade-in');
+            setTimeout(() => {
+                card.classList.remove('fade-in');
+            }, 1000);
+        });
+    }
+});
+</script>
+
+<style>
+/* Additional styles for real-time updates */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.appointment-card {
+    position: relative;
+}
+
+.appointment-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(45deg, transparent 98%, #4f46e5 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    border-radius: 5px;
+}
+
+.appointment-card.updated::after {
+    opacity: 1;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.2; }
+    50% { opacity: 0.5; }
+    100% { opacity: 0.2; }
+}
+</style>
+{% endblock %}

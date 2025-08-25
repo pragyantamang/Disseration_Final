@@ -1,0 +1,315 @@
+<!-- templates/user/profile.html -->
+{% extends "user/base.html" %}
+{% load static %}
+{% load custom_filters %}
+{% block title %}Your Profile - HealthCare Portal{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <!-- Hero Section -->
+    <section class="profile-hero">
+        <div class="container">
+            <div class="profile-hero-content">
+                <h1 class="profile-heading">Your Health Profile</h1>
+                <p class="profile-subtitle">Manage your personal information and health preferences</p>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#ffffff" fill-opacity="1" d="M0,160L48,144C96,128,192,96,288,106.7C384,117,480,171,576,186.7C672,203,768,181,864,154.7C960,128,1056,96,1152,96C1248,96,1344,128,1392,144L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Main Profile Content -->
+    <section class="profile-content">
+        <div class="container">
+            <div class="profile-grid">
+                <!-- Left Column - Profile Card -->
+                <div class="profile-card-wrapper">
+    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <div class="profile-photo-container">
+        {% if request.user.profile_photo %}
+                                    <img src="{{ request.user.profile_photo.url }}" alt="{{ request.user.name }}" class="profile-photo">
+                                {% else %}
+                                    <div class="profile-photo-placeholder">
+                                        <span>{{ request.user.name|first|default:request.user.username|first }}</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="profile-name">
+                                <h2>{{ request.user.name|default:request.user.username }}</h2>
+                                <span class="profile-since">Member since {{ request.user.date_joined|date:"F Y" }}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-actions">
+                            <a href="{% url 'edit_profile' %}" class="btn-primary">
+                                <i class="fas fa-edit"></i>
+                                <span>Edit Profile</span>
+                            </a>
+                            <a href="{% url 'appointments' %}" class="btn-secondary">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>My Appointments</span>
+                            </a>
+                        </div>
+
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">{{ appointments_count|default:"0" }}</div>
+                                <div class="stat-label">Appointments</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">{{ doctors_visited|default:"0" }}</div>
+                                <div class="stat-label">Doctors Visited</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">{{ reviews_count|default:"0" }}</div>
+                                <div class="stat-label">Reviews</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health Status Card -->
+                    <div class="health-status-card">
+                        <h3 class="card-title">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Health Status</span>
+                        </h3>
+                        
+                        <div class="health-status-item">
+                            <div class="status-label">Chronic Condition</div>
+                            <div class="status-value {% if request.user.chronic_disease_type %}has-condition{% endif %}">
+                                {{ request.user.get_chronic_disease_type_display|default:"None" }}
+                            </div>
+                        </div>
+
+                        <div class="health-status-item">
+                            <div class="status-label">Blood Group</div>
+                            <div class="status-value">{{ request.user.blood_group|default:"Not specified" }}</div>
+                        </div>
+
+                        <div class="health-tips">
+                            <h4>Personalized Health Tips</h4>
+                            {% if request.user.chronic_disease_type == 'diabetes' %}
+                                <ul>
+                                    <li>Monitor your blood sugar levels regularly</li>
+                                    <li>Maintain a balanced diet low in simple carbohydrates</li>
+                                    <li>Exercise regularly for at least 30 minutes daily</li>
+                                </ul>
+                            {% elif request.user.chronic_disease_type == 'hypertension' %}
+                                <ul>
+                                    <li>Monitor your blood pressure regularly</li>
+                                    <li>Maintain a low-sodium diet</li>
+                                    <li>Practice stress management techniques</li>
+                                </ul>
+                            {% elif request.user.chronic_disease_type == 'asthma' %}
+                                <ul>
+                                    <li>Avoid known triggers and allergens</li>
+                                    <li>Keep rescue medications accessible</li>
+                                    <li>Follow your asthma action plan</li>
+                                </ul>
+                            {% elif request.user.chronic_disease_type == 'arthritis' %}
+                                <ul>
+                                    <li>Engage in gentle, joint-friendly exercises</li>
+                                    <li>Apply hot/cold therapy to manage pain</li>
+                                    <li>Maintain a healthy weight to reduce joint stress</li>
+                                </ul>
+                            {% elif request.user.chronic_disease_type == 'kidney' %}
+                                <ul>
+                                    <li>Monitor your fluid intake as recommended</li>
+                                    <li>Follow a kidney-friendly diet</li>
+                                    <li>Take prescribed medications consistently</li>
+                                </ul>
+                            {% elif request.user.chronic_disease_type == 'cancer' %}
+                                <ul>
+                                    <li>Attend all scheduled follow-up appointments</li>
+                                    <li>Maintain proper nutrition during treatment</li>
+                                    <li>Seek support for emotional wellbeing</li>
+                                </ul>
+                            {% else %}
+                                <ul>
+                                    <li>Maintain a balanced diet rich in fruits and vegetables</li>
+                                    <li>Exercise regularly for at least 150 minutes weekly</li>
+                                    <li>Get 7-9 hours of quality sleep each night</li>
+                                </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Personal Information -->
+                <div class="personal-info-wrapper">
+                    <div class="personal-info-card">
+                        <h3 class="card-title">
+                            <i class="fas fa-user"></i>
+                            <span>Personal Information</span>
+                        </h3>
+                        
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Full Name</div>
+                                <div class="info-value">{{ request.user.name|default:"Not specified" }}</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">Email Address</div>
+                                <div class="info-value">{{ request.user.email }}</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">Phone Number</div>
+                                <div class="info-value">{{ request.user.phone_number|default:"Not specified" }}</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">Gender</div>
+                                <div class="info-value">{{ request.user.gender|title|default:"Not specified" }}</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">Date of Birth</div>
+                                <div class="info-value">{{ request.user.date_of_birth|date:"F d, Y"|default:"Not specified" }}</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">Age</div>
+                                <div class="info-value">
+                                    {% if request.user.date_of_birth %}
+                                        {{ request.user.date_of_birth|timesince|split:" "|first }} old
+                                    {% else %}
+                                        Not specified
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity Card -->
+                    <div class="recent-activity-card">
+                        <h3 class="card-title">
+                            <i class="fas fa-history"></i>
+                            <span>Recent Activity</span>
+                        </h3>
+                        
+                        <div class="activity-list">
+                            {% if recent_appointments %}
+                                {% for appointment in recent_appointments %}
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-calendar-check"></i>
+                                        </div>
+                                        <div class="activity-details">
+                                            <div class="activity-title">Appointment with Dr. {{ appointment.doctor.name }}</div>
+                                            <div class="activity-meta">{{ appointment.date|date:"F d, Y" }} - {{ appointment.get_status_display }}</div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+        {% else %}
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <i class="fas fa-calendar"></i>
+                                    </div>
+                                    <div class="empty-message">No recent appointments</div>
+                                    <a href="{% url 'doctors_and_hospitals' %}" class="btn-text">Find a doctor</a>
+                                </div>
+        {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Medical Records Card -->
+                    <div class="medical-records-card">
+                        <h3 class="card-title">
+                            <i class="fas fa-file-medical"></i>
+                            <span>Medical Records</span>
+                        </h3>
+                        
+                        <div class="records-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="fas fa-file-medical-alt"></i>
+                                </div>
+                                <div class="empty-message">No medical records available</div>
+                                <a href="#" class="btn-text">Upload medical records</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommended Doctors Section -->
+    <section class="recommended-doctors">
+        <div class="container">
+            <h2 class="section-title">Recommended Doctors For You</h2>
+            <p class="section-subtitle">Based on your health profile and previous appointments</p>
+            
+            <div class="doctors-carousel">
+                {% if recommended_doctors %}
+                    {% for doctor in recommended_doctors %}
+                        <div class="doctor-card">
+                            {% if doctor.photo %}
+                                <img src="{{ doctor.photo.url }}" alt="Dr. {{ doctor.name }}" class="doctor-photo">
+                            {% else %}
+                                <div class="doctor-photo-placeholder">
+                                    <span>{{ doctor.name|first }}</span>
+                                </div>
+                            {% endif %}
+                            <h3 class="doctor-name">Dr. {{ doctor.name }}</h3>
+                            <div class="doctor-specialty">{{ doctor.get_specialization_display }}</div>
+                            <div class="doctor-rating">
+                                <div class="stars">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= doctor.rating %}
+                                            <i class="fas fa-star"></i>
+                                        {% elif forloop.counter <= doctor.rating|add:0.5 %}
+                                            <i class="fas fa-star-half-alt"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                                <span class="rating-value">{{ doctor.rating }}</span>
+                            </div>
+                            <a href="{% url 'doctors_and_hospitals' %}?doctor_id={{ doctor.id }}" class="btn-outline">View Profile</a>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-carousel">
+                        <div class="empty-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="empty-message">No recommended doctors yet</div>
+                        <a href="{% url 'doctors_and_hospitals' %}" class="btn-primary">Find Doctors</a>
+                    </div>
+                {% endif %}
+    </div>
+</div>
+    </section>
+</div>
+
+<!-- Custom JavaScript for Profile Page -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animate elements when they come into view
+        const animateElements = document.querySelectorAll('.profile-card, .health-status-card, .personal-info-card, .recent-activity-card, .medical-records-card, .doctor-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,490 @@
+{% extends "user/base.html" %}
+{% load static %}
+
+{% block title %}Ratings for Dr. {{ doctor.name }} - Premium Healthcare Portal{% endblock %}
+
+{% block extra_head %}
+<style>
+    .ratings-header {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        padding: 2rem;
+        border-radius: 0.5rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .doctor-info {
+        background: #f8fafc;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        margin-bottom: 2rem;
+        border-left: 4px solid #3b82f6;
+    }
+    
+    .rating-summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+    }
+    
+    .rating-stat {
+        text-align: center;
+        padding: 1rem;
+        background: white;
+        border-radius: 0.5rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        min-width: 120px;
+    }
+    
+    .rating-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #f59e0b;
+    }
+    
+    .rating-label {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+    }
+    
+    .rating-item {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    
+    .rating-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #3b82f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+    }
+    
+    .user-name {
+        font-weight: 600;
+        color: #1f2937;
+    }
+    
+    .rating-date {
+        color: #6b7280;
+        font-size: 0.9rem;
+    }
+    
+    .stars {
+        color: #f59e0b;
+        font-size: 1.2rem;
+    }
+    
+    .rating-review {
+        color: #374151;
+        line-height: 1.6;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e5e7eb;
+    }
+    
+    .no-ratings {
+        text-align: center;
+        padding: 3rem;
+        color: #6b7280;
+    }
+    
+    .back-button {
+        background: #6b7280;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        display: inline-block;
+        margin-bottom: 2rem;
+        transition: background-color 0.2s ease;
+    }
+    
+    .back-button:hover {
+        background: #4b5563;
+        color: white;
+        text-decoration: none;
+    }
+    
+    /* Animations for review cards */
+    @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    
+    /* Hover effects for review cards */
+    .review-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Like/Dislike Buttons Styling */
+    .like-btn:hover {
+        background-color: #f0fdf4;
+        border-color: #10b981;
+        transform: translateY(-1px);
+    }
+    
+    .dislike-btn:hover {
+        background-color: #fef2f2;
+        border-color: #ef4444;
+        transform: translateY(-1px);
+    }
+    
+    .like-btn.active {
+        background-color: #10b981;
+        border-color: #10b981;
+        color: white;
+    }
+    
+    .like-btn.active i {
+        color: white !important;
+    }
+    
+    .dislike-btn.active {
+        background-color: #ef4444;
+        border-color: #ef4444;
+        color: white;
+    }
+    
+    .dislike-btn.active i {
+        color: white !important;
+    }
+    
+    .review-actions button {
+        transition: all 0.2s ease;
+    }
+    
+    .review-actions button:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Responsive design for reviews grid */
+    @media (max-width: 768px) {
+        .reviews-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+        }
+        
+        .review-card {
+            padding: 1.5rem !important;
+        }
+        
+        .review-text {
+            font-size: 1rem !important;
+        }
+        
+        .author-avatar {
+            width: 50px !important;
+            height: 50px !important;
+        }
+        
+        .avatar-placeholder {
+            font-size: 1.2rem !important;
+        }
+        
+        .review-actions {
+            flex-wrap: wrap;
+            gap: 0.5rem !important;
+        }
+        
+        .helpfulness {
+            margin-left: 0 !important;
+            width: 100%;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <a href="{% url 'doctors_and_hospitals' %}" class="back-button">
+        <i class="fas fa-arrow-left me-2"></i>Back to Doctors & Hospitals
+    </a>
+    
+    <div class="ratings-header">
+        <h1 class="mb-3">
+            <i class="fas fa-user-md me-3"></i>
+            Ratings for Dr. {{ doctor.name }}
+        </h1>
+        <p class="mb-0">See what patients are saying about this doctor</p>
+    </div>
+    
+    <div class="doctor-info">
+        <h3>Dr. {{ doctor.name }}</h3>
+        <p class="mb-1"><strong>Specialization:</strong> {{ doctor.get_specialization_display }}</p>
+        <p class="mb-1"><strong>Hospital:</strong> {{ doctor.hospital }}</p>
+        <p class="mb-0"><strong>Experience:</strong> {{ doctor.work_experience|truncatewords:20 }}</p>
+    </div>
+    
+    <div class="rating-summary">
+        <div class="rating-stat">
+            <div class="rating-number">{{ average_rating }}</div>
+            <div class="rating-label">Average Rating</div>
+        </div>
+        <div class="rating-stat">
+            <div class="rating-number">{{ rating_count }}</div>
+            <div class="rating-label">Total Ratings</div>
+        </div>
+    </div>
+    
+    <!-- Patient Reviews Section -->
+    <div class="reviews-section" style="margin-top: 3rem;">
+        <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+            <h3 style="color: #1f2937; margin-bottom: 0.5rem;">
+                <i class="fas fa-comments me-2" style="color: #3b82f6;"></i>
+                Patient Reviews & Testimonials
+            </h3>
+            <p style="color: #6b7280; margin: 0;">Real experiences from patients who found exceptional care</p>
+        </div>
+        
+        {% if ratings %}
+            <div class="reviews-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                {% for rating in ratings %}
+                <div class="review-card" style="background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;">
+                    <!-- Top accent line -->
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #f59e0b, #d97706, #f59e0b); background-size: 200% 100%; animation: shimmer 2s infinite;"></div>
+                    
+                    <!-- Star Rating -->
+                    <div class="review-rating" style="display: flex; gap: 0.25rem; margin-bottom: 1.5rem;">
+                        {% for i in "12345"|make_list %}
+                            {% if forloop.counter <= rating.rating %}
+                                <i class="fas fa-star" style="color: #f59e0b; font-size: 1.2rem;"></i>
+                            {% else %}
+                                <i class="far fa-star" style="color: #ddd; font-size: 1.2rem;"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Review Content -->
+                    {% if rating.review %}
+                    <div class="review-content" style="margin-bottom: 2rem;">
+                        <p class="review-text" style="font-size: 1.1rem; line-height: 1.6; color: #374151; font-style: italic; margin: 0; position: relative;">
+                            "{{ rating.review }}"
+                        </p>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Review Author -->
+                    <div class="review-author" style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="author-avatar" style="width: 60px; height: 60px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 3px solid #f59e0b; padding: 2px; background: linear-gradient(135deg, #f59e0b, #d97706);">
+                            {% if rating.user.profile_photo %}
+                                <img src="{{ rating.user.profile_photo.url }}" alt="{{ rating.user.name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />
+                            {% else %}
+                                <div class="avatar-placeholder" style="width: 100%; height: 100%; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.5rem; border-radius: 50%;">
+                                    {{ rating.user.name|first|upper|default:rating.user.username|first|upper }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="author-info" style="flex: 1;">
+                            <div class="author-name" style="font-weight: 700; color: #1f2937; font-size: 1.1rem; margin-bottom: 0.25rem;">
+                                {{ rating.user.name|default:rating.user.username }}
+                            </div>
+                            <div class="author-type" style="color: #6b7280; font-size: 0.9rem; font-weight: 500;">
+                                Patient of Dr. {{ doctor.name }}
+                            </div>
+                                                         <div class="review-date" style="color: #9ca3af; font-size: 0.8rem; margin-top: 0.25rem;">
+                                 {{ rating.created_at|date:"M d, Y" }}
+                             </div>
+                         </div>
+                     </div>
+                     
+                     <!-- Like/Dislike Buttons -->
+                     <div class="review-actions" style="display: flex; align-items: center; gap: 1rem; padding-top: 1rem; border-top: 1px solid #f3f4f6; margin-top: 1.5rem;">
+                         <button class="like-btn" data-rating-id="{{ rating.id }}" data-action="like" style="display: flex; align-items: center; gap: 0.5rem; background: none; border: 1px solid #e5e7eb; border-radius: 20px; padding: 0.5rem 1rem; cursor: pointer; transition: all 0.2s ease; font-size: 0.9rem;">
+                             <i class="far fa-thumbs-up" style="color: #10b981;"></i>
+                             <span class="like-count">{{ rating.likes_count|default:0 }}</span>
+                         </button>
+                         
+                         <button class="dislike-btn" data-rating-id="{{ rating.id }}" data-action="dislike" style="display: flex; align-items: center; gap: 0.5rem; background: none; border: 1px solid #e5e7eb; border-radius: 20px; padding: 0.5rem 1rem; cursor: pointer; transition: all 0.2s ease; font-size: 0.9rem;">
+                             <i class="far fa-thumbs-down" style="color: #ef4444;"></i>
+                             <span class="dislike-count">{{ rating.dislikes_count|default:0 }}</span>
+                         </button>
+                         
+                         <div class="helpfulness" style="margin-left: auto; color: #6b7280; font-size: 0.8rem;">
+                             Was this review helpful?
+                         </div>
+                     </div>
+                 </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <!-- No Reviews Yet - Show Call to Action -->
+            <div class="no-reviews" style="background: white; border-radius: 20px; padding: 3rem 2rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); border: 2px dashed #d1d5db; text-align: center;">
+                <div class="no-reviews-icon" style="font-size: 4rem; color: #9ca3af; margin-bottom: 1rem; animation: pulse 2s infinite;">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h4 style="color: #374151; margin-bottom: 1rem; font-size: 1.5rem;">Be the First to Share Your Experience!</h4>
+                <p style="color: #6b7280; margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.6;">
+                    No patient reviews yet. Rate your experience with Dr. {{ doctor.name }} to help others find exceptional care.
+                </p>
+                <a href="{% url 'rate_doctor' doctor.id %}" class="btn btn-primary" style="background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; padding: 0.75rem 2rem; border-radius: 9999px; font-weight: 600; text-decoration: none; display: inline-block;">
+                    <i class="fas fa-star me-2"></i> Rate Dr. {{ doctor.name }}
+                </a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Rate Doctor Button Section -->
+    <div class="rate-doctor-section" style="text-align: center; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border-radius: 20px;">
+        <h4 style="color: #1f2937; margin-bottom: 1rem;">Share Your Experience</h4>
+        <p style="color: #6b7280; margin-bottom: 2rem;">Help other patients by rating your experience with Dr. {{ doctor.name }}</p>
+        <a href="{% url 'rate_doctor' doctor.id %}" class="btn btn-warning" style="background: linear-gradient(135deg, #f59e0b, #d97706); border: none; padding: 1rem 2rem; border-radius: 9999px; font-weight: 600; text-decoration: none; display: inline-block; color: white; font-size: 1.1rem;">
+            <i class="fas fa-star me-2"></i> Rate This Doctor
+        </a>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle like/dislike button clicks
+    document.querySelectorAll('.like-btn, .dislike-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const ratingId = this.dataset.ratingId;
+            const action = this.dataset.action;
+            
+            // Send AJAX request to server
+            fetch(`/rating/${ratingId}/${action}/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: JSON.stringify({
+                    'rating_id': ratingId,
+                    'action': action
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Update the counts
+                    const reviewCard = this.closest('.review-card');
+                    const likeBtn = reviewCard.querySelector('.like-btn');
+                    const dislikeBtn = reviewCard.querySelector('.dislike-btn');
+                    const likeCount = reviewCard.querySelector('.like-count');
+                    const dislikeCount = reviewCard.querySelector('.dislike-count');
+                    
+                    // Update counts
+                    likeCount.textContent = data.likes_count;
+                    dislikeCount.textContent = data.dislikes_count;
+                    
+                    // Update button states
+                    likeBtn.classList.remove('active');
+                    dislikeBtn.classList.remove('active');
+                    
+                    if (data.user_action === 'like') {
+                        likeBtn.classList.add('active');
+                        likeBtn.querySelector('i').className = 'fas fa-thumbs-up';
+                        dislikeBtn.querySelector('i').className = 'far fa-thumbs-down';
+                    } else if (data.user_action === 'dislike') {
+                        dislikeBtn.classList.add('active');
+                        dislikeBtn.querySelector('i').className = 'fas fa-thumbs-down';
+                        likeBtn.querySelector('i').className = 'far fa-thumbs-up';
+                    } else {
+                        // No action (user removed their vote)
+                        likeBtn.querySelector('i').className = 'far fa-thumbs-up';
+                        dislikeBtn.querySelector('i').className = 'far fa-thumbs-down';
+                    }
+                    
+                    // Show success feedback
+                    showFeedback(data.message, 'success');
+                } else {
+                    showFeedback(data.message || 'Error processing your request', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showFeedback('Please log in to vote on reviews', 'error');
+            });
+        });
+    });
+    
+    // Feedback message function
+    function showFeedback(message, type) {
+        // Remove existing feedback
+        const existingFeedback = document.querySelector('.feedback-message');
+        if (existingFeedback) {
+            existingFeedback.remove();
+        }
+        
+        // Create feedback element
+        const feedback = document.createElement('div');
+        feedback.className = 'feedback-message';
+        feedback.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: ${type === 'success' ? '#10b981' : '#ef4444'};
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            font-weight: 500;
+            animation: slideIn 0.3s ease-out;
+        `;
+        feedback.textContent = message;
+        
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        document.body.appendChild(feedback);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            feedback.style.animation = 'slideIn 0.3s ease-out reverse';
+            setTimeout(() => {
+                feedback.remove();
+                style.remove();
+            }, 300);
+        }, 3000);
+    }
+});
+</script>
+
+<!-- Add CSRF token for AJAX requests -->
+{% csrf_token %}
+
+{% endblock %}

@@ -1,0 +1,3659 @@
+{% extends "user/base.html" %}
+{% load static %}
+{% block title %}Doctors & Hospitals - Premium Healthcare Portal{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/premium-forms.css' %}">
+<style>
+    /* Rating Button Styles */
+    .rate-button {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.5rem !important;
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+        color: white !important;
+        text-decoration: none !important;
+        padding: 0.75rem 1.5rem !important;
+        border-radius: 9999px !important;
+        font-weight: 600 !important;
+        font-size: 0.9rem !important;
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3) !important;
+        transition: all 0.3s ease !important;
+        border: none !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        min-width: 120px !important;
+    }
+    
+    .rate-button:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4) !important;
+        color: white !important;
+        text-decoration: none !important;
+    }
+    
+    .rate-button i {
+        font-size: 0.85rem !important;
+    }
+    
+    /* Rating Display Styles */
+    .rating-display {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    .rating-stars {
+        display: flex !important;
+        gap: 0.2rem !important;
+    }
+    
+    .rating-star {
+        color: #f59e0b !important;
+        font-size: 1.1rem !important;
+    }
+    
+    .rating-value {
+        font-weight: 700 !important;
+        color: #1f2937 !important;
+        font-size: 1.1rem !important;
+    }
+    
+    .rating-count {
+        color: #6b7280 !important;
+        font-size: 0.9rem !important;
+    }
+    
+    /* Button Container */
+    .button-container {
+        display: flex !important;
+        gap: 0.75rem !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .button-container {
+            flex-direction: column !important;
+            width: 100% !important;
+        }
+        
+        .rate-button {
+            width: 100% !important;
+            justify-content: center !important;
+        }
+    }
+    
+    /* Testimonials Styling */
+    .testimonials-section {
+        padding: 3rem 0;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border-radius: 24px;
+        margin: 2rem 0;
+    }
+    
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+        padding: 0 2rem;
+    }
+    
+    .testimonial-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .testimonial-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #f59e0b, #d97706, #f59e0b);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
+    
+    .testimonial-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .testimonial-rating {
+        display: flex;
+        gap: 0.25rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .testimonial-rating i {
+        color: #f59e0b;
+        font-size: 1.2rem;
+    }
+    
+    .testimonial-content {
+        margin-bottom: 2rem;
+    }
+    
+    .testimonial-text {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #374151;
+        font-style: italic;
+        margin: 0;
+        position: relative;
+    }
+    
+    .testimonial-text::before {
+        content: '"';
+        font-size: 3rem;
+        color: #f59e0b;
+        position: absolute;
+        top: -0.5rem;
+        left: -1rem;
+        font-family: serif;
+        opacity: 0.3;
+    }
+    
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .author-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 3px solid #f59e0b;
+        padding: 2px;
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+    
+    .author-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+    
+    .avatar-placeholder {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.5rem;
+        border-radius: 50%;
+    }
+    
+    .author-info {
+        flex: 1;
+    }
+    
+    .author-name {
+        font-weight: 700;
+        color: #1f2937;
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .author-type {
+        color: #6b7280;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+    
+    /* Responsive Testimonials */
+    @media (max-width: 768px) {
+        .testimonials-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            padding: 0 1rem;
+        }
+        
+        .testimonial-card {
+            padding: 1.5rem;
+        }
+        
+        .testimonial-text {
+            font-size: 1rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .avatar-placeholder {
+            font-size: 1.2rem;
+        }
+    }
+    
+    /* No Testimonials Styling */
+    .no-testimonials {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem 2rem;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        border: 2px dashed #d1d5db;
+    }
+    
+    .no-testimonials-icon {
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    
+    .testimonial-cta-buttons .rate-button {
+        min-width: 160px;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div style="padding: 1rem;">
+
+<style>
+    /* Real-time Photos Styling */
+    .doctor-avatar img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: inherit !important;
+        display: block !important;
+    }
+    
+    /* Hospital Card Styling Override */
+    .hospital-card {
+        background: white !important;
+        border-radius: var(--border-radius-xl) !important;
+        padding: 0 !important;
+        box-shadow: var(--shadow-md) !important;
+        transition: var(--transition) !important;
+        position: relative !important;
+        overflow: hidden !important;
+        border: 1px solid var(--gray-100) !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    
+    .hospital-card .doctor-avatar {
+        background: var(--primary-gradient) !important;
+        color: white !important;
+    }
+    
+    .hospital-card .doctor-card-top::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: var(--primary-gradient);
+        z-index: -1;
+        opacity: 0.05;
+    }
+    
+    /* Fix for Book Appointment buttons - CRITICAL OVERRIDE */
+    .doctor-action, .hospital-action {
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 9999 !important;
+        position: relative !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        color: white !important;
+        text-decoration: none !important;
+        background: var(--primary-gradient) !important;
+        padding: 0.75rem 1.5rem !important;
+        border-radius: 9999px !important;
+        font-weight: 600 !important;
+        font-size: 0.9rem !important;
+        box-shadow: 0 10px 15px -3px rgba(67, 97, 238, 0.3) !important;
+        transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        margin: 0 !important;
+        border: none !important;
+        outline: none !important;
+        text-align: center !important;
+    }
+    
+    .doctor-action:hover, .hospital-action:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 15px 20px -5px rgba(67, 97, 238, 0.4) !important;
+    }
+    
+    .doctor-card-footer, .hospital-card-footer {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        min-height: 80px !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 1.5rem 2rem !important;
+        border-top: 1px solid var(--gray-100) !important;
+        margin-top: auto !important;
+        background: white !important;
+        position: relative !important;
+        z-index: 100 !important;
+    }
+    
+    /* Premium CSS Variables for World-Class Design */
+    :root {
+        /* Core Color Palette - Luxurious & Professional */
+        --primary-color: #4361ee;
+        --primary-light: #4895ef;
+        --primary-dark: #3f37c9;
+        --secondary-color: #4cc9f0;
+        --accent-color: #f72585;
+        --accent-light: #ff4d6d;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --info-color: #3b82f6;
+        
+        /* Neutral Palette - Refined Grayscale */
+        --white: #ffffff;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
+        --gray-400: #9ca3af;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+        --black: #000000;
+        
+        /* Gradients - Sophisticated & Modern */
+        --primary-gradient: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+        --secondary-gradient: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%);
+        --accent-gradient: linear-gradient(135deg, #f72585 0%, #7209b7 100%);
+        --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        --glass-gradient: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+        --dark-gradient: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        
+        /* Shadows - Layered & Dimensional */
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+        --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+        --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+        --shadow-focus: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        
+        /* Special Effects */
+        --shadow-success: 0 10px 15px -3px rgba(16, 185, 129, 0.15);
+        --shadow-primary: 0 10px 15px -3px rgba(67, 97, 238, 0.15);
+        --shadow-accent: 0 10px 15px -3px rgba(247, 37, 133, 0.15);
+        
+        /* Border Radius - Consistent Curves */
+        --border-radius-sm: 0.25rem;
+        --border-radius: 0.5rem;
+        --border-radius-md: 0.75rem;
+        --border-radius-lg: 1rem;
+        --border-radius-xl: 1.5rem;
+        --border-radius-2xl: 2rem;
+        --border-radius-full: 9999px;
+        
+        /* Transitions - Smooth & Polished */
+        --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        
+        /* Glassmorphism */
+        --glass-bg: rgba(255, 255, 255, 0.9);
+        --glass-border: rgba(255, 255, 255, 0.3);
+        --glass-blur: 20px;
+        
+        /* Spacing System */
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 0.75rem;
+        --space-4: 1rem;
+        --space-5: 1.25rem;
+        --space-6: 1.5rem;
+        --space-8: 2rem;
+        --space-10: 2.5rem;
+        --space-12: 3rem;
+        --space-16: 4rem;
+        --space-20: 5rem;
+        --space-24: 6rem;
+        
+        /* Z-index System */
+        --z-0: 0;
+        --z-10: 10;
+        --z-20: 20;
+        --z-30: 30;
+        --z-40: 40;
+        --z-50: 50;
+        --z-auto: auto;
+    }
+
+    /* Base Styles & Typography */
+    body {
+        font-family: 'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--gray-800);
+        line-height: 1.6;
+        background-color: var(--gray-50);
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Montserrat', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+    
+    /* Premium Hero Section - Award-Winning Design */
+    .hero-section {
+        background: var(--primary-gradient);
+        padding: 6rem 0 8rem;
+        margin: 0 0 4rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border-radius: 0;
+        box-shadow: var(--shadow-lg);
+    }
+    
+    /* Hero Background Elements */
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        opacity: 0.6;
+    }
+    
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 80%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        transform: rotate(-20deg);
+        animation: pulse 8s ease-in-out infinite alternate;
+    }
+    
+    @keyframes pulse {
+        0% { opacity: 0.4; transform: rotate(-20deg) scale(1); }
+        100% { opacity: 0.8; transform: rotate(-20deg) scale(1.1); }
+    }
+    
+    /* Floating Shapes */
+    .hero-section .shape {
+        position: absolute;
+        z-index: 1;
+        opacity: 0.6;
+    }
+    
+    .hero-section .shape-1 {
+        top: 10%;
+        left: 5%;
+        width: 60px;
+        height: 60px;
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        background: rgba(255, 255, 255, 0.1);
+        animation: float-slow 10s ease-in-out infinite alternate;
+    }
+    
+    .hero-section .shape-2 {
+        bottom: 10%;
+        right: 10%;
+        width: 80px;
+        height: 80px;
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+        background: rgba(255, 255, 255, 0.1);
+        animation: float-slow 14s ease-in-out infinite alternate-reverse;
+    }
+    
+    .hero-section .shape-3 {
+        top: 20%;
+        right: 15%;
+        width: 40px;
+        height: 40px;
+        border-radius: 30% 70% 50% 50% / 50% 50% 50% 50%;
+        background: rgba(255, 255, 255, 0.1);
+        animation: float-slow 8s ease-in-out infinite alternate;
+    }
+    
+    @keyframes float-slow {
+        0% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+        100% { transform: translateY(5px) rotate(-5deg); }
+    }
+    
+    /* Hero Content */
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 var(--space-6);
+    }
+    
+    .hero-eyebrow {
+        display: inline-block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 0.5rem 1.25rem;
+        border-radius: var(--border-radius-full);
+        margin-bottom: 1.5rem;
+        animation: fadeInDown 1s ease-out forwards;
+    }
+    
+    .hero-title {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        line-height: 1.1;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+    }
+    
+    .hero-title span {
+        background: linear-gradient(to right, var(--secondary-color), var(--accent-light));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .hero-subtitle {
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 2.5rem;
+        font-weight: 400;
+        line-height: 1.6;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 0.4s;
+        opacity: 0;
+    }
+    
+    .hero-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: white;
+        color: var(--primary-dark);
+        font-weight: 600;
+        padding: 1rem 2rem;
+        border-radius: var(--border-radius-full);
+        text-decoration: none;
+        transition: var(--transition);
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        overflow: hidden;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 0.6s;
+        opacity: 0;
+        z-index: 100;
+        cursor: pointer;
+        pointer-events: auto;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+    
+    .hero-cta::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, var(--secondary-color), var(--accent-light));
+        z-index: -1;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+    }
+    
+    .hero-cta:hover {
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .hero-cta:hover::before {
+        transform: scaleX(1);
+    }
+    
+    .hero-cta i {
+        transition: var(--transition);
+    }
+    
+    .hero-cta:hover i {
+        transform: translateX(4px);
+    }
+    
+    /* Hero Search Form */
+    .hero-search {
+        position: relative;
+        max-width: 600px;
+        margin: 3rem auto 0;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 0.8s;
+        opacity: 0;
+    }
+    
+    .hero-search-input {
+        width: 100%;
+        padding: 1.25rem 1.5rem;
+        padding-right: 4rem;
+        border: none;
+        border-radius: var(--border-radius-full);
+        font-size: 1.125rem;
+        box-shadow: var(--shadow-xl);
+        transition: var(--transition);
+    }
+    
+    .hero-search-input:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2), var(--shadow-xl);
+    }
+    
+    .hero-search-button {
+        position: absolute;
+        right: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .hero-search-button:hover {
+        transform: translateY(-50%) scale(1.05);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    /* Hero Wave Divider */
+    .wave-divider {
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        overflow: hidden;
+        line-height: 0;
+    }
+    
+    .wave-divider svg {
+        position: relative;
+        display: block;
+        width: calc(100% + 1.3px);
+        height: 70px;
+    }
+    
+    .wave-divider .shape-fill {
+        fill: var(--gray-50);
+    }
+    
+    /* Animation Keyframes */
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Premium Filter System */
+    .filter-container {
+        background: var(--glass-gradient);
+        backdrop-filter: blur(var(--glass-blur));
+        border: 1px solid var(--glass-border);
+        border-radius: var(--border-radius-xl);
+        padding: 3rem 2rem;
+        margin: -6rem auto 4rem;
+        max-width: 1200px;
+        box-shadow: var(--shadow-xl);
+        position: relative;
+        overflow: hidden;
+        z-index: 10;
+    }
+    
+    .filter-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--accent-gradient);
+        opacity: 0.8;
+    }
+    
+    .filter-container::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(76, 201, 240, 0.1) 0%, rgba(76, 201, 240, 0) 70%);
+        border-radius: 50%;
+    }
+    
+    /* Premium Filter Tabs */
+    .filter-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+    }
+    
+    .filter-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 2.5rem;
+        background: white;
+        color: var(--gray-700);
+        text-decoration: none;
+        border-radius: var(--border-radius-full);
+        font-weight: 600;
+        transition: var(--transition);
+        box-shadow: var(--shadow-md);
+        position: relative;
+        overflow: hidden;
+        z-index: 10;
+        cursor: pointer;
+        pointer-events: auto;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    .filter-tab::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--primary-gradient);
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .filter-tab::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+        transform: translate(-50%, -50%) scale(0);
+        transition: transform 0.5s ease;
+        z-index: -1;
+    }
+    
+    .filter-tab:hover::after {
+        transform: translate(-50%, -50%) scale(2);
+    }
+    
+    .filter-tab:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+        color: var(--primary-color);
+    }
+    
+    .filter-tab.active {
+        background: var(--primary-gradient);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-primary);
+    }
+    
+    .filter-tab.active::before {
+        opacity: 1;
+    }
+    
+    .filter-tab i {
+        font-size: 1.2rem;
+        transition: var(--transition);
+    }
+    
+    .filter-tab:hover i {
+        transform: translateY(-2px);
+    }
+    
+    /* Premium Specialty Filter Pills */
+    .specialty-filters {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--gray-200);
+    }
+    
+    .specialty-pill {
+        padding: 0.75rem 1.5rem;
+        background: white;
+        border: 1px solid var(--gray-200);
+        border-radius: var(--border-radius-full);
+        color: var(--gray-700);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: var(--shadow-sm);
+        cursor: pointer;
+        pointer-events: auto;
+        z-index: 10;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    .specialty-pill i {
+        color: var(--primary-color);
+        transition: var(--transition);
+    }
+    
+    .specialty-pill:hover {
+        background: var(--gray-50);
+        border-color: var(--primary-light);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        color: var(--primary-color);
+    }
+    
+    .specialty-pill.active {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-primary);
+    }
+    
+    .specialty-pill.active i {
+        color: white;
+    }
+    
+    .specialty-pill:hover i,
+    .specialty-pill.active:hover i {
+        transform: rotate(10deg);
+    }
+
+    /* Premium Stats Section */
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+    }
+    
+    /* Real-time indicator */
+    .realtime-indicator {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(16, 185, 129, 0.1);
+        border-radius: var(--border-radius-full);
+        padding: 4px 8px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--success-color);
+    }
+    
+    .pulse-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--success-color);
+        position: relative;
+    }
+    
+    .pulse-dot::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background-color: var(--success-color);
+        opacity: 0.7;
+        animation: pulse-animation 2s infinite;
+    }
+    
+    @keyframes pulse-animation {
+        0% {
+            transform: scale(1);
+            opacity: 0.7;
+        }
+        50% {
+            transform: scale(2.5);
+            opacity: 0;
+        }
+        100% {
+            transform: scale(1);
+            opacity: 0;
+        }
+    }
+    
+    /* Loading animation for stats */
+    .stat-number.updating {
+        position: relative;
+    }
+    
+    .stat-number.updating::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, 
+            transparent 0%, 
+            var(--primary-color) 50%, 
+            transparent 100%);
+        background-size: 200% 100%;
+        animation: loading-animation 1.5s infinite;
+    }
+    
+    @keyframes loading-animation {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: var(--border-radius-lg);
+        padding: 2.5rem 2rem;
+        text-align: center;
+        transition: var(--transition-bounce);
+        box-shadow: var(--shadow-md);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+    }
+    
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--primary-gradient);
+        transform: scaleX(0.3);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+    }
+    
+    .stat-card:hover::before {
+        transform: scaleX(1);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .stat-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: var(--border-radius-full);
+        background: var(--gray-50);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        position: relative;
+        z-index: 1;
+        transition: var(--transition);
+    }
+    
+    .stat-icon::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 2px;
+        background: var(--primary-gradient);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        z-index: -1;
+    }
+    
+    .stat-icon i {
+        font-size: 2rem;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .stat-card:hover .stat-icon {
+        transform: rotateY(180deg);
+    }
+    
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+        display: block;
+        line-height: 1;
+        font-family: 'Montserrat', sans-serif;
+    }
+    
+    .stat-label {
+        color: var(--gray-600);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-size: 0.85rem;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .stat-label::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 2px;
+        background: var(--primary-gradient);
+        border-radius: var(--border-radius-full);
+    }
+
+    /* Premium Content Layout */
+    .content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 1rem;
+    }
+    
+    /* Premium Doctor Cards */
+    .doctor-card {
+        background: white;
+        border-radius: var(--border-radius-xl);
+        padding: 0;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--gray-100);
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .doctor-card-top {
+        position: relative;
+        padding: 2.5rem 2rem 0;
+        z-index: 1;
+    }
+    
+    .doctor-card-top::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: var(--primary-gradient);
+        z-index: -1;
+        opacity: 0.05;
+    }
+    
+    .doctor-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .doctor-status {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: var(--success-color);
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--border-radius-full);
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+    
+    .doctor-status::before {
+        content: '';
+        display: block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: white;
+    }
+    
+    .doctor-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+    }
+    
+    .doctor-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: var(--border-radius-full);
+        background: var(--primary-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2.5rem;
+        font-weight: bold;
+        box-shadow: var(--shadow-lg);
+        flex-shrink: 0;
+        border: 4px solid white;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .doctor-avatar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%);
+        border-radius: inherit;
+    }
+    
+    .doctor-info {
+        flex: 1;
+    }
+    
+    .doctor-info h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        line-height: 1.2;
+    }
+    
+    .doctor-specialty {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--primary-color);
+        color: white;
+        padding: 0.4rem 1rem;
+        border-radius: var(--border-radius-full);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: var(--shadow-primary);
+    }
+    
+    .doctor-specialty i {
+        font-size: 0.75rem;
+    }
+    
+    .doctor-details {
+        display: grid;
+        gap: 0;
+    }
+    
+    .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 2rem;
+        border-bottom: 1px solid var(--gray-100);
+        transition: var(--transition);
+    }
+    
+    .detail-item:hover {
+        background: var(--gray-50);
+    }
+    
+    .detail-item:last-child {
+        border-bottom: none;
+    }
+    
+    .detail-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--gray-100);
+        border-radius: var(--border-radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-color);
+        flex-shrink: 0;
+        transition: var(--transition);
+    }
+    
+    .detail-item:hover .detail-icon {
+        background: var(--primary-color);
+        color: white;
+        transform: scale(1.1);
+    }
+    
+    .detail-content {
+        flex: 1;
+    }
+    
+    .detail-label {
+        font-size: 0.8rem;
+        color: var(--gray-500);
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+    }
+    
+    .detail-value {
+        color: var(--gray-800);
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+    
+    .doctor-card-footer {
+        padding: 1.5rem 2rem;
+        border-top: 1px solid var(--gray-100);
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        visibility: visible !important;
+        opacity: 1 !important;
+        min-height: 80px;
+    }
+    
+    .doctor-rating {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .rating-stars {
+        display: flex;
+        gap: 0.2rem;
+    }
+    
+    .rating-star {
+        color: var(--warning-color);
+        font-size: 1rem;
+    }
+    
+    .rating-value {
+        font-weight: 700;
+        color: var(--gray-800);
+    }
+    
+    .doctor-action {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--primary-gradient);
+        color: white !important;
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--border-radius-full);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: var(--transition);
+        box-shadow: var(--shadow-primary);
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 10;
+        position: relative;
+    }
+    
+    .doctor-action:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .doctor-action i {
+        font-size: 0.85rem;
+        transition: var(--transition);
+    }
+    
+    .doctor-action:hover i {
+        transform: translateX(3px);
+    }
+    
+    /* Premium Hospital Cards */
+    .hospital-card {
+        background: white;
+        border-radius: var(--border-radius-xl);
+        padding: 0;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--gray-100);
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .hospital-card-banner {
+        height: 120px;
+        background: var(--secondary-gradient);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hospital-card-banner::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    }
+    
+    .hospital-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .hospital-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin: -40px 2rem 1.5rem;
+        position: relative;
+    }
+    
+    .hospital-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: var(--border-radius-lg);
+        background: var(--secondary-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        box-shadow: var(--shadow-lg);
+        flex-shrink: 0;
+        border: 4px solid white;
+    }
+    
+    .hospital-info {
+        flex: 1;
+    }
+    
+    .hospital-info h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+    }
+    
+    .hospital-type {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(76, 201, 240, 0.1);
+        color: var(--secondary-color);
+        padding: 0.4rem 1rem;
+        border-radius: var(--border-radius-full);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .hospital-type i {
+        font-size: 0.75rem;
+    }
+    
+    .hospital-content {
+        padding: 0 2rem 2rem;
+    }
+    
+    .hospital-description {
+        color: var(--gray-600);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+    
+    .rating-display {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .stars {
+        display: flex;
+        gap: 0.2rem;
+    }
+    
+    .star {
+        color: var(--warning-color);
+        font-size: 1.2rem;
+    }
+    
+    .rating-value {
+        font-weight: 700;
+        color: var(--gray-800);
+    }
+    
+    .rating-count {
+        color: var(--gray-500);
+        font-size: 0.9rem;
+    }
+    
+    .hospital-features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .hospital-feature {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .feature-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--border-radius-lg);
+        background: var(--gray-100);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--secondary-color);
+        flex-shrink: 0;
+    }
+    
+    .feature-text {
+        font-size: 0.9rem;
+        color: var(--gray-700);
+        font-weight: 500;
+    }
+    
+    .specialties-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .specialty-tag {
+        background: var(--gray-100);
+        color: var(--gray-700);
+        padding: 0.4rem 0.8rem;
+        border-radius: var(--border-radius-full);
+        font-size: 0.8rem;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+    
+    .specialty-tag:hover {
+        background: var(--secondary-color);
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .hospital-card-footer {
+        padding: 1.5rem 2rem;
+        border-top: 1px solid var(--gray-100);
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        visibility: visible !important;
+        opacity: 1 !important;
+        min-height: 80px;
+    }
+    
+    .hospital-contact {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--gray-600);
+        font-size: 0.9rem;
+    }
+    
+    .contact-item i {
+        color: var(--secondary-color);
+    }
+    
+    .hospital-action {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--secondary-gradient);
+        color: white !important;
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--border-radius-full);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: var(--transition);
+        box-shadow: 0 10px 15px -3px rgba(76, 201, 240, 0.15);
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 10;
+        position: relative;
+    }
+    
+    .hospital-action:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .hospital-action i {
+        font-size: 0.85rem;
+        transition: var(--transition);
+    }
+    
+    .hospital-action:hover i {
+        transform: translateX(3px);
+    }
+
+    /* Premium Section Headers */
+    .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .section-eyebrow {
+        display: inline-block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        position: relative;
+    }
+    
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 30px;
+        height: 1px;
+        background: var(--primary-color);
+        opacity: 0.5;
+    }
+    
+    .section-eyebrow::before {
+        right: 100%;
+        margin-right: 1rem;
+    }
+    
+    .section-eyebrow::after {
+        left: 100%;
+        margin-left: 1rem;
+    }
+    
+    .section-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -0.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--primary-gradient);
+        border-radius: var(--border-radius-full);
+    }
+    
+    .section-subtitle {
+        font-size: 1.25rem;
+        color: var(--gray-600);
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+    
+    /* Premium Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 6rem 2rem;
+        background: white;
+        border: 1px dashed var(--gray-200);
+        border-radius: var(--border-radius-xl);
+        margin: 3rem auto;
+        max-width: 800px;
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .empty-state::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--primary-gradient);
+        opacity: 0.5;
+    }
+    
+    .empty-state::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 100px;
+        background: linear-gradient(to top, var(--gray-50), transparent);
+        z-index: -1;
+    }
+    
+    .empty-icon {
+        font-size: 5rem;
+        color: var(--gray-300);
+        margin-bottom: 2rem;
+        display: inline-block;
+        position: relative;
+    }
+    
+    .empty-icon::after {
+        content: '';
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: var(--gray-100);
+        border-radius: 50%;
+        z-index: -1;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    
+    .empty-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--gray-800);
+        margin-bottom: 1rem;
+    }
+    
+    .empty-message {
+        color: var(--gray-600);
+        font-size: 1.125rem;
+        max-width: 500px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+    }
+    
+    .empty-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: var(--primary-gradient);
+        color: white;
+        font-weight: 600;
+        padding: 1rem 2rem;
+        border-radius: var(--border-radius-full);
+        text-decoration: none;
+        transition: var(--transition);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .empty-action:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .empty-action i {
+        transition: var(--transition);
+    }
+    
+    .empty-action:hover i {
+        transform: translateX(3px);
+    }
+
+    /* Premium Responsive Design */
+    @media (max-width: 1280px) {
+        .content-grid {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        }
+        
+        .stats-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 1024px) {
+        .hero-section {
+            padding: 5rem 0 7rem;
+        }
+        
+        .filter-container {
+            margin-top: -5rem;
+            padding: 2.5rem 1.5rem;
+        }
+        
+        .hospital-features {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: clamp(2rem, 8vw, 2.5rem);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: white;
+        }
+        
+        .hero-search-input {
+            padding: 1rem 1.25rem;
+            padding-right: 3.5rem;
+            font-size: 1rem;
+        }
+        
+        .hero-search-button {
+            width: 3rem;
+            height: 3rem;
+        }
+        
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .filter-tabs {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.75rem;
+        }
+        
+        .filter-tab {
+            justify-content: center;
+        }
+        
+        .doctor-header, .hospital-header {
+            flex-direction: column;
+            text-align: center;
+            gap: 1rem;
+        }
+        
+        .stats-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .doctor-card-footer, .hospital-card-footer {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: stretch;
+            text-align: center;
+        }
+        
+        .doctor-action, .hospital-action {
+            justify-content: center;
+        }
+        
+        .hospital-contact {
+            justify-content: center;
+        }
+        
+        .section-title {
+            font-size: clamp(1.75rem, 6vw, 2.5rem);
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .hero-section {
+            padding: 4rem 0 6rem;
+        }
+        
+        .hero-eyebrow {
+            font-size: 0.75rem;
+        }
+        
+        .hero-cta {
+        width: 100%;
+            justify-content: center;
+        }
+        
+        .filter-container {
+            margin-top: -3rem;
+            padding: 2rem 1rem;
+            border-radius: var(--border-radius-lg);
+        }
+        
+        .specialty-filters {
+            gap: 0.5rem;
+        }
+        
+        .specialty-pill {
+            font-size: 0.8rem;
+            padding: 0.5rem 1rem;
+        }
+        
+        .detail-item {
+            padding: 0.75rem 1.5rem;
+        }
+        
+        .empty-title {
+            font-size: 1.5rem;
+        }
+        
+        .empty-message {
+            font-size: 1rem;
+        }
+        
+        /* Mobile-specific styles for real-time features */
+        .realtime-indicator {
+            top: 5px;
+            right: 5px;
+            padding: 3px 6px;
+            font-size: 0.65rem;
+        }
+        
+        .pulse-dot {
+            width: 5px;
+            height: 5px;
+        }
+        
+        .stat-card {
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+        
+        .stat-number.updating::after {
+            height: 1px;
+        }
+    }
+    
+    /* Ensure stats are properly displayed on small mobile screens */
+    @media (max-width: 360px) {
+        .stats-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .stat-card {
+            padding: 1.5rem 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+        }
+    }
+    
+    /* Premium Loading & Animation Effects */
+    /* Shimmer Loading Effect */
+    .shimmer {
+        background: linear-gradient(90deg, var(--gray-100) 0%, var(--gray-200) 50%, var(--gray-100) 100%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+    
+    @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
+    
+    /* Disable Fade Animations for Filter Elements */
+    .filter-tab,
+    .specialty-pill,
+    .filter-tab.fade-in,
+    .filter-tab.fade-in-up,
+    .filter-tab.fade-in-down,
+    .specialty-pill.fade-in,
+    .specialty-pill.fade-in-up,
+    .specialty-pill.fade-in-down {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        visibility: visible !important;
+        display: inline-flex !important;
+    }
+    
+    /* Fade In Animations for Other Elements */
+    .fade-in:not(.filter-tab):not(.specialty-pill) {
+        opacity: 0;
+        animation: fadeIn 0.8s ease forwards;
+    }
+    
+    .fade-in-up:not(.filter-tab):not(.specialty-pill) {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.8s ease forwards;
+    }
+    
+    .fade-in-down:not(.filter-tab):not(.specialty-pill) {
+        opacity: 0;
+        transform: translateY(-30px);
+        animation: fadeInDown 0.8s ease forwards;
+    }
+    
+    .fade-in-left:not(.filter-tab):not(.specialty-pill) {
+        opacity: 0;
+        transform: translateX(-30px);
+        animation: fadeInLeft 0.8s ease forwards;
+    }
+    
+    .fade-in-right:not(.filter-tab):not(.specialty-pill) {
+        opacity: 0;
+        transform: translateX(30px);
+        animation: fadeInRight 0.8s ease forwards;
+    }
+    
+    /* Disable Animation Delays for Filter Elements */
+    .filter-tab.delay-100,
+    .filter-tab.delay-200,
+    .filter-tab.delay-300,
+    .specialty-pill.delay-100,
+    .specialty-pill.delay-200,
+    .specialty-pill.delay-300,
+    .specialty-pill.delay-400,
+    .specialty-pill.delay-500,
+    .specialty-pill.delay-600 {
+        animation-delay: 0ms !important;
+        animation: none !important;
+    }
+    
+    /* Staggered Animation Delays for Other Elements */
+    .delay-100:not(.filter-tab):not(.specialty-pill) { animation-delay: 100ms; }
+    .delay-200:not(.filter-tab):not(.specialty-pill) { animation-delay: 200ms; }
+    .delay-300:not(.filter-tab):not(.specialty-pill) { animation-delay: 300ms; }
+    .delay-400:not(.filter-tab):not(.specialty-pill) { animation-delay: 400ms; }
+    .delay-500:not(.filter-tab):not(.specialty-pill) { animation-delay: 500ms; }
+    .delay-600:not(.filter-tab):not(.specialty-pill) { animation-delay: 600ms; }
+    .delay-700:not(.filter-tab):not(.specialty-pill) { animation-delay: 700ms; }
+    .delay-800:not(.filter-tab):not(.specialty-pill) { animation-delay: 800ms; }
+    .delay-900:not(.filter-tab):not(.specialty-pill) { animation-delay: 900ms; }
+    .delay-1000:not(.filter-tab):not(.specialty-pill) { animation-delay: 1000ms; }
+    
+    /* Additional Animation Keyframes */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes fadeInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    /* Hover Effects */
+    .hover-lift {
+        transition: var(--transition);
+    }
+    
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .hover-scale {
+        transition: var(--transition);
+    }
+    
+    .hover-scale:hover {
+        transform: scale(1.05);
+    }
+    
+    /* Ripple Effect */
+    .ripple-effect {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .ripple-effect::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.5);
+        opacity: 0;
+        border-radius: 100%;
+        transform: scale(1);
+        animation: ripple 1s cubic-bezier(0, 0, 0.2, 1);
+    }
+    
+    @keyframes ripple {
+        0% {
+            transform: scale(0);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(200);
+            opacity: 0;
+        }
+    }
+</style>
+
+<!-- Premium Hero Section -->
+<div class="hero-section">
+    <!-- Floating Shapes for Visual Interest -->
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    
+    <div class="hero-content">
+        <span class="hero-eyebrow">Healthcare Excellence</span>
+        <h1 class="hero-title">Find <span>Expert Healthcare</span> Professionals</h1>
+       
+        
+        <a href="#filter-section" class="hero-cta" id="find-specialists-btn">
+            Find Specialists <i class="fas fa-arrow-right"></i>
+        </a>
+        
+        <div class="hero-search">
+            <input type="text" class="hero-search-input" placeholder="Search for doctors, specialties, or conditions...">
+            <button class="hero-search-button ripple-effect">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Wave Divider -->
+    <div class="wave-divider">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+        </svg>
+    </div>
+</div>
+
+<!-- Premium Filter System -->
+<div id="filter-section" class="filter-container">
+    <div class="filter-tabs">
+        <a href="{% url 'doctors_and_hospitals' %}?view=doctors{% if selected_condition %}&condition={{ selected_condition }}{% endif %}" 
+           class="filter-tab {% if view_type == 'doctors' %}active{% endif %}">
+            <i class="fas fa-user-md"></i>
+            <span>Expert Doctors</span>
+        </a>
+        <a href="{% url 'doctors_and_hospitals' %}?view=hospitals{% if selected_condition %}&condition={{ selected_condition }}{% endif %}" 
+           class="filter-tab {% if view_type == 'hospitals' %}active{% endif %}">
+            <i class="fas fa-hospital"></i>
+            <span>Top Hospitals</span>
+        </a>
+        <a href="{% url 'doctors_and_hospitals' %}" 
+           class="filter-tab {% if not view_type %}active{% endif %}">
+            <i class="fas fa-th-large"></i>
+            <span>View All</span>
+    </a>
+</div>
+
+    <div class="specialty-filters">
+        <a href="{% url 'doctors_and_hospitals' %}?condition=diabetes{% if view_type %}&view={{ view_type }}{% endif %}" 
+           class="specialty-pill {% if selected_condition == 'diabetes' %}active{% endif %}">
+            <i class="fas fa-syringe"></i> Diabetes
+        </a>
+        <a href="{% url 'doctors_and_hospitals' %}?condition=hypertension{% if view_type %}&view={{ view_type }}{% endif %}" 
+           class="specialty-pill {% if selected_condition == 'hypertension' %}active{% endif %}">
+            <i class="fas fa-heartbeat"></i> Hypertension
+        </a>
+        <a href="{% url 'doctors_and_hospitals' %}?condition=asthma{% if view_type %}&view={{ view_type }}{% endif %}" 
+           class="specialty-pill {% if selected_condition == 'asthma' %}active{% endif %}">
+            <i class="fas fa-lungs"></i> Asthma
+        </a>
+        <a href="{% url 'doctors_and_hospitals' %}?condition=arthritis{% if view_type %}&view={{ view_type }}{% endif %}" 
+           class="specialty-pill {% if selected_condition == 'arthritis' %}active{% endif %}">
+            <i class="fas fa-bone"></i> Arthritis
+        </a>
+        <a href="{% url 'doctors_and_hospitals' %}?condition=kidney{% if view_type %}&view={{ view_type }}{% endif %}" 
+           class="specialty-pill {% if selected_condition == 'kidney' %}active{% endif %}">
+            <i class="fas fa-kidneys"></i> Kidney Disease
+        </a>
+        <a href="{% url 'doctors_and_hospitals' %}?condition=cancer{% if view_type %}&view={{ view_type }}{% endif %}" 
+           class="specialty-pill {% if selected_condition == 'cancer' %}active{% endif %}">
+            <i class="fas fa-ribbon"></i> Cancer
+        </a>
+    </div>
+</div>
+
+<!-- Premium Stats Section -->
+{% if selected_condition or view_type %}
+<div class="stats-container">
+    <div class="stat-card fade-in-up delay-100">
+        <div class="stat-icon">
+            <i class="fas fa-user-md"></i>
+        </div>
+        <span class="stat-number">{{ doctors.count }}</span>
+        <div class="stat-label">Expert Doctors</div>
+    </div>
+    <div class="stat-card fade-in-up delay-200">
+        <div class="stat-icon">
+            <i class="fas fa-hospital"></i>
+        </div>
+        <span class="stat-number">{{ hospitals.count }}</span>
+        <div class="stat-label">Partner Hospitals</div>
+    </div>
+    <div class="stat-card fade-in-up delay-300">
+        <div class="stat-icon">
+            <i class="fas fa-star"></i>
+        </div>
+        <span class="stat-number">4.8</span>
+        <div class="stat-label">Average Rating</div>
+    </div>
+    <div class="stat-card fade-in-up delay-400">
+        <div class="stat-icon">
+            <i class="fas fa-headset"></i>
+        </div>
+        <span class="stat-number">24/7</span>
+        <div class="stat-label">Support Available</div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Premium Content Display -->
+{% if selected_condition or view_type %}
+    {% if not view_type or view_type == 'doctors' or view_type == 'all' %}
+        <div class="section-header">
+            <span class="section-eyebrow">Medical Expertise</span>
+            <h2 class="section-title">
+                {% if selected_condition %}
+                    {{ selected_condition|title }} Specialists
+                {% else %}
+                    Expert Doctors
+                {% endif %}
+            </h2>
+            <p class="section-subtitle">Connect with highly qualified medical professionals who are experts in their field, providing personalized care with the latest treatment approaches and technologies.</p>
+        </div>
+
+        {% if doctors %}
+            <div class="content-grid">
+            {% for doctor in doctors %}
+                    <div class="doctor-card fade-in-up" data-delay="{{ forloop.counter|add:1 }}" data-doctor-id="{{ doctor.id }}">
+                        <!-- EMERGENCY DIRECT FLOATING BUTTON -->
+                        <a href="/appointment/{{ doctor.id }}/" class="floating-book-button" style="position: absolute !important; bottom: 20px !important; right: 20px !important; z-index: 10000 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 0.5rem !important; background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%) !important; color: white !important; font-weight: 600 !important; padding: 0.75rem 1.5rem !important; border-radius: 9999px !important; text-decoration: none !important; box-shadow: 0 10px 15px -3px rgba(67, 97, 238, 0.4) !important; border: 2px solid white !important; font-size: 0.9rem !important; pointer-events: auto !important; cursor: pointer !important; visibility: visible !important; opacity: 1 !important;">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                        <div class="doctor-card-top">
+                            <div class="doctor-status">Available</div>
+                            <div class="doctor-header">
+                                <div class="doctor-avatar">
+                                    {% if doctor.photo %}
+                                        <img src="{{ doctor.photo.url }}" alt="Dr. {{ doctor.name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+                                    {% else %}
+                                        {{ doctor.name|first }}
+                                    {% endif %}
+                                </div>
+                                <div class="doctor-info">
+                    <h3>Dr. {{ doctor.name }}</h3>
+                                    <span class="doctor-specialty">
+                                        <i class="fas fa-stethoscope"></i>
+                                        {{ doctor.get_specialization_display }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-envelope"></i>
+                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Email</div>
+                                    <div class="detail-value">{{ doctor.email }}</div>
+                                </div>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Phone</div>
+                                    <div class="detail-value">{{ doctor.phone }}</div>
+                                </div>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-hospital"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Hospital</div>
+                                    <div class="detail-value">{{ doctor.hospital }}</div>
+                                </div>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Type</div>
+                                    <div class="detail-value">{{ doctor.get_hospital_type_display }}</div>
+                                </div>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Experience</div>
+                                    <div class="detail-value">{{ doctor.work_experience|truncatechars:50 }}</div>
+                                </div>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Certifications</div>
+                                    <div class="detail-value">{{ doctor.education_certifications|truncatechars:60 }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- COMPLETELY REBUILT DOCTOR FOOTER WITH GUARANTEED VISIBILITY -->
+                        <div class="doctor-card-footer" style="display: flex !important; visibility: visible !important; opacity: 1 !important; min-height: 80px !important; justify-content: space-between !important; align-items: center !important; padding: 1.5rem 2rem !important; border-top: 1px solid #e5e7eb !important; margin-top: auto !important; background: white !important; position: relative !important; z-index: 100 !important;">
+                            <div class="rating-display">
+                                <div class="rating-stars">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= doctor.average_rating %}
+                                            <span class="rating-star">★</span>
+                                        {% else %}
+                                            <span class="rating-star" style="color: #ddd !important;">☆</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                                <span class="rating-value">{{ doctor.average_rating }}</span>
+                                <span class="rating-count">({{ doctor.rating_count }} ratings)</span>
+                            </div>
+                            
+                            <div class="button-container">
+                                <!-- Rate Doctor Button -->
+                                <a href="{% url 'rate_doctor' doctor.id %}" class="rate-button">
+                                    <i class="fas fa-star"></i> Rate Doctor
+                                </a>
+                                
+                                <!-- GUARANTEED VISIBLE BOOK APPOINTMENT BUTTON -->
+                                <a href="/appointment/{{ doctor.id }}/" class="doctor-action" 
+                                   style="display: inline-flex !important; 
+                                          visibility: visible !important; 
+                                          opacity: 1 !important; 
+                                          z-index: 9999 !important; 
+                                          position: relative !important; 
+                                          pointer-events: auto !important; 
+                                          cursor: pointer !important; 
+                                          color: white !important; 
+                                          text-decoration: none !important; 
+                                          background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%) !important; 
+                                          padding: 0.75rem 1.5rem !important; 
+                                          border-radius: 9999px !important; 
+                                          font-weight: 600 !important; 
+                                          font-size: 0.9rem !important; 
+                                          box-shadow: 0 10px 15px -3px rgba(67, 97, 238, 0.3) !important; 
+                                          margin: 0 !important; 
+                                          border: none !important; 
+                                          outline: none !important; 
+                                          text-align: center !important;
+                                          align-items: center !important;
+                                          justify-content: center !important;
+                                          gap: 0.5rem !important;">
+                                    Book Appointment <i class="fas fa-arrow-right" style="font-size: 0.85rem !important;"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <div class="empty-state fade-in">
+                <div class="empty-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3 class="empty-title">No Doctors Found</h3>
+                <p class="empty-message">
+                    {% if selected_condition %}
+                        No doctors available for {{ selected_condition|title }} at the moment. Please try a different specialty or check back later.
+                    {% else %}
+                        No doctors available at the moment. Please try a different filter or check back later.
+                    {% endif %}
+                </p>
+                <a href="{% url 'doctors_and_hospitals' %}" class="empty-action">
+                    View All Specialties <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        {% endif %}
+    {% endif %}
+
+    {% if not view_type or view_type == 'hospitals' %}
+        <div class="section-header">
+            <span class="section-eyebrow">Healthcare Facilities</span>
+            <h2 class="section-title">
+                {% if selected_condition %}
+                    {{ selected_condition|title }} Treatment Centers
+                {% else %}
+                    Partner Hospitals
+                {% endif %}
+            </h2>
+            <p class="section-subtitle">World-class medical facilities equipped with state-of-the-art technology, specialized care units, and expert medical teams dedicated to providing exceptional healthcare services.</p>
+        </div>
+
+        {% if hospitals %}
+            <div class="content-grid">
+            {% for hospital in hospitals %}
+                    <div class="hospital-card doctor-card fade-in-up" data-delay="{{ forloop.counter|add:1 }}" data-hospital-id="{{ hospital.id }}">
+                        <div class="doctor-card-top">
+                            <div class="doctor-status">Available</div>
+                            <div class="doctor-header">
+                                <div class="doctor-avatar">
+                                    {% if hospital.photo %}
+                                        <img src="{{ hospital.photo.url }}" alt="{{ hospital.name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+                                    {% else %}
+                                        <i class="fas fa-hospital-alt"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="doctor-info">
+                                    <h3>{{ hospital.name }}</h3>
+                                    <span class="doctor-specialty">
+                                        <i class="fas fa-building"></i>
+                                        {{ hospital.get_type_display }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Email</div>
+                                    <div class="detail-value">{{ hospital.email }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Phone</div>
+                                    <div class="detail-value">{{ hospital.phone }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Address</div>
+                                    <div class="detail-value">{{ hospital.address|truncatechars:30 }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Hours</div>
+                                    <div class="detail-value">Open 24/7</div>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-ambulance"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Services</div>
+                                    <div class="detail-value">Emergency Services</div>
+                                </div>
+                            </div>
+                            
+                            {% if hospital.specialties.all %}
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-stethoscope"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Specialties</div>
+                                    <div class="detail-value">
+                                        {% for specialty in hospital.specialties.all|slice:":3" %}
+                                            {{ specialty.name }}{% if not forloop.last %}, {% endif %}
+                                        {% endfor %}
+                                        {% if hospital.specialties.all|length > 3 %}...{% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- COMPLETELY REBUILT HOSPITAL FOOTER WITH DOCTOR CARD STYLE -->
+                        <div class="doctor-card-footer" style="display: flex !important; visibility: visible !important; opacity: 1 !important; min-height: 80px !important; justify-content: space-between !important; align-items: center !important; padding: 1.5rem 2rem !important; border-top: 1px solid #e5e7eb !important; margin-top: auto !important; background: white !important; position: relative !important; z-index: 100 !important;">
+                            <div class="rating-display">
+                                <div class="rating-stars">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= hospital.average_rating %}
+                                            <span class="rating-star">★</span>
+                                        {% else %}
+                                            <span class="rating-star" style="color: #ddd !important;">☆</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                                <span class="rating-value">{{ hospital.average_rating }}</span>
+                                <span class="rating-count">({{ hospital.rating_count }} ratings)</span>
+                            </div>
+                            
+                            <div class="button-container">
+                                <!-- Rate Hospital Button -->
+                                <a href="{% url 'rate_hospital' hospital.id %}" class="rate-button">
+                                    <i class="fas fa-star"></i> Rate Hospital
+                                </a>
+                                
+                                <!-- GUARANTEED VISIBLE BOOK APPOINTMENT BUTTON -->
+                                <a href="/appointment/hospital/{{ hospital.id }}/" class="doctor-action" 
+                                   style="display: inline-flex !important; 
+                                          visibility: visible !important; 
+                                          opacity: 1 !important; 
+                                          z-index: 9999 !important; 
+                                          position: relative !important; 
+                                          pointer-events: auto !important; 
+                                          cursor: pointer !important; 
+                                          color: white !important; 
+                                          text-decoration: none !important; 
+                                          background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%) !important; 
+                                          padding: 0.75rem 1.5rem !important; 
+                                          border-radius: 9999px !important; 
+                                          font-weight: 600 !important; 
+                                          font-size: 0.9rem !important; 
+                                          box-shadow: 0 10px 15px -3px rgba(67, 97, 238, 0.3) !important; 
+                                          margin: 0 !important; 
+                                          border: none !important; 
+                                          outline: none !important; 
+                                          text-align: center !important;
+                                          align-items: center !important;
+                                          justify-content: center !important;
+                                          gap: 0.5rem !important;">
+                                    Book Appointment <i class="fas fa-arrow-right" style="font-size: 0.85rem !important;"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <div class="empty-state fade-in">
+                <div class="empty-icon">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <h3 class="empty-title">No Hospitals Found</h3>
+                <p class="empty-message">
+                    {% if selected_condition %}
+                        No hospitals available for {{ selected_condition|title }} treatment at the moment. Please try a different specialty or check back later.
+                    {% else %}
+                        No hospitals available at the moment. Please try a different filter or check back later.
+    {% endif %}
+                </p>
+                <a href="{% url 'doctors_and_hospitals' %}" class="empty-action">
+                    View All Hospitals <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+{% endif %}
+    {% endif %}
+{% else %}
+    <!-- Premium Welcome State -->
+    <div class="section-header">
+        <span class="section-eyebrow fade-in">Healthcare Excellence</span>
+        <h2 class="section-title fade-in-up delay-100">Welcome to Healthcare Directory</h2>
+        <p class="section-subtitle fade-in-up delay-200">Select a specialty or filter above to explore our extensive network of expert doctors and world-class hospitals, tailored to your specific healthcare needs.</p>
+    </div>
+    
+    <div class="stats-container" id="realtime-stats">
+        <div class="stat-card fade-in-up delay-300">
+            <div class="stat-icon">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <span class="stat-number" id="doctor-count">{{ doctor_count }}+</span>
+            <div class="stat-label">Expert Doctors</div>
+        </div>
+        <div class="stat-card fade-in-up delay-400">
+            <div class="stat-icon">
+                <i class="fas fa-hospital-alt"></i>
+            </div>
+            <span class="stat-number" id="hospital-count">{{ hospital_count }}+</span>
+            <div class="stat-label">Partner Hospitals</div>
+        </div>
+        <div class="stat-card fade-in-up delay-500">
+            <div class="stat-icon">
+                <i class="fas fa-stethoscope"></i>
+            </div>
+            <span class="stat-number" id="specialty-count">{{ specialty_count }}</span>
+            <div class="stat-label">Specialties</div>
+        </div>
+        <div class="stat-card fade-in-up delay-600">
+            <div class="stat-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+            <span class="stat-number" id="support-hours">24/7</span>
+            <div class="stat-label">Support</div>
+            <div class="realtime-indicator" id="realtime-indicator">
+                <span class="pulse-dot"></span>
+                <span class="realtime-text">Live</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Featured Specialties -->
+    <div class="section-header" style="margin-top: 4rem;">
+        <span class="section-eyebrow fade-in">Featured Specialties</span>
+        <h2 class="section-title fade-in-up delay-100">Explore Medical Specialties</h2>
+        <p class="section-subtitle fade-in-up delay-200">Discover specialized care for various medical conditions from our network of expert doctors and top-rated hospitals.</p>
+    </div>
+    
+
+{% endif %}
+
+<!-- Real-time Photos Fix Script -->
+<script>
+(function() {
+    console.log("Running real-time photos fix script");
+    
+    function fixPhotos() {
+        // Fix doctor photos
+        document.querySelectorAll('.doctor-card .doctor-avatar img').forEach(function(img) {
+            img.onerror = function() {
+                // If image fails to load, replace with first letter of name or hospital icon
+                const card = img.closest('.doctor-card');
+                const isHospital = card.classList.contains('hospital-card');
+                
+                if (isHospital) {
+                    img.parentElement.innerHTML = '<i class="fas fa-hospital-alt"></i>';
+                } else {
+                    const doctorName = card.querySelector('.doctor-info h3').textContent.trim();
+                    img.parentElement.innerHTML = doctorName.charAt(0);
+                }
+            };
+            
+            // Add proper styling
+            img.style.width = '100%';
+            img.style.height = '100%';
+            img.style.objectFit = 'cover';
+            img.style.borderRadius = 'inherit';
+            img.style.display = 'block';
+        });
+    }
+    
+    // Run immediately and after a delay to ensure images are processed
+    fixPhotos();
+    setTimeout(fixPhotos, 500);
+})();
+</script>
+
+<!-- Hospital Card Fix Script -->
+<script>
+(function() {
+    console.log("Running hospital card fix script");
+    
+    function fixHospitalCards() {
+        // Find all hospital cards
+        var hospitalCards = document.querySelectorAll('.hospital-card');
+        console.log("Found " + hospitalCards.length + " hospital cards");
+        
+        // Apply doctor card styling to hospital cards
+        hospitalCards.forEach(function(card) {
+            // Add doctor-card class if not already present
+            card.classList.add('doctor-card');
+            
+            // Ensure the appointment button is visible
+            var appointmentButton = card.querySelector('a[href^="/appointment/hospital/"]');
+            if (appointmentButton) {
+                appointmentButton.className = "doctor-action";
+                appointmentButton.style.cssText = "display: inline-flex !important; visibility: visible !important; opacity: 1 !important; z-index: 9999 !important; position: relative !important; pointer-events: auto !important; cursor: pointer !important; color: white !important; text-decoration: none !important; background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%) !important; padding: 0.75rem 1.5rem !important; border-radius: 9999px !important; font-weight: 600 !important; font-size: 0.9rem !important; box-shadow: 0 10px 15px -3px rgba(67, 97, 238, 0.3) !important; margin: 0 !important; border: none !important; outline: none !important; text-align: center !important; align-items: center !important; justify-content: center !important; gap: 0.5rem !important;";
+            }
+        });
+    }
+    
+    // Run immediately and after delays
+    fixHospitalCards();
+    setTimeout(fixHospitalCards, 500);
+    setTimeout(fixHospitalCards, 1000);
+})();
+</script>
+
+<!-- Premium JavaScript for World-Class UX -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // CRITICAL: Force Book Appointment buttons to be visible and clickable
+    function forceAppointmentButtonsVisibility() {
+        console.log("CRITICAL: Forcing appointment buttons visibility");
+        
+        // First check if buttons exist
+        const buttons = document.querySelectorAll('.doctor-action, .hospital-action');
+        console.log(`Found ${buttons.length} appointment buttons`);
+        
+        if (buttons.length === 0) {
+            console.warn("No appointment buttons found, creating them dynamically");
+            
+            // If buttons don't exist, create them dynamically
+            document.querySelectorAll('.doctor-card').forEach((card, index) => {
+                const footer = card.querySelector('.doctor-card-footer');
+                if (footer) {
+                    // Check if footer already has a button
+                    if (!footer.querySelector('.doctor-action')) {
+                        const doctorName = card.querySelector('.doctor-info h3')?.textContent || `Doctor ${index+1}`;
+                        const doctorId = card.getAttribute('data-doctor-id') || index+1;
+                        
+                        const button = document.createElement('a');
+                        button.href = `/appointment/${doctorId}/`;
+                        button.className = 'doctor-action';
+                        button.innerHTML = 'Book Appointment <i class="fas fa-arrow-right"></i>';
+                        
+                        // Apply all critical styles
+                        Object.assign(button.style, {
+                            display: 'inline-flex',
+                            visibility: 'visible',
+                            opacity: '1',
+                            zIndex: '9999',
+                            position: 'relative',
+                            pointerEvents: 'auto',
+                            cursor: 'pointer',
+                            color: 'white',
+                            textDecoration: 'none',
+                            background: 'linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%)',
+                            padding: '0.75rem 1.5rem',
+                            borderRadius: '9999px',
+                            fontWeight: '600',
+                            fontSize: '0.9rem',
+                            boxShadow: '0 10px 15px -3px rgba(67, 97, 238, 0.3)',
+                            margin: '0',
+                            border: 'none',
+                            outline: 'none',
+                            textAlign: 'center',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '0.5rem'
+                        });
+                        
+                        // Force all properties to be !important
+                        for (const prop in button.style) {
+                            if (typeof button.style[prop] === 'string' && button.style[prop]) {
+                                button.style.setProperty(prop, button.style[prop], 'important');
+                            }
+                        }
+                        
+                        footer.appendChild(button);
+                        console.log(`Created button for ${doctorName}`);
+                    }
+                }
+            });
+            
+            document.querySelectorAll('.hospital-card').forEach((card, index) => {
+                const footer = card.querySelector('.hospital-card-footer');
+                if (footer) {
+                    // Check if footer already has a button
+                    if (!footer.querySelector('.hospital-action')) {
+                        const hospitalName = card.querySelector('.hospital-info h3')?.textContent || `Hospital ${index+1}`;
+                        const hospitalId = card.getAttribute('data-hospital-id') || index+1;
+                        
+                        const button = document.createElement('a');
+                        button.href = `/appointment/hospital/${hospitalId}/`;
+                        button.className = 'hospital-action';
+                        button.innerHTML = 'Book Appointment <i class="fas fa-arrow-right"></i>';
+                        
+                        // Apply all critical styles
+                        Object.assign(button.style, {
+                            display: 'inline-flex',
+                            visibility: 'visible',
+                            opacity: '1',
+                            zIndex: '9999',
+                            position: 'relative',
+                            pointerEvents: 'auto',
+                            cursor: 'pointer',
+                            color: 'white',
+                            textDecoration: 'none',
+                            background: 'linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%)',
+                            padding: '0.75rem 1.5rem',
+                            borderRadius: '9999px',
+                            fontWeight: '600',
+                            fontSize: '0.9rem',
+                            boxShadow: '0 10px 15px -3px rgba(76, 201, 240, 0.3)',
+                            margin: '0',
+                            border: 'none',
+                            outline: 'none',
+                            textAlign: 'center',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '0.5rem'
+                        });
+                        
+                        // Force all properties to be !important
+                        for (const prop in button.style) {
+                            if (typeof button.style[prop] === 'string' && button.style[prop]) {
+                                button.style.setProperty(prop, button.style[prop], 'important');
+                            }
+                        }
+                        
+                        footer.appendChild(button);
+                        console.log(`Created button for ${hospitalName}`);
+                    }
+                }
+            });
+        }
+        
+        // Apply critical styles to all buttons (existing and newly created)
+        document.querySelectorAll('.doctor-action, .hospital-action').forEach(button => {
+            // Critical styles for absolute visibility
+            const criticalStyles = {
+                'display': 'inline-flex',
+                'visibility': 'visible',
+                'opacity': '1',
+                'z-index': '9999',
+                'position': 'relative',
+                'pointer-events': 'auto',
+                'cursor': 'pointer',
+                'color': 'white',
+                'text-decoration': 'none',
+                'background': button.classList.contains('doctor-action') ? 
+                    'linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%)' : 
+                    'linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%)',
+                'padding': '0.75rem 1.5rem',
+                'border-radius': '9999px',
+                'font-weight': '600',
+                'font-size': '0.9rem',
+                'box-shadow': button.classList.contains('doctor-action') ?
+                    '0 10px 15px -3px rgba(67, 97, 238, 0.3)' :
+                    '0 10px 15px -3px rgba(76, 201, 240, 0.3)',
+                'margin': '0',
+                'border': 'none',
+                'outline': 'none',
+                'text-align': 'center',
+                'align-items': 'center',
+                'justify-content': 'center',
+                'gap': '0.5rem'
+            };
+            
+            // Apply all styles with !important
+            Object.entries(criticalStyles).forEach(([prop, value]) => {
+                button.style.setProperty(prop, value, 'important');
+            });
+            
+            // Make sure button has the correct text if it's empty
+            if (!button.textContent.trim()) {
+                button.innerHTML = 'Book Appointment <i class="fas fa-arrow-right"></i>';
+            }
+            
+            // Make sure button has the correct href if it's missing
+            if (!button.href || button.href === '#' || button.href === 'javascript:void(0)') {
+                const card = button.closest('.doctor-card, .hospital-card');
+                const isDoctor = button.classList.contains('doctor-action');
+                const id = card?.getAttribute(`data-${isDoctor ? 'doctor' : 'hospital'}-id`) || '1';
+                button.href = isDoctor ? `/appointment/${id}/` : `/appointment/hospital/${id}/`;
+            }
+            
+            // Add click event listener for debugging
+            button.addEventListener('click', function(e) {
+                console.log('Button clicked:', this.textContent.trim());
+                console.log('Target URL:', this.href);
+            });
+            
+            // Remove any display:none from parent elements
+            let parent = button.parentElement;
+            while (parent && !parent.classList.contains('content-grid')) {
+                parent.style.setProperty('display', parent.classList.contains('doctor-card-footer') || 
+                                                   parent.classList.contains('hospital-card-footer') ? 
+                                                   'flex' : 'block', 'important');
+                parent.style.setProperty('visibility', 'visible', 'important');
+                parent.style.setProperty('opacity', '1', 'important');
+                parent = parent.parentElement;
+            }
+        });
+        
+        // Fix footers
+        document.querySelectorAll('.doctor-card-footer, .hospital-card-footer').forEach(footer => {
+            const criticalFooterStyles = {
+                'display': 'flex',
+                'visibility': 'visible',
+                'opacity': '1',
+                'min-height': '80px',
+                'justify-content': 'space-between',
+                'align-items': 'center',
+                'padding': '1.5rem 2rem',
+                'border-top': '1px solid #e5e7eb',
+                'margin-top': 'auto',
+                'background': 'white',
+                'position': 'relative',
+                'z-index': '100'
+            };
+            
+            // Apply all styles with !important
+            Object.entries(criticalFooterStyles).forEach(([prop, value]) => {
+                footer.style.setProperty(prop, value, 'important');
+            });
+        });
+        
+        console.log("Appointment buttons visibility enforcement complete");
+    }
+    
+    // Call immediately and repeatedly to ensure it works
+    forceAppointmentButtonsVisibility();
+    setTimeout(forceAppointmentButtonsVisibility, 500);
+    setTimeout(forceAppointmentButtonsVisibility, 1000);
+    setTimeout(forceAppointmentButtonsVisibility, 2000);
+    
+    // Also set up a mutation observer to watch for DOM changes
+    const observer = new MutationObserver((mutations) => {
+        console.log("DOM changed, re-enforcing button visibility");
+        forceAppointmentButtonsVisibility();
+    });
+    
+    // Start observing the document with the configured parameters
+    observer.observe(document.body, { childList: true, subtree: true });
+    
+    // Add Google Fonts for premium typography
+    const fontLink = document.createElement('link');
+    fontLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap';
+    fontLink.rel = 'stylesheet';
+    document.head.appendChild(fontLink);
+    
+    // Enhanced smooth scroll for anchor links with easing
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            console.log('Anchor clicked:', targetId); // Debug log
+            console.log('Target element found:', targetElement); // Debug log
+            
+            if (targetElement) {
+                const headerOffset = 100; // Increased offset for better visibility
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                
+                // Smooth scroll with fallback
+                try {
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                } catch (error) {
+                    // Fallback for older browsers
+                    window.scrollTo(0, offsetPosition);
+                }
+                
+                // Add visual feedback
+                targetElement.style.transition = 'all 0.3s ease';
+                targetElement.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    targetElement.style.transform = 'scale(1)';
+                }, 300);
+            } else {
+                console.error('Target element not found:', targetId);
+            }
+        });
+    });
+    
+    // Specific handler for Find Specialists button
+    const findSpecialistsBtn = document.getElementById('find-specialists-btn');
+    if (findSpecialistsBtn) {
+        findSpecialistsBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            console.log('Find Specialists button clicked!'); // Debug log
+            
+            const filterSection = document.getElementById('filter-section');
+            if (filterSection) {
+                const headerOffset = 100;
+                const elementPosition = filterSection.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+                
+                // Add highlight effect to the filter section
+                filterSection.style.boxShadow = '0 0 20px rgba(67, 97, 238, 0.3)';
+                setTimeout(() => {
+                    filterSection.style.boxShadow = '';
+                }, 2000);
+            }
+        });
+    }
+
+    // Advanced Intersection Observer for scroll animations
+    const createObserver = (options, callback) => {
+        return new IntersectionObserver(callback, options);
+    };
+    
+    // Observer for elements that should animate when they come into view
+    const animationObserver = createObserver(
+        {
+            threshold: 0.15,
+            rootMargin: '0px 0px -10% 0px'
+        },
+        (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    animationObserver.unobserve(entry.target);
+                }
+            });
+        }
+    );
+    
+    // Apply to all cards that don't already have animation classes
+    document.querySelectorAll('.doctor-card:not(.fade-in-up), .hospital-card:not(.fade-in-up), .stat-card:not(.fade-in-up)').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        animationObserver.observe(card);
+    });
+    
+    // Add visible class when observed
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.visible').forEach(el => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Premium hover effects for cards
+    document.querySelectorAll('.doctor-card, .hospital-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            // Create spotlight effect
+            const spotlight = document.createElement('div');
+            spotlight.className = 'card-spotlight';
+            spotlight.style.cssText = `
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 50%);
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                pointer-events: none;
+                z-index: 1;
+            `;
+            
+            if (!this.querySelector('.card-spotlight')) {
+                this.appendChild(spotlight);
+                
+                // Fade in the spotlight
+                setTimeout(() => {
+                    spotlight.style.opacity = '1';
+                }, 10);
+                
+                // Track mouse movement for spotlight effect
+                this.addEventListener('mousemove', handleMouseMove);
+            }
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            const spotlight = this.querySelector('.card-spotlight');
+            if (spotlight) {
+                spotlight.style.opacity = '0';
+                this.removeEventListener('mousemove', handleMouseMove);
+                
+                setTimeout(() => {
+                    if (spotlight.parentNode === this) {
+                        this.removeChild(spotlight);
+                    }
+                }, 300);
+            }
+        });
+    });
+    
+    // Handle mouse move for spotlight effect
+    function handleMouseMove(e) {
+        const rect = this.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        this.style.setProperty('--x', `${x}px`);
+        this.style.setProperty('--y', `${y}px`);
+    }
+    
+    // Advanced counter animation with easing
+    function animateCounter(element, target, duration = 2000) {
+        if (!element) return;
+        
+        // Parse target value and handle special characters
+        const hasPlus = element.textContent.includes('+');
+        const numericTarget = parseFloat(element.textContent.replace(/[^0-9.]/g, ''));
+        
+        if (isNaN(numericTarget) || numericTarget <= 0) return;
+        
+        let startTime;
+        let frameId;
+        
+        function easeOutExpo(x) {
+            return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+        }
+        
+        function step(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const progress = Math.min((timestamp - startTime) / duration, 1);
+            const easedProgress = easeOutExpo(progress);
+            const current = Math.floor(easedProgress * numericTarget);
+            
+            element.textContent = current + (hasPlus ? '+' : '');
+            
+            if (progress < 1) {
+                frameId = requestAnimationFrame(step);
+            } else {
+                element.textContent = numericTarget + (hasPlus ? '+' : '');
+            }
+        }
+        
+        frameId = requestAnimationFrame(step);
+        
+        // Store animation ID for potential cancellation
+        element.dataset.animationId = frameId;
+    }
+    
+    // Enhanced stats observer with better timing
+    const statsObserver = createObserver(
+        { threshold: 0.3 },
+        (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numberEl = entry.target.querySelector('.stat-number');
+                    if (numberEl && !numberEl.classList.contains('animated')) {
+                        numberEl.classList.add('animated');
+                        
+                        // Add slight delay for better visual effect
+                        setTimeout(() => {
+                            animateCounter(numberEl, numberEl.textContent);
+                        }, 300);
+                    }
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }
+    );
+    
+    document.querySelectorAll('.stat-card').forEach(card => {
+        statsObserver.observe(card);
+    });
+    
+    // Advanced ripple effect for buttons and interactive elements
+    document.querySelectorAll('.filter-tab, .specialty-pill, .hero-cta, .doctor-action, .hospital-action, .empty-action, .hero-search-button').forEach(element => {
+        element.classList.add('ripple-effect');
+        
+        element.addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple-circle';
+            ripple.style.cssText = `
+                position: absolute;
+                top: ${y}px;
+                left: ${x}px;
+                width: 0;
+                height: 0;
+                background-color: rgba(255, 255, 255, 0.4);
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+            `;
+            
+            this.appendChild(ripple);
+            
+            const diameter = Math.max(this.clientWidth, this.clientHeight) * 2;
+            
+            ripple.animate(
+                [
+                    { width: '0', height: '0', opacity: 0.5 },
+                    { width: diameter + 'px', height: diameter + 'px', opacity: 0 }
+                ],
+                {
+                    duration: 600,
+                    easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                    fill: 'forwards'
+                }
+            ).onfinish = () => {
+                if (ripple.parentNode === this) {
+                    this.removeChild(ripple);
+                }
+            };
+        });
+    });
+    
+    // Premium scroll-to-top button with animations
+    const scrollToTop = document.createElement('button');
+    scrollToTop.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    scrollToTop.className = 'scroll-to-top';
+    scrollToTop.style.cssText = `
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        z-index: 1000;
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    `;
+    
+    scrollToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    document.body.appendChild(scrollToTop);
+    
+    // Show/hide scroll-to-top button with enhanced animation
+    const scrollThreshold = 300;
+    let lastScrollPosition = 0;
+    let scrollDirectionUp = false;
+    
+    window.addEventListener('scroll', () => {
+        const currentScrollPosition = window.pageYOffset;
+        scrollDirectionUp = currentScrollPosition < lastScrollPosition;
+        lastScrollPosition = currentScrollPosition;
+        
+        if (currentScrollPosition > scrollThreshold) {
+            scrollToTop.style.opacity = '1';
+            scrollToTop.style.transform = 'translateY(0) scale(1)';
+        } else {
+            scrollToTop.style.opacity = '0';
+            scrollToTop.style.transform = 'translateY(20px) scale(0.9)';
+        }
+    });
+    
+    // Hover effect for scroll-to-top button
+    scrollToTop.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-5px) scale(1.1)';
+    });
+    
+    scrollToTop.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+    });
+    
+    // Parallax effect for hero section
+    const heroSection = document.querySelector('.hero-section');
+    if (heroSection) {
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.pageYOffset;
+            if (scrollPosition <= window.innerHeight) {
+                const translateY = scrollPosition * 0.3;
+                heroSection.style.backgroundPosition = `50% ${translateY}px`;
+            }
+        });
+    }
+    
+    // Add search functionality
+    const searchInput = document.querySelector('.hero-search-input');
+    if (searchInput) {
+        searchInput.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        searchInput.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+        });
+        
+        // Add CSS for focus effect
+        const searchStyle = document.createElement('style');
+        searchStyle.textContent = `
+            .hero-search.focused .hero-search-input {
+                box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3), var(--shadow-xl);
+            }
+            
+            .hero-search.focused .hero-search-button {
+                transform: translateY(-50%) scale(1.05);
+            }
+        `;
+        document.head.appendChild(searchStyle);
+    }
+    
+    // Enhance page load experience
+    document.body.style.opacity = '0';
+    document.body.style.transition = 'opacity 0.8s ease';
+    
+    window.addEventListener('load', () => {
+        document.body.style.opacity = '1';
+        
+        // Trigger animations for elements in viewport on load
+        document.querySelectorAll('.fade-in, .fade-in-up, .fade-in-down, .fade-in-left, .fade-in-right').forEach(el => {
+            if (isElementInViewport(el)) {
+                el.style.opacity = '1';
+                el.style.transform = 'translate(0, 0)';
+            }
+        });
+        
+        // Initialize real-time data updates
+        initializeRealTimeUpdates();
+    });
+    
+    // Helper function to check if element is in viewport
+    function isElementInViewport(el) {
+        const rect = el.getBoundingClientRect();
+        return (
+            rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
+            rect.left <= (window.innerWidth || document.documentElement.clientWidth) &&
+            rect.bottom >= 0 &&
+            rect.right >= 0
+        );
+    }
+    
+    // Real-time data updates
+    function initializeRealTimeUpdates() {
+        // Elements
+        const doctorCountEl = document.getElementById('doctor-count');
+        const hospitalCountEl = document.getElementById('hospital-count');
+        const specialtyCountEl = document.getElementById('specialty-count');
+        const supportHoursEl = document.getElementById('support-hours');
+        const realtimeIndicator = document.getElementById('realtime-indicator');
+        
+        // Current URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const condition = urlParams.get('condition');
+        
+        // Store current values
+        let currentStats = {
+            doctorCount: parseInt(doctorCountEl.textContent.replace(/\D/g, '')),
+            hospitalCount: parseInt(hospitalCountEl.textContent.replace(/\D/g, '')),
+            specialtyCount: parseInt(specialtyCountEl.textContent.replace(/\D/g, '')),
+        };
+        
+        // Function to update stats with animation
+        function updateStatWithAnimation(element, newValue, suffix = '') {
+            if (!element) return;
+            
+            // Add updating class for loading animation
+            element.classList.add('updating');
+            
+            // Get current value
+            const currentValue = parseInt(element.textContent.replace(/\D/g, ''));
+            
+            // If value changed, animate the counter
+            if (currentValue !== newValue) {
+                // Use advanced counter animation
+                animateCounter(element, newValue, 1000, suffix);
+            }
+            
+            // Remove updating class after animation
+            setTimeout(() => {
+                element.classList.remove('updating');
+            }, 1500);
+        }
+        
+        // Function to fetch real-time stats
+        function fetchRealTimeStats() {
+            // Build URL with current condition if any
+            let url = '{% url "doctors_hospitals_stats" %}';
+            if (condition) {
+                url += `?condition=${condition}`;
+            }
+            
+            // Show loading state
+            realtimeIndicator.classList.add('updating');
+            
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Update stats with animation if they've changed
+                    updateStatWithAnimation(doctorCountEl, data.doctor_count, '+');
+                    updateStatWithAnimation(hospitalCountEl, data.hospital_count, '+');
+                    updateStatWithAnimation(specialtyCountEl, data.specialty_count);
+                    
+                    // Update current values
+                    currentStats = {
+                        doctorCount: data.doctor_count,
+                        hospitalCount: data.hospital_count,
+                        specialtyCount: data.specialty_count
+                    };
+                    
+                    // Remove loading state
+                    realtimeIndicator.classList.remove('updating');
+                    
+                    // Add timestamp as tooltip
+                    realtimeIndicator.setAttribute('title', `Last updated: ${data.timestamp}`);
+                })
+                .catch(error => {
+                    console.error('Error fetching real-time stats:', error);
+                    realtimeIndicator.classList.remove('updating');
+                    realtimeIndicator.style.color = '#ef4444';
+                    realtimeIndicator.querySelector('.realtime-text').textContent = 'Error';
+                });
+        }
+        
+        // Initial fetch after a short delay
+        setTimeout(fetchRealTimeStats, 2000);
+        
+        // Set up periodic updates every 30 seconds
+        const updateInterval = setInterval(fetchRealTimeStats, 30000);
+        
+        // Clean up interval when page is unloaded
+        window.addEventListener('beforeunload', () => {
+            clearInterval(updateInterval);
+        });
+    }
+    
+    console.log('🎉 Premium Healthcare Directory Loaded with Real-Time Updates!');
+    
+    // CRITICAL: Immediately make filter elements visible on page load
+    function forceFilterVisibility() {
+        document.querySelectorAll('.filter-tab, .specialty-pill').forEach(element => {
+            element.style.setProperty('opacity', '1', 'important');
+            element.style.setProperty('visibility', 'visible', 'important');
+            element.style.setProperty('display', 'inline-flex', 'important');
+            element.style.setProperty('transform', 'none', 'important');
+            element.style.setProperty('animation', 'none', 'important');
+        });
+    }
+    
+    // Call immediately
+    forceFilterVisibility();
+    
+    // Call again after a short delay to override any delayed styles
+    setTimeout(forceFilterVisibility, 100);
+    setTimeout(forceFilterVisibility, 500);
+    
+    // Handle animation delays for dynamically loaded content (excluding filters)
+    document.querySelectorAll('[data-delay]:not(.filter-tab):not(.specialty-pill)').forEach(element => {
+        const delay = element.getAttribute('data-delay');
+        element.style.animationDelay = delay + '00ms';
+    });
+    
+    // Ensure filter tabs and specialty pills are clickable and always visible
+    document.querySelectorAll('.filter-tab, .specialty-pill').forEach(element => {
+        console.log('Found clickable element:', element.textContent.trim());
+        
+        // Force immediate visibility with highest priority
+        element.style.setProperty('opacity', '1', 'important');
+        element.style.setProperty('visibility', 'visible', 'important');
+        element.style.setProperty('display', 'inline-flex', 'important');
+        element.style.setProperty('transform', 'none', 'important');
+        element.style.setProperty('animation', 'none', 'important');
+        element.style.setProperty('animation-delay', '0ms', 'important');
+        
+        // Ensure proper cursor and interaction
+        element.style.cursor = 'pointer';
+        element.style.pointerEvents = 'auto';
+        
+        // Remove ALL animation and delay classes
+        element.classList.remove(
+            'fade-in', 'fade-in-up', 'fade-in-down', 'fade-in-left', 'fade-in-right',
+            'delay-100', 'delay-200', 'delay-300', 'delay-400', 'delay-500', 'delay-600'
+        );
+        
+        // Add click event listener for debugging and fallback navigation
+        element.addEventListener('click', function(e) {
+            console.log('Filter/Specialty clicked:', this.textContent.trim());
+            console.log('Target URL:', this.href);
+            
+            // Force navigation if for some reason it's not working
+            if (this.href && !e.defaultPrevented) {
+                // Small delay to allow any animations to complete
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 100);
+            }
+        });
+        
+        // Add visual feedback on click
+        element.addEventListener('mousedown', function() {
+            this.style.transform = 'scale(0.98)';
+        });
+        
+        element.addEventListener('mouseup', function() {
+            this.style.transform = '';
+        });
+        
+        element.addEventListener('mouseleave', function() {
+            this.style.transform = '';
+        });
+    });
+    
+    // Ensure action buttons are always visible
+    document.querySelectorAll('.doctor-action, .hospital-action').forEach(button => {
+        console.log('Found action button:', button.textContent.trim());
+        
+        // Force button visibility
+        button.style.setProperty('display', 'inline-flex', 'important');
+        button.style.setProperty('opacity', '1', 'important');
+        button.style.setProperty('visibility', 'visible', 'important');
+        button.style.setProperty('z-index', '10', 'important');
+        button.style.setProperty('position', 'relative', 'important');
+        
+        // Ensure clickability
+        button.style.cursor = 'pointer';
+        button.style.pointerEvents = 'auto';
+    });
+    
+    // Also ensure card footers are visible
+    document.querySelectorAll('.doctor-card-footer, .hospital-card-footer').forEach(footer => {
+        footer.style.setProperty('display', 'flex', 'important');
+        footer.style.setProperty('opacity', '1', 'important');
+        footer.style.setProperty('visibility', 'visible', 'important');
+    });
+    
+    // Additional fallback for Find Specialists button click
+    setTimeout(() => {
+        const findBtn = document.querySelector('#find-specialists-btn, .hero-cta');
+        if (findBtn) {
+            console.log('Find Specialists button found, adding fallback handler');
+            findBtn.addEventListener('click', function(e) {
+                console.log('Fallback: Find Specialists button clicked!');
+                e.preventDefault();
+                
+                // Force scroll to filter section
+                const filterSection = document.querySelector('#filter-section, .filter-container');
+                if (filterSection) {
+                    filterSection.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start',
+                        inline: 'nearest'
+                    });
+                    
+                    // Visual feedback
+                    filterSection.style.background = 'rgba(67, 97, 238, 0.05)';
+                    setTimeout(() => {
+                        filterSection.style.background = '';
+                    }, 1500);
+                } else {
+                    console.error('Filter section not found');
+                }
+            });
+        } else {
+            console.error('Find Specialists button not found');
+        }
+    }, 1000);
+});
+</script>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+id,name,type,specialties,rating,address,phone,email
+1,City General Hospital,Government,"Endocrinology,Cardiology,Pulmonology,General Medicine",4.5,"123 Main Street, Cityville",555-111-2222,info@cityhospital.com
+2,Memorial Medical Center,Private,"Cardiology,Oncology,Infectious Disease,Gastroenterology",4.8,"456 Oak Avenue, Townsburg",555-222-3333,contact@memorialmed.com
+3,University Hospital,Government,"Pulmonology,Rheumatology,Neurology,Research",4.6,"789 College Road, Academiaville",555-333-4444,info@universityhospital.com
+4,Community Health Center,Private,"Rheumatology,Endocrinology,General Medicine",4.3,"101 Community Lane, Neighborton",555-444-5555,help@commhealth.com
+5,Kidney Care Clinic,Private,Nephrology,4.7,"202 Renal Road, Kidneyville",555-555-6666,care@kidneyclinic.com
+6,Cancer Treatment Center,Government,Oncology,4.9,"303 Hope Street, Healingtown",555-666-7777,support@cancercenter.com
+7,Digestive Health Center,Private,Gastroenterology,4.5,"404 Digestive Drive, Stomachville",555-777-8888,info@digestivehealth.com
+8,Neurology Associates,Private,Neurology,4.8,"505 Brain Boulevard, Nervetown",555-888-9999,contact@neuroassoc.com
+9,Ear Nose & Throat Clinic,Private,Otolaryngology,4.6,"606 Sensory Street, Hearingville",555-999-0000,appointments@entclinic.com
+10,Urology Specialists,Private,Urology,4.7,"707 Urinary Way, Bladdertown",555-000-1111,care@urologyspec.com
+11,Bone & Joint Center,Government,"Orthopedics,Rheumatology",4.5,"808 Skeletal Street, Jointville",555-111-2222,info@bonejoint.com
+12,Endocrine Institute,Private,Endocrinology,4.8,"909 Hormone Highway, Glandville",555-222-3333,contact@endoinstitute.com
+13,Heart & Vascular Center,Private,Cardiology,4.9,"1010 Cardiac Court, Heartville",555-333-4444,info@heartcenter.com
+14,Respiratory Care Center,Government,Pulmonology,4.6,"1111 Breathing Boulevard, Lungtown",555-444-5555,care@respiratorycare.com
+15,Arthritis & Rheumatism Center,Private,Rheumatology,4.7,"1212 Joint Junction, Arthritisville",555-555-6666,info@arthritiscenter.com
